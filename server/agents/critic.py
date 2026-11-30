@@ -47,7 +47,7 @@ def check(ctx, answer):
     prompt = REWRITE.format(missing=', '.join(f'{n:,.0f}' for n in missing), known=shown, answer=answer,
                             summaries=json.dumps(ctx.summaries, ensure_ascii=False, default=str)[:4000])
     rewritten = clean_answer(ctx.llm([{'role': 'system', 'content': prompts.system(ctx.didi, ctx.llm_language)},
-                                      {'role': 'user', 'content': prompt}], temperature=0)['content'])
+                                      {'role': 'user', 'content': prompt}], temperature=0, purpose='critic')['content'])
     got2, total2, missing2 = facts.grounded(rewritten, known)
     withheld = bool(missing2) or not rewritten
     ctx.metrics['grounded_numbers'] = f'{got2}/{total2}' + (' (withheld)' if withheld else '')

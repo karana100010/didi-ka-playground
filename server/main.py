@@ -24,6 +24,8 @@ import agents
 import aggregates
 import decisions
 import department
+import feedback
+import gramstack_trial
 import memory
 import runner
 import sources
@@ -48,12 +50,14 @@ WALLET_PATHS = re.compile(r'^(/v1/wallet/|/v1/verifiers|/v1/verify$|/v1/sessions
 
 @app.middleware('http')
 async def gate(request: Request, call_next):
-    """Every /api and /v1 call needs the access code (when one is set) and /v1 calls need a workspace id."""
+    """Every /api and /v1 call needs the access code (when one is set; always on Vercel) and /v1 calls need a workspace id."""
     path = request.url.path
     if not settings.WALLET_ENABLED and WALLET_PATHS.match(path):
         return error('wallet_off', 'The wallet is not available on this deployment.', 404)
     if path.startswith(('/api/', '/v1/')) and path not in PUBLIC and not path.startswith('/v1/docs') \
             and path != '/v1/openapi.json':
+        if settings.HOSTED and not settings.ACCESS_CODE:  # a missing variable must not open the hosted site
+            return error('not_configured', 'PLAYGROUND_ACCESS_CODE is not set for this deployment.', 503)
         if settings.ACCESS_CODE:
             sent = request.headers.get('x-access-code', '')
             if not hmac.compare_digest(sent.encode(), settings.ACCESS_CODE.encode()):
@@ -256,6 +260,17 @@ async def create_turn(request: Request, session_id: str, body: TurnRequest):
     return {'id': turn['id'], 'question': turn['question']}
 
 
+class FeedbackRequest(BaseModel):
+    verdict: str = Field(pattern='^(correct|incorrect)$')
+    suggestion: str | None = Field(default=None, max_length=2000)
+
+
+@app.put('/v1/runs/{run_id}/feedback')
+async def rate_answer(request: Request, run_id: str, body: FeedbackRequest):
+    """Mark an answer correct or incorrect, with the answer it should have been (saved as typed and in Hindi)."""
+    return await run_in_threadpool(feedback.save, ws(request), run_id, body.verdict, body.suggestion)
+
+
 def _turn(request, turn_id):
     turn = store.get_turn(ws(request), turn_id)
     if not turn:
@@ -372,7 +387,9 @@ async def session_consents(request: Request, session_id: str):
     return {'consents': [{'id': r['id'], 'status': r['status'], 'purpose': r['purpose'], 'turn_id': r['turn_id'],
                           'registers': [i['register'] for i in r['items']], 'fields': sum(len(i['fields']) for i in r['items']),
                           'summary': (r['interpreter'] or {}).get('summary'), 'used': bool(r['used_at']),
-                          'discarded': bool(r['discarded_at']), 'created_at': r['created_at'].isoformat()} for r in rows]}
+                          'discarded': bool(r['discarded_at']), 'created_at': r['created_at'].isoformat(),
+                          'withdrawal': (r['answer'] or {}).get('withdrawal'),
+                          'notice_version': ((r['statement'] or {}).get('en') or {}).get('notice_version')} for r in rows]}
 
 
 @app.get('/v1/sessions/{session_id}/history')
@@ -531,7 +548,7 @@ async def llm_models():
     return {'key_set': bool(settings.nvidia_key()), 'default': nvidia.DEFAULT_MODEL,
             'recommended': [info(m, note) for m, note in nvidia.RECOMMENDED if m in ids or not ids],
             'others': [info(m) for m in ids if m not in recommended],
-            'agents': [{'id': key, 'name': module.NAME} for key, module in agents.AGENTS.items()]}
+            'agents': [{'id': key, 'name': agents.AGENTS[key].NAME} for key in agents.OFFERED]}
 
 
 class ProbeRequest(BaseModel):
@@ -543,6 +560,72 @@ async def llm_probe(body: ProbeRequest):
     result, detail = await run_in_threadpool(nvidia.probe, body.model)
     await run_in_threadpool(store.save_probe, body.model, result, detail)
     return {'model': body.model, 'probe': result, 'probe_detail': detail}
+
+
+# --- GRAMStack trial (connect page) ----------------------------------------------------------
+# Trial only: drives the reference membership connector; adds no source and never reaches Didi's answers.
+# The connect-page card uses the portal; the chat's join flow takes consent by voice (mock GRAMStack only).
+
+class TrialStart(BaseModel):
+    member_reference: str = Field(pattern=r'^[A-Za-z0-9._-]{1,64}$')
+
+
+@app.get('/v1/gramstack/trial')
+async def gramstack_trial_info():
+    return await run_in_threadpool(gramstack_trial.availability)
+
+
+@app.post('/v1/gramstack/trial/start')
+async def gramstack_trial_start(body: TrialStart):
+    return await run_in_threadpool(gramstack_trial.start, body.member_reference)
+
+
+@app.get('/v1/gramstack/trial/{request_id}')
+async def gramstack_trial_status(request_id: str):
+    return await run_in_threadpool(gramstack_trial.check, request_id)
+
+
+@app.post('/v1/gramstack/trial/{request_id}/fetch')
+async def gramstack_trial_fetch(request_id: str):
+    return await run_in_threadpool(gramstack_trial.fetch, request_id)
+
+
+@app.post('/v1/gramstack/trial/{request_id}/cancel')
+async def gramstack_trial_cancel(request_id: str):
+    return await run_in_threadpool(gramstack_trial.cancel, request_id)
+
+
+class VoiceOtp(BaseModel):
+    otp: str = Field(pattern=r'^[0-9]{4,8}$')
+
+
+class VoiceNotice(BaseModel):
+    language: str = Field(default='hi', pattern='^(hi|en)$')
+
+
+class VoiceDecision(BaseModel):
+    decision: str = Field(pattern='^(approve|reject)$')
+    presentation_id: str = Field(max_length=64)
+    notice_digest: str = Field(max_length=100)
+    confirmation: str = Field(default='', pattern='^(yes)?$')
+    heard: list[str] = Field(default_factory=list, max_length=4)
+    channel: str = Field(default='VOICE', pattern='^(VOICE|TEXT)$')
+
+
+@app.post('/v1/gramstack/trial/{request_id}/voice/authenticate')
+async def gramstack_voice_authenticate(request_id: str, body: VoiceOtp):
+    return await run_in_threadpool(gramstack_trial.voice_authenticate, request_id, body.otp)
+
+
+@app.post('/v1/gramstack/trial/{request_id}/voice/notice')
+async def gramstack_voice_notice(request_id: str, body: VoiceNotice):
+    return await run_in_threadpool(gramstack_trial.voice_notice, request_id, body.language)
+
+
+@app.post('/v1/gramstack/trial/{request_id}/voice/decision')
+async def gramstack_voice_decision(request_id: str, body: VoiceDecision):
+    return await run_in_threadpool(gramstack_trial.voice_decide, request_id, body.decision, body.presentation_id,
+                                   body.notice_digest, body.confirmation, [h[:200] for h in body.heard], body.channel)
 
 
 @app.get('/v1/audit')

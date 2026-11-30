@@ -85,3 +85,45 @@ GRAMSTACK_SDK_FIXTURE=/path/to/fixture/config.json python -m pytest -q tests/tes
 The tests cover the portal handoff, consent gate, refusal and cancellation,
 exact field scope, one-use retrieval, and a disconnected response. Stop the
 fixture and remove its temporary directory after the tests.
+
+## Try it from the connect page
+
+The connect page has a **GRAMStack (trial)** card that drives this connector through
+`server/gramstack_trial.py` and the `/v1/gramstack/trial` routes. It is a trial only:
+it adds no source and nothing it fetches reaches Didi. Install the SDK, then set either
+`GRAMSTACK_SDK_FIXTURE` (the fixture's `config.json`) or the `GRAMSTACK_*` gateway
+settings listed in `.env.example`. Without them the card stays disabled and names what is
+missing. Open trial requests live in server memory, so a restart forgets them. The flow,
+step by step, is in `docs/gramstack_trial_dataflow.html`.
+
+### Without a GRAMStack checkout: the local mock
+
+`scripts/gramstack_mock.py` is a local stand-in for GRAMStack (not the real platform). It
+speaks the SDK's contract, serves a consent portal where you sign in as the member and
+allow or refuse, and runs the data endpoint over mTLS with throwaway certificates. It also
+answers the conformance fixture's control routes, so the example tests above run against it.
+
+```sh
+.venv/bin/python scripts/gramstack_mock.py          # gateway + portal on :8901, data on :8902
+GRAMSTACK_SDK_FIXTURE=~/.didi_playground/gramstack-mock/config.json \
+  .venv/bin/uvicorn main:app --app-dir server --reload --port 8800
+```
+
+Mock members: `member-12345` (active), `member-67890` (inactive), `member-00001` (active).
+Its page at http://127.0.0.1:8901/ lists requests and can drop the next data response to
+try the `delivery_unknown` path. Restart the playground after restarting the mock, because
+the mock makes new certificates and credentials each time.
+
+### Joining in the chat (consent by voice, mock only)
+
+Open `/chat` with nobody logged in (or `/chat?join=hi` / `?join=en`) and press **हिंदी में जुड़ें** or **Join in
+English**. Didi asks for the member number, the member says the one-time code (mock: `111111`), Didi reads
+GRAMStack's exact notice aloud with Bhashini TTS and listens with Bhashini ASR (typing works too). A yes is
+confirmed with a second yes, then Didi fetches and says the membership status. Nothing is saved or reaches Didi's
+answers.
+
+The decision goes to GRAMStack as a structured record bound to the notice it rendered (`presentation_id`,
+`notice_digest`, the words heard, channel `VOICE` or `TEXT`): the VOICE channel in GRAMStack's design
+(`docs/content/architecture/04-consent.md`). Only `scripts/gramstack_mock.py` implements it
+(`POST /v1/access-requests/{id}/voice/{authenticate,notice,decision}`). The real gateway takes consent only in its
+own portal, so against it the chat says "voice_unsupported" and the connect-page card remains the way in.

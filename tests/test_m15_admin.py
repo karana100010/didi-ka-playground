@@ -68,7 +68,8 @@ def test_hosted_without_a_password_turns_admin_off(client, monkeypatch):
     import settings
     monkeypatch.setattr(settings, 'ADMIN_PASSWORD', '')
     monkeypatch.setattr(settings, 'HOSTED', True)
-    r = client.post('/v1/admin/login', headers=WS, json={'user': 'admin', 'password': 'x'})
+    monkeypatch.setattr(settings, 'ACCESS_CODE', 's3cret')  # hosted answers nothing without one
+    r = client.post('/v1/admin/login', headers={**WS, 'X-Access-Code': 's3cret'}, json={'user': 'admin', 'password': 'x'})
     assert r.status_code == 503 and r.json()['error']['code'] == 'admin_off'
 
 

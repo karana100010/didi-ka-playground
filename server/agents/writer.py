@@ -105,7 +105,7 @@ def write(ctx, system, history, fallback):
     """The writer's answer, or fallback() if two tries fail."""
     for temperature in (0.2, 0.5):
         text = clean_answer(ctx.llm([{'role': 'system', 'content': system}, *history, {'role': 'user', 'content': ctx.question}],
-                                    max_tokens=450, temperature=temperature)['content'])
+                                    max_tokens=450, temperature=temperature, purpose='writer')['content'])
         if usable(ctx, text):
             return text
         ctx.emit('writer_rejected', reason='degenerate' if text and degenerate(text) else 'asked for permission again' if text else 'empty',
@@ -113,8 +113,9 @@ def write(ctx, system, history, fallback):
     return fallback()
 
 
-def plain_answer(ctx, registers):
-    """Exact figures stated plainly, by code: the last resort when the writer fails twice."""
+def plain_answer(ctx, registers, strict=False):
+    """Exact figures stated plainly, by code: the last resort when the writer fails twice. strict: None, not an
+    apology, when no register has a figure code can word."""
     hi = ctx.llm_language == 'hi'
     name = str(ctx.didi.get('name_local' if hi else 'name') or '').split(' ')[0]
     lines = []
@@ -135,6 +136,8 @@ def plain_answer(ctx, registers):
             names = catalog.REGISTERS.get(reg.get('table'), (reg.get('register', ''), reg.get('register', '')))
             lines.append(f'{names[0] if hi else names[1]}{when}: ' + ', '.join(figures[:6]))
     if not lines:
+        if strict:
+            return None
         return (f'{name} जी, माफ़ कीजिए, अभी ठीक से जवाब नहीं बन पाया। कृपया फिर से पूछिए।' if hi
                 else f'{name}, sorry, I could not put the answer together. Please ask again.')
     head = f'{name} जी, आपके रिकॉर्ड के अनुसार: ' if hi else f'{name}, according to your records: '

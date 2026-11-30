@@ -446,3 +446,134 @@ function guessUsers(tables) {
 }
 
 refresh();
+
+// --- GRAMStack trial ------------------------------------------------------------------------
+// Trial only: one membership-status request through the reference connector. Nothing here adds a source or reaches Didi.
+
+const gsBody = document.getElementById('gramstack-body');
+const CONSENTED = new Set(['CONSENTED', 'AUTHORIZED']);
+const USED = new Set(['delivery_unknown', 'retrieval_failed', 'retrieval_attempted']);
+const FINAL = new Set(['COMPLETED', 'DELIVERY_UNKNOWN', 'REJECTED', 'DENIED', 'WITHDRAWN', 'EXPIRED', 'FAILED', 'CANCELLED']);
+
+async function gramstackTrial() {
+    let info;
+    try { info = await api('/v1/gramstack/trial'); } catch (error) { gsBody.replaceChildren(errorNotice(error)); return; }
+    const tryButton = h('button', { class: 'btn', type: 'button', disabled: !info.ready, style: 'justify-self:start' }, 'Try GRAMStack');
+    gsBody.replaceChildren(tryButton,
+        info.ready ? null : h('p', { class: 'muted small' }, 'Not available on this server. Missing: ', info.missing.join('; '), '.'));
+    tryButton.addEventListener('click', () => { tryButton.remove(); gsBody.replaceChildren(startForm()); });
+}
+
+function startForm() {
+    const input = h('input', { type: 'text', value: 'member-12345', pattern: '[A-Za-z0-9._\\-]{1,64}', required: true,
+        autocomplete: 'off', spellcheck: 'false' });
+    const message = h('div');
+    const form = h('form', { class: 'stack' },
+        h('div', { class: 'row', style: 'align-items:flex-end' },
+            h('label', { class: 'field', style: 'flex:1 1 260px' }, 'Member reference', input),
+            h('button', { class: 'btn primary', type: 'submit' }, 'Sign in with eSignet')),
+        h('p', { class: 'muted small' }, 'Opens the GRAMStack portal in a new tab, which sends the member to eSignet to sign in, then shows the exact notice to approve.'),
+        message);
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        // Open the tab now, inside the click, so pop-up blockers allow it; point it at the portal once GRAMStack answers.
+        const portal = openPortalTab();
+        busy(form.querySelector('button[type=submit]'), 'Asking GRAMStack…', async () => {
+            try {
+                const started = await api('/v1/gramstack/trial/start', { method: 'POST', body: { member_reference: input.value.trim() } });
+                const opened = Boolean(portal && !portal.closed);
+                if (opened) portal.location.replace(started.interaction_url);
+                gsBody.replaceChildren(trialPanel(started, opened));
+            } catch (error) {
+                if (portal && !portal.closed) portal.close();
+                message.replaceChildren(errorNotice(error));
+            }
+        });
+    });
+    return form;
+}
+
+function openPortalTab() {
+    const tab = window.open('', 'gramstack-portal');
+    if (!tab) return null;  // blocked: the panel shows the link instead
+    tab.opener = null;
+    tab.document.title = 'Opening eSignet…';
+    tab.document.body.textContent = 'Opening the GRAMStack portal and eSignet sign-in…';
+    return tab;
+}
+
+function trialPanel(started, opened = false) {
+    const id = started.request_id;
+    const statusLine = h('p', { class: 'small' });
+    const result = h('div');
+    const fetchButton = h('button', { class: 'btn primary', type: 'button' }, 'Fetch membership status');
+    const checkButton = h('button', { class: 'btn', type: 'button' }, 'Check status');
+    const cancelButton = h('button', { class: 'btn quiet', type: 'button' }, 'Cancel');
+    const again = h('button', { class: 'btn small quiet', type: 'button', style: 'justify-self:start' }, 'Start a new trial request');
+    let current = started.status, fetched = false;
+    const apply = () => {  // after busy(), which re-enables its button
+        fetchButton.disabled = fetched || !CONSENTED.has(current);  // one request, one retrieval
+        cancelButton.disabled = FINAL.has(current);
+    };
+    const show = status => {
+        current = status;
+        statusLine.replaceChildren('Status: ', h('b', { class: 'mono' }, status), ' · request ', h('span', { class: 'mono' }, id));
+    };
+    const act = (button, label, work) => busy(button, label, work).then(apply);
+    // Watch the status while the member signs in and decides, so nobody has to press Check status.
+    const waiting = h('p', { class: 'muted small', role: 'status' });
+    const panel = h('div', { class: 'stack' });
+    const until = Date.now() + 10 * 60 * 1000;
+    const watch = setInterval(async () => {
+        if (!panel.isConnected || CONSENTED.has(current) || FINAL.has(current) || Date.now() > until) {
+            clearInterval(watch);
+            waiting.replaceChildren();
+            return;
+        }
+        try {
+            const status = (await api(`/v1/gramstack/trial/${encodeURIComponent(id)}`)).status;
+            if (status !== current) {
+                show(status);
+                apply();
+                if (CONSENTED.has(status)) toast('Approved in GRAMStack. Fetch is ready.');
+            }
+        } catch { /* keep watching; Check status shows errors */ }
+    }, 3000);
+    const fail = error => result.replaceChildren(h('p', { class: 'notice error', role: 'alert' },
+        h('b', {}, error.code ? `${error.code}: ` : 'Could not do that. '), error.message));
+    checkButton.addEventListener('click', () => act(checkButton, 'Checking…', async () => {
+        try { show((await api(`/v1/gramstack/trial/${encodeURIComponent(id)}`)).status); result.replaceChildren(); } catch (error) { fail(error); }
+    }));
+    cancelButton.addEventListener('click', () => act(cancelButton, 'Cancelling…', async () => {
+        try { show((await api(`/v1/gramstack/trial/${encodeURIComponent(id)}/cancel`, { method: 'POST' })).status); toast('Trial request cancelled'); }
+        catch (error) { fail(error); }
+    }));
+    fetchButton.addEventListener('click', () => act(fetchButton, 'Fetching…', async () => {
+        try {
+            const got = await api(`/v1/gramstack/trial/${encodeURIComponent(id)}/fetch`, { method: 'POST' });
+            const fields = got.rows.flatMap(row => Object.entries(row).map(([k, v]) => `${k} = ${v}`)).join(', ');
+            result.replaceChildren(h('p', { class: 'notice', role: 'status' }, h('b', {}, 'Result: '), h('span', { class: 'mono' }, fields),
+                ' · receipt ', h('span', { class: 'mono' }, got.receipt_id || '—'), '. Shown here only; not saved.'));
+            fetched = true;
+        } catch (error) {
+            fetched = USED.has(error.code);  // the connector spent its one attempt
+            fail(error);
+        }
+    }));
+    again.addEventListener('click', () => gsBody.replaceChildren(startForm()));
+    show(started.status);
+    apply();
+    waiting.replaceChildren(h('span', { class: 'spinner', 'aria-hidden': 'true' }),
+        ' Waiting for the member to sign in on eSignet and approve. This updates by itself.');
+    panel.append(
+        statusLine,
+        h('p', { class: 'small' }, opened ? 'eSignet sign-in opened in a new tab. ' : 'Your browser blocked the new tab. ',
+            h('a', { href: started.interaction_url, target: 'gramstack-portal', rel: 'noopener' },
+                opened ? 'Reopen GRAMStack portal ↗' : 'Open GRAMStack portal ↗')),
+        waiting,
+        h('div', { class: 'row' }, checkButton, fetchButton, cancelButton),
+        result, again);
+    return panel;
+}
+
+gramstackTrial();

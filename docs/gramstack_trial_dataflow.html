@@ -1,0 +1,314 @@
+<title>GRAMStack Trial Flow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Header, scenario tabs + player, caption, a three-lane swimlane diagram beside the step list, then a step table.
+   Edge colours are reference palette slots 1-4, validated (light + dark) with the dataviz validator. Light-mode aqua
+   and yellow sit below 3:1 on the surface, so every edge carries a visible label and the table repeats every step. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --ink: #17212b; --muted: #55626f; --line: #d9dee3; --faint: #c3cad1;
+  --band-browser: #eef0f2; --band-server: #f6ebe1; --band-gs: #e5f1ef; --lane-pg: #9a4b12; --lane-gs: #0c6b62;
+  --k-control: #2a78d6; --k-consent: #eb6834; --k-data: #1baf7a; --k-grant: #eda100;
+  --ok: #1f7a3a; --bad: #b3261e;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --surface: #182128; --ink: #e4e9ed; --muted: #9aa7b2; --line: #2b3640; --faint: #3a4752;
+    --band-browser: #161d23; --band-server: #2c2119; --band-gs: #142a27; --lane-pg: #e09a5f; --lane-gs: #5cc2b5;
+    --k-control: #3987e5; --k-consent: #d95926; --k-data: #199e70; --k-grant: #c98500;
+    --ok: #63c27f; --bad: #ef7a72; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --surface: #182128; --ink: #e4e9ed; --muted: #9aa7b2; --line: #2b3640; --faint: #3a4752;
+  --band-browser: #161d23; --band-server: #2c2119; --band-gs: #142a27; --lane-pg: #e09a5f; --lane-gs: #5cc2b5;
+  --k-control: #3987e5; --k-consent: #d95926; --k-data: #199e70; --k-grant: #c98500;
+  --ok: #63c27f; --bad: #ef7a72; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+}
+.page { max-width: 1360px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.trial { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--k-consent); border: 1px solid currentColor; border-radius: 99px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); }
+h2 { font-size: 22px; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 76ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; cursor: pointer; }
+.tab { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 6px 12px; font-size: 14px; }
+.tab[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.player { display: flex; gap: 6px; align-items: center; }
+.player button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; min-width: 38px; height: 34px; padding: 0 10px; font-size: 14px; }
+.player .count { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+button:focus-visible { outline: 2px solid var(--lane-gs); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { width: 26px; height: 8px; }
+.caption { min-height: 76px; display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.caption .route { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.caption .what { font-size: 16px; font-weight: 500; }
+.caption .why { font-size: 14px; color: var(--muted); }
+.outcome { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; border-radius: 99px; padding: 1px 8px; margin-left: 6px; border: 1px solid currentColor; }
+.outcome.ok { color: var(--ok); } .outcome.bad { color: var(--bad); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+@media (max-width: 1100px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.diagram { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.diagram svg { display: block; min-width: 980px; width: 100%; height: auto; }
+svg text { font-family: var(--font-body); }
+.steps { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); max-height: 640px; overflow-y: auto; }
+.steps ol { list-style: none; margin: 0; padding: 0; }
+.steps li button { display: grid; grid-template-columns: 26px 1fr; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); padding: 8px 12px; font-size: 13px; }
+.steps li button .n { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.steps li button .r { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.steps li button[aria-current="step"] { background: var(--band-browser); box-shadow: inset 3px 0 0 var(--k, var(--ink)); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 720px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+td.mono { font-family: var(--font-mono); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+.note { font-size: 13px; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">Didi ka Playground × GRAMStack · connect page · November 2026 <span class="trial">Trial only</span></div>
+    <h1>GRAMStack Trial Flow</h1>
+    <p class="lede">What happens when someone presses <b>Try GRAMStack</b> on the connect page. The button drives the reference
+      <span style="font-family:var(--font-mono)">GramstackMembershipConnector</span> through the SDK, with the same outcomes
+      <span style="font-family:var(--font-mono)">tests/test_gramstack_sdk_example.py</span> checks. Nothing it fetches reaches Didi.</p>
+  </header>
+
+  <div class="controls">
+    <div class="tabs" role="group" aria-label="Scenario" id="tabs"></div>
+    <div class="player">
+      <button id="prev" aria-label="Previous step">‹</button>
+      <button id="play" aria-label="Play">Play</button>
+      <button id="next" aria-label="Next step">›</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div class="legend" id="legend" aria-label="What each line carries"></div>
+  <div class="caption" aria-live="polite" id="caption"></div>
+
+  <div class="stage">
+    <div class="diagram"><svg id="svg" viewBox="0 0 1040 660" role="img" aria-label="GRAMStack trial dataflow diagram"></svg></div>
+    <div class="steps"><ol id="steps"></ol></div>
+  </div>
+
+  <h2>Every step, as a table</h2>
+  <p class="note">The same steps as the diagram, for reading without colour. Outcome codes are the connector's own
+    <span style="font-family:var(--font-mono)">ConnectorError</span> codes.</p>
+  <div class="scroll"><table id="table"></table></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const W = 180, H = 58;
+const LANES = [
+  { id: 'browser', label: 'Browser', x: 16, w: 228, fill: '--band-browser', ink: '--muted' },
+  { id: 'server', label: 'Playground server (FastAPI)', x: 256, w: 456, fill: '--band-server', ink: '--lane-pg' },
+  { id: 'gs', label: 'GRAMStack', x: 724, w: 300, fill: '--band-gs', ink: '--lane-gs' },
+];
+const NODES = [
+  { id: 'card', lane: 'browser', x: 130, y: 120, t: 'connect.html', s: 'GRAMStack (trial) card' },
+  { id: 'tester', lane: 'browser', x: 130, y: 580, t: 'Tester', s: 'opens the portal link' },
+  { id: 'routes', lane: 'server', x: 590, y: 120, t: '/v1/gramstack/trial', s: 'main.py routes' },
+  { id: 'trial', lane: 'server', x: 590, y: 230, t: 'gramstack_trial.py', s: 'request_id → connector' },
+  { id: 'conn', lane: 'server', x: 590, y: 340, t: 'MembershipConnector', s: 'one attempt, one field' },
+  { id: 'sdk', lane: 'server', x: 590, y: 450, t: 'gramstack.Client', s: 'SDK: OAuth + mTLS' },
+  { id: 'config', lane: 'server', x: 370, y: 450, t: 'Config', s: 'GRAMSTACK_SDK_FIXTURE / env' },
+  { id: 'didi', lane: 'server', x: 370, y: 230, t: 'Didi', s: 'not connected to the trial', ghost: true },
+  { id: 'gateway', lane: 'gs', x: 874, y: 450, t: 'Gateway API', s: 'create · status · grant · cancel' },
+  { id: 'portal', lane: 'gs', x: 874, y: 580, t: 'Consent portal', s: 'shows the exact notice' },
+  { id: 'data', lane: 'gs', x: 874, y: 300, t: 'Data endpoint', s: 'private, mTLS only' },
+];
+const KINDS = [
+  { id: 'control', label: 'Request / status', dash: null },
+  { id: 'consent', label: 'Consent handoff', dash: '7 4' },
+  { id: 'grant', label: 'Single-use grant', dash: '2 4' },
+  { id: 'data', label: 'Member data + receipt', dash: null },
+];
+const UP = ['card', 'routes', 'trial', 'conn', 'sdk'];
+const TO_GW = [...UP, 'gateway'];
+const BACK = p => [...p].reverse();
+
+const START = [
+  { path: ['card', 'routes', 'trial'], kind: 'control', what: 'Card asks whether the trial can run',
+    route: 'GET /v1/gramstack/trial', why: 'Checks the optional SDK is installed and a config exists. If not, the card stays visible but disabled and names what is missing.' },
+  { path: ['config', 'sdk'], kind: 'control', what: 'Server builds the SDK client from config',
+    route: 'gramstack.Client(Config(...))', why: 'Fixture config.json (issuer and redirect_url dropped, as in the tests) or GRAMSTACK_* env for a real gateway.' },
+  { path: TO_GW, kind: 'control', what: 'Start: create a consent request',
+    route: 'POST /v1/gramstack/trial/start → request_consent → client.create', why: 'Asks lokos for shg.membership.membership_status only: single use, valid 300 s, trial purpose and retention policy, fresh idempotency keys.' },
+  { path: BACK(TO_GW), kind: 'consent', what: 'Card gets request_id and the portal link',
+    route: 'accepted.request_id · accepted.interaction_url', why: 'The connector is kept in memory under request_id. A restart forgets it, which is fine for a trial.' },
+];
+const OPEN_PORTAL = { path: ['card', 'tester', 'portal'], kind: 'consent', what: 'Tester opens the GRAMStack portal',
+  route: 'interaction_url', why: 'The approval happens on GRAMStack, not in the playground. A voice yes or the local consent ledger grants nothing here.' };
+const STATUS = { path: TO_GW, kind: 'control', what: 'Check status', route: 'GET /v1/gramstack/trial/{id} → client.status', why: 'Manual check. The card shows PENDING, CONSENTED, REJECTED or CANCELLED.' };
+
+const SCENARIOS = [
+  { id: 'consented', label: 'Consented', steps: [...START, OPEN_PORTAL,
+    { path: ['portal', 'gateway'], kind: 'consent', what: 'Tester approves the exact notice', route: 'status → CONSENTED', why: 'The platform now holds consent for this one request.' },
+    STATUS,
+    { path: TO_GW, kind: 'grant', what: 'Fetch: connector checks status, then asks for a grant', route: 'POST /{id}/fetch → rows() → status + issue_grant', why: 'Only CONSENTED or AUTHORIZED gets a grant. The attempt is marked used before any data is requested.' },
+    { path: ['sdk', 'data'], kind: 'data', what: 'SDK retrieves the one approved field over mTLS', route: "client.retrieve(grant, ['membership_status'])", why: 'Other fields, filters or limits are refused before anything is sent (unsupported_query).' },
+    { path: ['data', 'sdk', 'conn', 'trial', 'routes', 'card'], kind: 'data', what: 'Card shows membership_status and the receipt id', route: "[{membership_status: 'active'}] · receipt_id", why: 'Shown on the card only. Not stored, not added to sources, not given to Didi.', outcome: ['ok', 'shown'] },
+    { path: TO_GW.slice(0, 4), kind: 'control', what: 'A second Fetch is refused', route: 'rows() again → retrieval_attempted (409)', why: 'One request, one retrieval. Start a new trial request to try again.', outcome: ['bad', 'retrieval_attempted'] },
+  ] },
+  { id: 'rejected', label: 'Rejected', steps: [...START, OPEN_PORTAL,
+    { path: ['portal', 'gateway'], kind: 'consent', what: 'Tester rejects in the portal', route: 'status → REJECTED', why: 'The platform records the refusal.' },
+    { path: TO_GW, kind: 'control', what: 'Fetch checks status and stops', route: 'rows() → status REJECTED → consent_required (409)', why: 'No grant is requested and the data endpoint is never called.', outcome: ['bad', 'consent_required'] },
+  ] },
+  { id: 'cancelled', label: 'Cancelled', steps: [...START,
+    { path: TO_GW, kind: 'control', what: 'Tester presses Cancel on the card', route: 'POST /{id}/cancel → connector.cancel()', why: 'Also the way to drop a request before starting one with a different scope.' },
+    { path: TO_GW, kind: 'control', what: 'Fetch checks status and stops', route: 'rows() → status CANCELLED → consent_required (409)', why: 'No grant, no retrieval.', outcome: ['bad', 'consent_required'] },
+  ] },
+  { id: 'dropped', label: 'Connection drops', steps: [...START, OPEN_PORTAL,
+    { path: ['portal', 'gateway'], kind: 'consent', what: 'Tester approves', route: 'status → CONSENTED', why: '' },
+    { path: TO_GW, kind: 'grant', what: 'Grant issued; attempt marked used', route: 'status + issue_grant', why: 'The attempt is recorded before the data request goes out.' },
+    { path: ['sdk', 'data'], kind: 'data', what: 'Data endpoint disconnects mid-response', route: 'retrieve() raises → delivery_unknown (502)', why: 'The data may or may not have been released. The card says to check status and evidence on GRAMStack.', outcome: ['bad', 'delivery_unknown'] },
+    { path: TO_GW.slice(0, 4), kind: 'control', what: 'Retry is refused locally', route: 'rows() again → retrieval_attempted (409)', why: 'No blind retry after an uncertain result.', outcome: ['bad', 'retrieval_attempted'] },
+  ] },
+];
+
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const kindVar = k => `var(--k-${k})`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = { sc: 0, i: 0, timer: null };
+
+// Edge from the border of a to the border of b (rectangle clip).
+function clip(n, toward) {
+  const dx = toward.x - n.x, dy = toward.y - n.y;
+  const sx = dx ? (W / 2 + 4) / Math.abs(dx) : Infinity, sy = dy ? (H / 2 + 4) / Math.abs(dy) : Infinity;
+  const s = Math.min(sx, sy);
+  return [n.x + dx * s, n.y + dy * s];
+}
+function hop(a, b) { const p = clip(a, b), q = clip(b, a); return `M${p[0]},${p[1]}L${q[0]},${q[1]}`; }
+
+const svg = d3.select('#svg');
+const defs = svg.append('defs');
+KINDS.forEach(k => defs.append('marker').attr('id', `arrow-${k.id}`).attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+  .attr('markerWidth', 7).attr('markerHeight', 7).attr('orient', 'auto-start-reverse')
+  .append('path').attr('d', 'M0,0L10,5L0,10z').attr('fill', kindVar(k.id)));
+defs.append('marker').attr('id', 'arrow-faint').attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+  .attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto').append('path').attr('d', 'M0,0L10,5L0,10z').attr('fill', 'var(--faint)');
+
+const lanes = svg.append('g').selectAll('g').data(LANES).join('g');
+lanes.append('rect').attr('x', d => d.x).attr('y', 14).attr('width', d => d.w).attr('height', 632).attr('rx', 10).attr('fill', d => `var(${d.fill})`);
+lanes.append('text').attr('x', d => d.x + 14).attr('y', 40).attr('font-size', 12).attr('font-weight', 600)
+  .attr('letter-spacing', '.06em').attr('fill', d => `var(${d.ink})`).text(d => d.label.toUpperCase());
+
+// Every hop used anywhere, drawn faint as the static map.
+const allHops = new Map();
+SCENARIOS.forEach(sc => sc.steps.forEach(st => st.path.slice(1).forEach((b, k) => {
+  const a = st.path[k]; const key = [a, b].sort().join('|'); if (!allHops.has(key)) allHops.set(key, [a, b]);
+})));
+svg.append('g').selectAll('path').data([...allHops.values()]).join('path')
+  .attr('d', ([a, b]) => hop(byId[a], byId[b])).attr('stroke', 'var(--line)').attr('stroke-width', 2).attr('fill', 'none');
+
+// "Never connected" boundary between the trial and Didi.
+svg.append('path').attr('d', `M${byId.didi.x + W / 2 + 6},${byId.didi.y}L${byId.trial.x - W / 2 - 6},${byId.trial.y}`)
+  .attr('stroke', 'var(--bad)').attr('stroke-width', 2).attr('stroke-dasharray', '3 5').attr('fill', 'none');
+
+const active = svg.append('g');
+const labels = svg.append('g');
+
+const nodes = svg.append('g').selectAll('g').data(NODES).join('g').attr('transform', d => `translate(${d.x - W / 2},${d.y - H / 2})`);
+nodes.append('rect').attr('width', W).attr('height', H).attr('rx', 8).attr('fill', 'var(--surface)')
+  .attr('stroke', d => d.ghost ? 'var(--bad)' : 'var(--faint)').attr('stroke-width', 1.5).attr('stroke-dasharray', d => d.ghost ? '4 4' : null);
+nodes.append('text').attr('x', 12).attr('y', 24).attr('font-size', 13.5).attr('font-weight', 600).attr('fill', 'var(--ink)')
+  .attr('font-family', d => d.t.includes('/') || d.t.includes('.') ? 'var(--font-mono)' : null).text(d => d.t);
+nodes.append('text').attr('x', 12).attr('y', 43).attr('font-size', 11.5).attr('fill', 'var(--muted)').text(d => d.s);
+
+// Legend: colour + dash, so the kind never rests on colour alone.
+const lg = d3.select('#legend').selectAll('span').data(KINDS).join('span');
+lg.append('svg').attr('viewBox', '0 0 26 8').append('line').attr('x1', 1).attr('x2', 25).attr('y1', 4).attr('y2', 4)
+  .attr('stroke', d => kindVar(d.id)).attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('stroke-dasharray', d => d.dash);
+lg.append('span').text(d => d.label);
+
+d3.select('#tabs').selectAll('button').data(SCENARIOS).join('button').attr('class', 'tab').text(d => d.label)
+  .on('click', (e, d) => { stop(); state.sc = SCENARIOS.indexOf(d); state.i = 0; render(); });
+d3.select('#prev').on('click', () => { stop(); go(-1); });
+d3.select('#next').on('click', () => { stop(); go(1); });
+d3.select('#play').on('click', () => state.timer ? stop() : play());
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea')) return;
+  if (e.key === 'ArrowRight') { stop(); go(1); } else if (e.key === 'ArrowLeft') { stop(); go(-1); }
+});
+function go(d) { const n = SCENARIOS[state.sc].steps.length; state.i = (state.i + d + n) % n; render(); }
+function play() { state.timer = setInterval(() => go(1), 2200); d3.select('#play').text('Pause').attr('aria-label', 'Pause'); }
+function stop() { clearInterval(state.timer); state.timer = null; d3.select('#play').text('Play').attr('aria-label', 'Play'); }
+
+function render() {
+  const sc = SCENARIOS[state.sc], st = sc.steps[state.i], kind = KINDS.find(k => k.id === st.kind);
+  d3.selectAll('#tabs button').attr('aria-pressed', (d, i) => i === state.sc);
+  d3.select('#count').text(`${state.i + 1} / ${sc.steps.length}`);
+
+  const hops = st.path.slice(1).map((b, k) => [st.path[k], b]);
+  const paths = active.selectAll('path').data(hops, d => d.join('>')).join('path')
+    .attr('d', ([a, b]) => hop(byId[a], byId[b])).attr('fill', 'none').attr('stroke', kindVar(st.kind))
+    .attr('stroke-width', 2.5).attr('stroke-linecap', 'round').attr('marker-end', `url(#arrow-${st.kind})`);
+  paths.each(function (d, k) {
+    const len = this.getTotalLength(), el = d3.select(this);
+    if (reduce) { el.attr('stroke-dasharray', kind.dash); return; }
+    el.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len)
+      .transition().delay(k * 160).duration(260).ease(d3.easeLinear).attr('stroke-dashoffset', 0)
+      .on('end', function () { d3.select(this).attr('stroke-dasharray', kind.dash).attr('stroke-dashoffset', 0); });
+  });
+
+  // One direct label on the longest hop, in text ink, with a surface halo.
+  const [la, lb] = hops.reduce((m, h) => { const l = Math.hypot(byId[h[0]].x - byId[h[1]].x, byId[h[0]].y - byId[h[1]].y);
+    return l > m.l ? { l, h } : m; }, { l: -1 }).h;
+  const mx = (byId[la].x + byId[lb].x) / 2, my = (byId[la].y + byId[lb].y) / 2;
+  const short = st.route.split(' → ')[0].split(' · ')[0];
+  labels.selectAll('text').data([short]).join('text').attr('x', mx).attr('y', my - 8).attr('text-anchor', 'middle')
+    .attr('font-size', 11.5).attr('font-family', 'var(--font-mono)').attr('fill', 'var(--ink)')
+    .attr('paint-order', 'stroke').attr('stroke', 'var(--surface)').attr('stroke-width', 5).attr('stroke-linejoin', 'round').text(d => d);
+
+  const lit = new Set(st.path);
+  nodes.select('rect').attr('stroke', d => lit.has(d.id) ? kindVar(st.kind) : d.ghost ? 'var(--bad)' : 'var(--faint)')
+    .attr('stroke-width', d => lit.has(d.id) ? 2 : 1.5);
+
+  const cap = d3.select('#caption').html('');
+  cap.append('div').attr('class', 'route').text(`${kind.label} · ${st.route}`);
+  const what = cap.append('div').attr('class', 'what').text(st.what);
+  if (st.outcome) what.append('span').attr('class', `outcome ${st.outcome[0]}`).text(st.outcome[1]);
+  if (st.why) cap.append('div').attr('class', 'why').text(st.why);
+
+  d3.select('#steps').selectAll('li').data(sc.steps, (d, k) => sc.id + k).join('li').html('').append('button')
+    .attr('aria-current', (d, k) => k === state.i ? 'step' : null).style('--k', d => kindVar(d.kind))
+    .on('click', (e, d) => { stop(); state.i = sc.steps.indexOf(d); render(); })
+    .each(function (d, k) {
+      const b = d3.select(this);
+      b.append('span').attr('class', 'n').text(k + 1);
+      const t = b.append('span'); t.append('span').text(d.what); t.append('span').attr('class', 'r').text(d.route);
+    });
+  const cur = document.querySelector('#steps [aria-current="step"]');
+  if (cur) cur.scrollIntoView({ block: 'nearest' });
+}
+
+// Table view: every scenario, every step.
+const table = d3.select('#table');
+table.append('thead').append('tr').selectAll('th').data(['Scenario', '#', 'Step', 'Carries', 'Path', 'Call', 'Outcome']).join('th').text(d => d);
+const rows = SCENARIOS.flatMap(sc => sc.steps.map((st, k) => [sc.label, k + 1, st.what, KINDS.find(x => x.id === st.kind).label,
+  st.path.map(id => byId[id].t).join(' → '), st.route, st.outcome ? st.outcome[1] : '']));
+table.append('tbody').selectAll('tr').data(rows).join('tr').selectAll('td').data(d => d).join('td')
+  .attr('class', (d, i) => i === 4 || i === 5 ? 'mono' : null).text(d => d);
+
+render();
+</script>

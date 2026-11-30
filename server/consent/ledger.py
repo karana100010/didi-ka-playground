@@ -10,6 +10,7 @@ import json
 import re
 import unicodedata
 
+import settings
 from connectors import ConnectorError
 from core import store
 from llm import nvidia
@@ -27,6 +28,12 @@ def register(source, table, lang):
     return names.get(lang) or names.get('en') or table
 
 
+def register_about(source, table):
+    """What a register holds, in English for the planner: the department's own description, else the catalogue's."""
+    names = (source.get('setup', {}).get('registers') or {}).get(table) or {}
+    return names.get('about') or catalog.ABOUT.get(table, '')
+
+
 def field_label(source, table, column, lang):
     labels = ((source.get('setup', {}).get('fields') or {}).get(table) or {}).get(column)
     if not labels:
@@ -38,6 +45,14 @@ def field_label(source, table, column, lang):
 def purpose_text(purpose_id, lang):
     hi, en = catalog.PURPOSES.get(purpose_id, catalog.PURPOSES['other_question'])
     return hi if lang == 'hi' else en
+
+
+def notice(lang):
+    """The parts of the notice beyond what is read and why (DPDP Act s.5(1), Rule 3): who asks, how to withdraw, her
+    rights and whom to call, and the Board."""
+    fiduciary = settings.DATA_FIDUCIARY_HI if lang == 'hi' else settings.DATA_FIDUCIARY_EN
+    return {'fiduciary': catalog.FIDUCIARY[lang].format(fiduciary=fiduciary), 'withdraw': catalog.WITHDRAW[lang],
+            'rights': catalog.RIGHTS[lang].format(contact=settings.GRIEVANCE_CONTACT), 'notice_version': catalog.NOTICE_VERSION}
 
 
 def _join(labels, lang):
@@ -76,15 +91,17 @@ def _statement(sources, items, purpose_id, lang):
         lines.append(template.replace('{source_name}', item['register'][lang]).replace('{fields}', _join(item['labels'][lang], lang))
                      .replace('{purpose}', purpose_text(purpose_id, lang)))
     intro = catalog.INTRO[lang].format(purpose=purpose_text(purpose_id, lang))
-    return {'intro': intro, 'lines': lines, 'retention': catalog.RETENTION[lang], 'ask': catalog.ASK[lang],
-            'speech': ' '.join([intro, *lines, catalog.RETENTION[lang], catalog.ASK[lang]])}
+    told = notice(lang)
+    return {'intro': intro, 'lines': lines, 'retention': catalog.RETENTION[lang], 'ask': catalog.ASK[lang], **told,
+            'speech': ' '.join([told['fiduciary'], intro, *lines, catalog.RETENTION[lang], told['withdraw'], told['rights'],
+                                catalog.ASK[lang]])}
 
 
 def _translated(english, language):
     """Machine translation for languages without written templates. Marked so the operator knows."""
     from bhashini import client as bhashini
     try:
-        out = {k: bhashini.translate(v, 'en', language)['text'] if isinstance(v, str) else
+        out = {k: v if k == 'notice_version' else bhashini.translate(v, 'en', language)['text'] if isinstance(v, str) else
                [bhashini.translate(x, 'en', language)['text'] for x in v] for k, v in english.items()}
         out['machine_translated'] = True
         return out
@@ -195,14 +212,37 @@ def answer(workspace, consent_id, body, language):
     return _readback(row, log, reading, text, language)
 
 
-def withdraw(workspace, consent_id):
+def withdraw(workspace, consent_id, by='button'):
+    """Withdrawal stops further use (DPDP Act s.6(4)-(6)); what was read before stays lawful. The record keeps when and
+    how she withdrew, beside her original decision, and any values still held are marked discarded."""
     row = store.get_consent(consent_id, workspace)
     if not row:
         raise ConnectorError('not_found', 'No such consent request.', 404)
     if row['status'] in ('granted', 'partial', 'pending'):
-        store.set_consent(consent_id, status='withdrawn', decided_at=row['decided_at'] or store.now())
-        store.log(workspace, 'consent_withdrawn', didi_id=row['didi_id'], detail={'consent_id': consent_id})
+        now = store.now()
+        log = {**(row['answer'] or {}), 'withdrawal': {'at': now.isoformat(timespec='seconds'), 'by': by, 'was': row['status']}}
+        store.set_consent(consent_id, status='withdrawn', decided_at=row['decided_at'] or now, answer=log,
+                          discarded_at=row['discarded_at'] or (now if row['status'] != 'pending' else None))
+        store.log(workspace, 'consent_withdrawn', didi_id=row['didi_id'], detail={'consent_id': consent_id, 'by': by})
     return _out(store.get_consent(consent_id), 'hi')
+
+
+def withdraw_session(workspace, session_id, by='voice'):
+    """Withdraw every consent she has given in this login. Returns the ids withdrawn."""
+    ids = [row['id'] for row in store.session_consents(session_id) if row['status'] in ('granted', 'partial')]
+    for consent_id in ids:
+        withdraw(workspace, consent_id, by)
+    return ids
+
+
+def wants_withdrawal(text):
+    """She asks to take her permission back: "मेरी अनुमति वापस लो", "सहमति रद्द करो", "withdraw my consent". A consent word
+    must come first, at most two words before the withdrawal word, so "लोन वापस करने की अनुमति" is not one."""
+    said = normalise(text)
+    consent = '|'.join(re.escape(normalise(w)) for w in catalog.WITHDRAW_WORDS['consent'])
+    back = '|'.join(re.escape(normalise(w)) for w in catalog.WITHDRAW_WORDS['back'])
+    return bool(re.search(rf'(?:{consent})\S*(?:\s+\S+){{0,2}}?\s+(?:{back})', said) or
+                re.search(r'\b(?:withdraw|revoke|cancel|take back)\b(?:\s+\S+){0,2}?\s+(?:consent|permission)\b', said))
 
 
 def _all(row):
@@ -261,8 +301,9 @@ def _explain(row, log, reading, language):
     log['attempts'] = log.get('attempts', 0) + 1
     if log['attempts'] > 2:
         return _decide(row, log, {'by': reading.get('by'), 'decision': 'denied', 'granted': [], 'note': 'no clear answer'}, language)
-    message = {lang: f'{row["purpose"][lang]}, हमें यह जानकारी चाहिए। {catalog.RETENTION["hi"]} {catalog.ASK["hi"]}' if lang == 'hi'
-               else f'{row["purpose"]["en"]}, we need this information. {catalog.RETENTION["en"]} {catalog.ASK["en"]}'
+    message = {lang: f'{row["purpose"][lang]}, हमें यह जानकारी चाहिए। {catalog.RETENTION["hi"]} {catalog.WITHDRAW["hi"]} {catalog.ASK["hi"]}'
+               if lang == 'hi' else
+               f'{row["purpose"]["en"]}, we need this information. {catalog.RETENTION["en"]} {catalog.WITHDRAW["en"]} {catalog.ASK["en"]}'
                for lang in ('hi', 'en')}
     return _pending(row, log, {'by': reading.get('by')}, _localise(message, language), language)
 

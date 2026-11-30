@@ -18,18 +18,27 @@ from .base import MAX_ROWS, Connector, ConnectorError, clean
 MAX_TABLES = 50
 
 
+def _host(url):
+    """Lower case, no trailing dot, and Neon's pooled and direct hosts count as one."""
+    return (url.host or '').lower().rstrip('.').replace('-pooler.', '.', 1)
+
+
 def check_url(url):
     """A Postgres URL the playground may connect to, or ConnectorError."""
     try:
         parsed = make_url((url or '').strip())
     except ArgumentError as error:
         raise ConnectorError('bad_url', 'That is not a database URL. Use postgresql://user:password@host/database.') from error
-    if parsed.get_backend_name() not in ('postgres', 'postgresql') or not parsed.host or not parsed.database:
-        raise ConnectorError('bad_url', 'Only Postgres URLs are accepted, like postgresql://user:password@host/database. '
-                                        'For SQLite, upload the .sqlite file instead.')
+    # The user and password must be in the URL: libpq fills missing ones from the server's own PG* variables (the core
+    # store's credentials on Vercel) and would send them to whatever host the URL names. Other ?options (host, dbname,
+    # passfile, service) could point the connection somewhere the checks below never saw.
+    if parsed.get_backend_name() not in ('postgres', 'postgresql') or not parsed.host or not parsed.database \
+            or not parsed.username or not parsed.password or set(parsed.query) - {'sslmode', 'channel_binding'}:
+        raise ConnectorError('bad_url', 'Only Postgres URLs are accepted, like postgresql://user:password@host/database '
+                                        '(only sslmode may follow it). For SQLite, upload the .sqlite file instead.')
     if settings.DATABASE_URL:
         core = make_url(settings.DATABASE_URL.replace('postgres://', 'postgresql://', 1))
-        if (core.host, core.database) == (parsed.host, parsed.database):
+        if (_host(core), core.database) == (_host(parsed), parsed.database):
             raise ConnectorError('core_database', 'That is the playground\'s own database. Put source tables in a '
                                                   'separate database.')
     return parsed

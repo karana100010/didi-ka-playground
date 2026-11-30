@@ -1,0 +1,6981 @@
+{
+ "flows": [
+  "pe_code"
+ ],
+ "model": "bhashini/google/gemma-4-26B-A4B-it",
+ "runs": [
+  {
+   "flow": "pe_code",
+   "case": "D-001-savings",
+   "status": "done",
+   "answer": "सुनीता जी, बचत रजिस्टर के अनुसार आपकी कुल बचत सितंबर 2026 तक ₹12,000 है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 536,
+   "seconds": 1.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1052,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 521,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-loans",
+   "status": "done",
+   "answer": "सुनीता जी, ऋण रजिस्टर के अनुसार आपका कुल ₹28,993 का कर्ज़ बाकी है। यह दो अलग-अलग ऋणों का कुल योग है। क्या आप अपने ऋणों के बारे में और जानकारी चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 534,
+   "seconds": 2.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 2264,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 526,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-wages",
+   "status": "done",
+   "answer": "सुनीता जी, मज़दूरी रिकॉर्ड के अनुसार पिछले साल आपको कुल ₹11,985 मिले हैं। आपकी महीने की औसत मज़दूरी ₹999 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 547,
+   "seconds": 2.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1796,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 533,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-land",
+   "status": "done",
+   "answer": "सुनीता जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.6 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 454,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 949,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 442,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-income",
+   "status": "done",
+   "answer": "सुनीता जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹2,25,600 रही। आपकी महीने की औसत आमदनी ₹18,800 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 626,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 967,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 615,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-lakhpati",
+   "status": "done",
+   "answer": "सुनीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,24,800 रही, यानी हर महीने औसतन ₹10,400। आमदनी साल में ₹1 लाख से ऊपर है, पर ज़रूरी 4 में से अभी 2 चक्र ही पूरे हुए हैं। नियम के अनुसार आप \"लखपति बनने की राह पर\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 1.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1030,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-turnover",
+   "status": "done",
+   "answer": "सुनीता जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹18,240 है। क्या आप अपना लखपति दीदी स्टेटस जानना चाहती हैं?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 518,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 986,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 505,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-projection",
+   "status": "done",
+   "answer": "सुनीता जी, हर महीने ₹300 जमा करने पर 12 महीने बाद आपकी बचत ₹15,600 होगी। अभी की तरह ₹200 जमा करने पर ₹14,400 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 528,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 999,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 516,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-savings",
+   "status": "done",
+   "answer": "रेखा जी, आपकी कुल बचत ₹16,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 535,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1018,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 524,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-savings-hinglish",
+   "status": "done",
+   "answer": "रेखा जी, आपकी कुल बचत ₹16,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 1379,
+   "seconds": 2.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1189,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 1369,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-loans",
+   "status": "done",
+   "answer": "रेखा जी, ऋण रजिस्टर के अनुसार आपका कुल ₹18,877 का कर्ज़ बाकी है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 559,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 923,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 550,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-land-none",
+   "status": "done",
+   "answer": "रेखा जी, मुझे खेद है कि मैं इस बार आपकी ज़मीन के बारे में जानकारी नहीं देख पाई। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 540,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 912,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 513,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-income",
+   "status": "done",
+   "answer": "रेखा जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,98,000 रही है। आपकी औसत मासिक आमदनी ₹16,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 560,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 954,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 551,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-lakhpati",
+   "status": "done",
+   "answer": "रेखा जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,38,000 रही, यानी हर महीने औसतन ₹11,500। आमदनी साल में ₹1 लाख या उससे ज़्यादा है और 4 कारोबार-चक्र से लगातार बनी हुई है। नियम के अनुसार आप \"लखपति दीदी\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 5,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1280,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-projection",
+   "status": "done",
+   "answer": "रेखा जी, हर महीने ₹400 जमा करने पर 12 महीने बाद आपकी बचत ₹21,300 होगी। अभी की तरह ₹300 जमा करने पर ₹20,100 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 570,
+   "seconds": 2.2,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1588,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 559,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-savings",
+   "status": "done",
+   "answer": "मीना जी, आपकी कुल बचत ₹7,350 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 575,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 913,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 558,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-loans",
+   "status": "done",
+   "answer": "मीना जी, ऋण रजिस्टर के अनुसार आपका ₹8,576 का कर्ज़ बाकी है। यह आपका कुल बकाया ऋण है। क्या आप अपने बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 482,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 919,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 468,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-wages",
+   "status": "done",
+   "answer": "मीना जी, पिछले बारह महीनों में आपको कुल ₹17,388 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹1,449 रही है। सितंबर 2026 के महीने में आपकी मज़दूरी ₹0 दर्ज है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 727,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 998,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 706,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-land",
+   "status": "done",
+   "answer": "मीना जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.8 एकड़ ज़मीन है। क्या आप अपनी खेती के लिए कोई नया व्यवसाय योजना बनाना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 421,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 867,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 408,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-income",
+   "status": "done",
+   "answer": "मीना जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,08,000 रही है। आपकी महीने की औसत आमदनी ₹9,000 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 598,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 944,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 587,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-lakhpati",
+   "status": "done",
+   "answer": "मीना जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹57,600 रही, यानी हर महीने औसतन ₹4,800। आमदनी साल में ₹57,600 है, जो ₹1 लाख से काफ़ी कम है। नियम के अनुसार आप \"अभी नहीं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 33,
+   "seconds": 21.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 21713,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-turnover",
+   "status": "done",
+   "answer": "मीना जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹9,000 है। क्या आप अपना लखपति दीदी स्टेटस चेक करना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 484,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1788,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 477,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-projection",
+   "status": "done",
+   "answer": "मीना जी, हर महीने ₹250 जमा करने पर 12 महीने बाद आपकी बचत ₹10,350 होगी। अभी की तरह ₹150 जमा करने पर ₹9,150 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 559,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1032,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 546,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-savings",
+   "status": "done",
+   "answer": "फूलमती जी, आपकी कुल बचत ₹13,600 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 569,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 855,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 556,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-loans",
+   "status": "done",
+   "answer": "फूलमती जी, ऋण रजिस्टर के अनुसार आपका ₹3,105 का कर्ज़ बाकी है। यह आपके एक ऋण की बकाया राशि है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 503,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 913,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 484,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-wages",
+   "status": "done",
+   "answer": "फूलमती जी, पिछले बारह महीनों में आपको कुल ₹40,977 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹3,415 रही है। सितंबर 2026 के महीने में आपकी मज़दूरी ₹0 दर्ज है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 1430,
+   "seconds": 2.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 977,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 1419,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-land",
+   "status": "done",
+   "answer": "फूलमती जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1.2 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 411,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 905,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 400,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-income",
+   "status": "done",
+   "answer": "फूलमती जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹3,60,000 रही। आपकी औसत मासिक आमदनी ₹30,000 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 588,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 927,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 576,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-lakhpati",
+   "status": "done",
+   "answer": "फूलमती जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹96,000 रही, यानी हर महीने औसतन ₹8,000। आमदनी साल में ₹96,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 16,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1302,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-projection",
+   "status": "done",
+   "answer": "फूलमती जी, हर महीने ₹300 जमा करने पर 12 महीने बाद आपकी बचत ₹17,200 होगी। अभी की तरह ₹200 जमा करने पर ₹16,000 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 553,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 987,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 543,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-savings",
+   "status": "done",
+   "answer": "संतोष जी, आपकी कुल बचत ₹5,400 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 574,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 892,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 564,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-savings-hinglish",
+   "status": "done",
+   "answer": "संतोष जी, आपकी कुल बचत ₹5,400 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 553,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1055,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 543,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-loans",
+   "status": "done",
+   "answer": "संतोष जी, ऋण रजिस्टर के अनुसार आपका ₹5,883 का कर्ज़ बाकी है। यह आपका एक ऋण है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 503,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 884,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 491,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-wages",
+   "status": "done",
+   "answer": "संतोष जी, पिछले बारह महीनों में आपको कुल ₹16,298 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹1,358 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 587,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 967,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 573,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-land",
+   "status": "done",
+   "answer": "संतोष जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1.5 एकड़ ज़मीन है। क्या आप अपनी खेती से जुड़ी किसी योजना के बारे में जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 540,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 898,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 515,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-income",
+   "status": "done",
+   "answer": "संतोष जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹96,000 रही है। आपकी महीने की औसत आमदनी ₹8,000 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 626,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1012,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 609,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-lakhpati",
+   "status": "done",
+   "answer": "संतोष जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹78,000 रही, यानी हर महीने औसतन ₹6,500। आमदनी साल में ₹78,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 57,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1300,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-turnover",
+   "status": "done",
+   "answer": "संतोष जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹8,000 है। क्या आप अपना लखपति दीदी स्टेटस देखना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 466,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 928,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 458,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-projection",
+   "status": "done",
+   "answer": "संतोष जी, हर महीने ₹200 जमा करने पर 12 महीने बाद आपकी बचत ₹7,800 होगी। अभी की तरह ₹100 जमा करने पर ₹6,600 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 537,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1030,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 526,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-savings",
+   "status": "done",
+   "answer": "गीता जी, आपकी कुल बचत ₹1,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 555,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 883,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 545,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-loans-none",
+   "status": "done",
+   "answer": "गीता जी, ऋण रजिस्टर में आपके किसी भी कर्ज की कोई जानकारी नहीं है। इसका मतलब है कि अभी आपका कोई कर्ज बाकी नहीं है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 450,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1017,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 436,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-wages",
+   "status": "done",
+   "answer": "गीता जी, पिछले बारह महीनों में आपको कुल ₹26,622 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹2,218 रही है। सितंबर 2026 के महीने में आपकी मज़दूरी ₹0 दर्ज है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 721,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 942,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 703,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-land",
+   "status": "done",
+   "answer": "गीता जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1 एकड़ ज़मीन है। क्या आप अपनी खेती के लिए कोई नया व्यवसाय योजना बनाना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 401,
+   "seconds": 2.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1882,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 392,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-income",
+   "status": "done",
+   "answer": "गीता जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹60,000 रही है। आपकी महीने की औसत आमदनी ₹5,000 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 561,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1124,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 551,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-lakhpati",
+   "status": "done",
+   "answer": "गीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹48,000 रही, यानी हर महीने औसतन ₹4,000। आमदनी साल में ₹48,000 है, जो ₹1 लाख से काफ़ी कम है। नियम के अनुसार आप \"अभी नहीं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 5,
+   "seconds": 1.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1069,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-projection",
+   "status": "done",
+   "answer": "गीता जी, हर महीने ₹200 जमा करने पर 12 महीने बाद आपकी बचत ₹3,900 होगी। अभी की तरह ₹100 जमा करने पर ₹2,700 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 2622,
+   "seconds": 3.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 992,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 2598,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-savings",
+   "status": "done",
+   "answer": "कमला जी, आपकी कुल बचत ₹15,450 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 547,
+   "seconds": 2.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1479,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 532,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-loans",
+   "status": "done",
+   "answer": "कमला जी, ऋण रजिस्टर के अनुसार आपका ₹1,700 का कर्ज़ बाकी है। यह आपका एक ऋण है। क्या आप अपने बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 761,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 855,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 748,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-wages",
+   "status": "done",
+   "answer": "कमला जी, पिछले बारह महीनों में आपको कुल ₹9,396 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹783 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 609,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 991,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 598,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-land",
+   "status": "done",
+   "answer": "कमला जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.5 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 463,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 901,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 449,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-income",
+   "status": "done",
+   "answer": "कमला जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,50,000 रही। आपकी महीने की औसत आमदनी ₹12,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 586,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1068,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 573,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-lakhpati",
+   "status": "done",
+   "answer": "कमला जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹66,000 रही, यानी हर महीने औसतन ₹5,500। आमदनी साल में ₹66,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 8,
+   "seconds": 1.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 890,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-turnover",
+   "status": "done",
+   "answer": "कमला जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹12,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 473,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 907,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 463,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-projection",
+   "status": "done",
+   "answer": "कमला जी, हर महीने ₹250 जमा करने पर 12 महीने बाद आपकी बचत ₹18,450 होगी। अभी की तरह ₹150 जमा करने पर ₹17,250 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 544,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1010,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 529,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-savings",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். உங்கள் சேமிப்பு நிலையைத் தொடர்ந்து கண்காணிக்க விரும்புகிறீர்களா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 616,
+   "seconds": 31.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 893,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 601,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-savings-hinglish",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். உங்கள் சேமிப்புத் திட்டத்தைப் பற்றி மேலும் தெரிந்து கொள்ள விரும்புகிறீர்களா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 593,
+   "seconds": 44.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 874,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 581,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-loans",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் கடன் பதிவேட்டின்படி நீங்கள் செலுத்த வேண்டிய நிலுவைத் தொகை ₹14,567 ஆகும். இது உங்கள் தற்போதைய கடன் நிலவரத்தைக் காட்டுகிறது. உங்கள் சேமிப்பைப் பற்றித் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 579,
+   "seconds": 31.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 898,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 567,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-wages",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, கடந்த 12 மாதங்களில் உங்களுக்குக் கிடைத்த மொத்தக் கூலி ₹8,400 ஆகும். உங்கள் கூலிப் பதிவேட்டின்படி, மாதத்திற்குச் சராசரியாக ₹700 கிடைத்துள்ளது. செப்டம்பர் 2026 மாதத்தில் உங்களுக்குக் கூலி எதுவும் கிடைக்கவில்லை. உங்கள் சேமிப்பைப் பற்றித் தெரிந்துகொள்ள விரும்புகிறீர்களா?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 823,
+   "seconds": 32.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1034,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 805,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-land",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் விவசாயப் பதிவேட்டின்படி உங்களிடம் 0.4 ஏக்கர் நிலம் உள்ளது. உங்கள் நிலத்தைப் பற்றி மேலும் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 455,
+   "seconds": 31.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 904,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 438,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-income",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, டிஜிட்டல் ஆजीवிகா பதிவேட்டின்படி கடந்த 12 மாதங்களில் உங்கள் மொத்த வருமானம் ₹1,80,000 ஆகும். உங்கள் மாத சராசரி வருமானம் ₹15,000 ஆக உள்ளது. உங்கள் லக்பதி திதி நிலையைச் சரிபார்க்கலாமா?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 684,
+   "seconds": 32.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1015,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 663,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-lakhpati",
+   "status": "done",
+   "answer": "லட்சுமி, உங்கள் டிஜிட்டல் ஆஜீவிகா பதிவு கடந்த 12 மாதங்களில் ₹1,09,992 இன் வீட்டு வருமானத்தைக் காட்டுகிறது, ஒரு மாதத்திற்கு சுமார் ₹9,166. வருமானம் ஒரு வருடத்திற்கு ₹1,09,992 ஆகும்: வழியில், ஆனால் லக்பதி வரிசை அல்லது அதன் ₹10,000 மாத சராசரிக்கு கீழே. விதியின்படி, நீங்கள் \"நெருங்குகிறீர்கள்\".",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 183,
+   "seconds": 32.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1738,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "answer",
+     "action": "warn",
+     "checks": [
+      "attribution",
+      "figures",
+      "form",
+      "obligations",
+      "period",
+      "units",
+      "verdict"
+     ],
+     "findings": [
+      {
+       "name": "verdict",
+       "ok": false,
+       "severity": "repair",
+       "detail": "lakhpati_status: the outcome APPROACHING is not said"
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-projection",
+   "status": "done",
+   "answer": "Sorry, no answer right now. Please ask again.",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 60774,
+   "seconds": 92.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1088,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 552,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-refused",
+   "status": "done",
+   "answer": "सुनीता जी, इस बार मैं आपकी बचत की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहती हैं या आप अपना लखपति दीदी स्टेटस चेक करना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 484,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 895,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 474,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-refused",
+   "status": "done",
+   "answer": "संतोष जी, इस बार मैं आपकी बचत की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहती हैं या आप अपना कोई नया व्यवसाय शुरू करने की योजना बनाना चाहती हैं?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 512,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 894,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 503,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-partial",
+   "status": "done",
+   "answer": "सुनीता जी, बचत रजिस्टर के अनुसार आपकी कुल बचत ₹12,000 है, जो सितंबर 2026 तक की है। इस बार मैं आपके ऋण के बारे में जानकारी नहीं देख पा रही हूँ। क्या आप अपनी बचत के बारे में और जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 631,
+   "seconds": 2.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1227,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 609,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-partial",
+   "status": "done",
+   "answer": "फूलमती जी, बचत रजिस्टर के अनुसार आपकी कुल बचत ₹13,600 है, जो सितंबर 2026 तक की है। इस बार मैं आपके ऋण के बारे में जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में और जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 629,
+   "seconds": 2.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1296,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 612,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-partial",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். ஆனால், உங்கள் கடன்கள் குறித்த தகவல்களை என்னால் இந்த முறை பார்க்க முடியவில்லை. உங்கள் சேமிப்பைப் பற்றி மேலும் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 662,
+   "seconds": 32.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1821,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 639,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-paused",
+   "status": "done",
+   "answer": "मीना जी, आपके मज़दूरी रिकॉर्ड में पिछले साल की कोई जानकारी नहीं मिली है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1457,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1019,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 424,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "policy",
+       "ok": false,
+       "severity": "block",
+       "detail": "wages_vbg: VB–G RAM G has paused access to vbg_agri.sqlite. The register is unavailable right now."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-paused",
+   "status": "done",
+   "answer": "कमला जी, आपके मज़दूरी रिकॉर्ड में पिछले साल की कोई जानकारी नहीं मिली है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1531,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1026,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 490,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "policy",
+       "ok": false,
+       "severity": "block",
+       "detail": "wages_vbg: VB–G RAM G has paused access to vbg_agri.sqlite. The register is unavailable right now."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-bank-ready",
+   "status": "done",
+   "answer": "सुनीता जी, नियम के अनुसार आपका समूह \"बैंक लोन के लिए तैयार\" है।",
+   "read": [
+    "meetings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 5,
+   "seconds": 1.2,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1146,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-bank-ready",
+   "status": "done",
+   "answer": "फूलमती जी, नियम के अनुसार आपका समूह \"बैंक लोन के लिए तैयार\" है।",
+   "read": [
+    "meetings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 0.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 879,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-bank-member",
+   "status": "done",
+   "answer": "मीना जी, बैंक लोन के लिए समूह का पंचसूत्र का पालन करना बहुत ज़रूरी है। इसमें नियमित बैठकें, बचत, आंतरिक ऋण, समय पर पुनर्भुगतान और हिसाब-किताब का सही होना शामिल है। मैं इस बार आपके समूह की बैठकों की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 1001,
+   "seconds": 1.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 847,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 991,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-bank-member",
+   "status": "done",
+   "answer": "गीता जी, बैंक से लोन लेने के लिए आपके समूह का पंचसूत्र का पालन करना बहुत जरूरी है। इसमें नियमित बैठकें, बचत, आंतरिक ऋण, समय पर कर्ज की वापसी और हिसाब-किताब का सही होना शामिल है। मैं इस बार आपके समूह की बैठकों की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 695,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 867,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 679,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-multiturn",
+   "status": "done",
+   "answer": "रेखा जी, आपकी बचत रजिस्टर के अनुसार सितंबर 2026 तक आपकी कुल बचत ₹16,500 है। आप हर महीने ₹300 जमा कर रही हैं। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 628,
+   "seconds": 2.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 940,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 605,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-multiturn",
+   "status": "done",
+   "answer": "गीता जी, बचत रजिस्टर के अनुसार आपकी कुल बचत ₹1,500 है। यह बचत सितंबर 2026 तक की है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 521,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 951,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 509,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-general",
+   "status": "done",
+   "answer": "सुनीता जी, पंचसूत्र का मतलब है वे पाँच अच्छी आदतें जो हर स्वयं सहायता समूह को अपनानी चाहिए। इसमें नियमित बैठक करना, नियमित बचत करना, समूह के भीतर ऋण देना, समय पर कर्ज चुकाना और हिसाब-किताब का रजिस्टर अपडेट रखना शामिल है। बैंक से मदद लेने के लिए इन पाँचों बातों का पालन करना बहुत जरूरी होता है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1519,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 694,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 815,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-general",
+   "status": "done",
+   "answer": "फूलमती जी, लखपति दीदी वह महिला है जिसकी घर की सालाना कमाई ₹1,00,000 या उससे ज़्यादा हो। इसके साथ ही उनकी महीने की औसत कमाई ₹10,000 से ऊपर होनी चाहिए। यह कमाई कम से कम चार मौसमों या व्यापार चक्रों तक लगातार बनी रहनी चाहिए। क्या आप अपनी लखपति दीदी बनने की स्थिति जानना चाहती हैं?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1534,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 770,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 756,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-general",
+   "status": "done",
+   "answer": "कमला जी, बैंक लिंकेज का मतलब है कि बैंक आपकी स्वयं सहायता समूह को ऋण देते हैं। जब आपका समूह पंचसूत्र का पालन करता है, जैसे नियमित बैठक और बचत, तो बैंक से मदद मिलना आसान हो जाता है। इससे आप अपने समूह के माध्यम से काम बढ़ा सकती हैं। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1765,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1106,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 645,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-vague",
+   "status": "done",
+   "answer": "नमस्ते रेखा जी, मैं आपकी क्या मदद कर सकती हूँ? क्या आप अपने बचत, ऋण, या किसी नए व्यवसाय के बारे में जानना चाहती हैं?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 1,
+   "run_ms": 838,
+   "seconds": 0.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 835,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-vague",
+   "status": "done",
+   "answer": "क्या आप अपनी बचत, लोन या किसी काम से होने वाली कमाई के बारे में जानना चाहती हैं?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 1,
+   "run_ms": 60978,
+   "seconds": 61.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 788,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-savings",
+   "status": "done",
+   "answer": "सुनीता जी, आपकी कुल बचत ₹12,000 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 544,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 914,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 533,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-loans",
+   "status": "done",
+   "answer": "सुनीता जी, ऋण रजिस्टर के अनुसार आपका कुल ₹28,993 का कर्ज़ बाकी है। यह दो अलग-अलग ऋणों का जोड़ है। क्या आप अपने ऋणों के बारे में और जानकारी चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 552,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 892,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 538,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-wages",
+   "status": "done",
+   "answer": "सुनीता जी, मज़दूरी रिकॉर्ड के अनुसार पिछले साल आपको कुल ₹11,985 मिले हैं। आपकी महीने की औसत मज़दूरी ₹999 रही है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 568,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1038,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 554,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-land",
+   "status": "done",
+   "answer": "सुनीता जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.6 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 458,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 905,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 445,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-income",
+   "status": "done",
+   "answer": "सुनीता जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹2,25,600 रही। आपकी महीने की औसत आमदनी ₹18,800 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 617,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1020,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 609,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-lakhpati",
+   "status": "done",
+   "answer": "सुनीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,24,800 रही, यानी हर महीने औसतन ₹10,400। आमदनी साल में ₹1 लाख से ऊपर है, पर ज़रूरी 4 में से अभी 2 चक्र ही पूरे हुए हैं। नियम के अनुसार आप \"लखपति बनने की राह पर\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 7,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1314,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-turnover",
+   "status": "done",
+   "answer": "सुनीता जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹18,240 है। क्या आप अपना लखपति दीदी स्टेटस जानना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 479,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 930,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 472,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-projection",
+   "status": "done",
+   "answer": "सुनीता जी, हर महीने ₹300 जमा करने पर 12 महीने बाद आपकी बचत ₹15,600 होगी। अभी की तरह ₹200 जमा करने पर ₹14,400 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 610,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1030,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 591,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-savings",
+   "status": "done",
+   "answer": "रेखा जी, आपकी कुल बचत ₹16,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 563,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1030,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 548,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-savings-hinglish",
+   "status": "done",
+   "answer": "रेखा जी, आपकी कुल बचत ₹16,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं या अपना ऋण देखना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 559,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 876,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 547,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-loans",
+   "status": "done",
+   "answer": "रेखा जी, ऋण रजिस्टर के अनुसार आपका ₹18,877 का कर्ज़ बाकी है। यह आपका एक ऋण है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 541,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 899,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 532,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-land-none",
+   "status": "done",
+   "answer": "रेखा जी, मुझे खेद है कि मैं इस बार आपकी ज़मीन के बारे में जानकारी नहीं देख पाई। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 463,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 895,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 452,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-income",
+   "status": "done",
+   "answer": "रेखा जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,98,000 रही है। आपकी महीने की औसत आमदनी ₹16,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 566,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 959,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 559,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-lakhpati",
+   "status": "done",
+   "answer": "रेखा जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,38,000 रही, यानी हर महीने औसतन ₹11,500। आमदनी साल में ₹1 लाख या उससे ज़्यादा है और 4 कारोबार-चक्र से लगातार बनी हुई है। नियम के अनुसार आप \"लखपति दीदी\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 1.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 981,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-projection",
+   "status": "done",
+   "answer": "रेखा जी, हर महीने ₹400 जमा करने पर 12 महीने बाद आपकी बचत ₹21,300 होगी। अभी की तरह ₹300 जमा करने पर ₹20,100 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 523,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1030,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 514,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-savings",
+   "status": "done",
+   "answer": "मीना जी, आपकी कुल बचत ₹7,350 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं या अपना लखपति दीदी स्टेटस देखना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 650,
+   "seconds": 6.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 5392,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 637,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-loans",
+   "status": "done",
+   "answer": "मीना जी, ऋण रजिस्टर के अनुसार आपका कुल ₹8,576 का कर्ज़ बाकी है। यह आपके एक ऋण की बकाया राशि है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 520,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 913,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 507,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-wages",
+   "status": "done",
+   "answer": "मीना जी, पिछले बारह महीनों में आपको कुल ₹17,388 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹1,449 रही है। सितंबर 2026 के महीने में आपकी मज़दूरी ₹0 दर्ज है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 732,
+   "seconds": 1.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1065,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 718,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-land",
+   "status": "done",
+   "answer": "मीना जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.8 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 419,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 894,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 407,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-income",
+   "status": "done",
+   "answer": "मीना जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,08,000 रही है। आपकी महीने की औसत आमदनी ₹9,000 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 566,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 948,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 558,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-lakhpati",
+   "status": "done",
+   "answer": "मीना जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹57,600 रही, यानी हर महीने औसतन ₹4,800। आमदनी साल में ₹57,600 है, जो ₹1 लाख से काफ़ी कम है। नियम के अनुसार आप \"अभी नहीं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 0.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 853,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-turnover",
+   "status": "done",
+   "answer": "मीना जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹9,000 है। क्या आप अपना लखपति दीदी स्टेटस देखना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 465,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 917,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 450,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-projection",
+   "status": "done",
+   "answer": "मीना जी, हर महीने ₹250 जमा करने पर 12 महीने बाद आपकी बचत ₹10,350 होगी। अभी की तरह ₹150 जमा करने पर ₹9,150 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 561,
+   "seconds": 2.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1855,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 545,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-savings",
+   "status": "done",
+   "answer": "फूलमती जी, आपकी कुल बचत ₹13,600 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 1283,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 900,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 1268,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-loans",
+   "status": "done",
+   "answer": "फूलमती जी, ऋण रजिस्टर के अनुसार आपका कुल ₹3,105 का कर्ज़ बाकी है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 468,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 878,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 454,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-wages",
+   "status": "done",
+   "answer": "फूलमती जी, पिछले बारह महीनों में आपको कुल ₹40,977 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹3,415 रही है। सितंबर 2026 के महीने में आपकी मज़दूरी ₹0 दर्ज है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 726,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 974,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 714,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-land",
+   "status": "done",
+   "answer": "फूलमती जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1.2 एकड़ ज़मीन है। क्या आप अपनी खेती के लिए कोई नया बिजनेस प्लान बनाना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 443,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1828,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 435,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-income",
+   "status": "done",
+   "answer": "फूलमती जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹3,60,000 रही। आपकी महीने की औसत आमदनी ₹30,000 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 573,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 940,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 565,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-lakhpati",
+   "status": "done",
+   "answer": "फूलमती जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹96,000 रही, यानी हर महीने औसतन ₹8,000। आमदनी साल में ₹96,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 5,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1290,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-projection",
+   "status": "done",
+   "answer": "फूलमती जी, हर महीने ₹300 जमा करने पर 12 महीने बाद आपकी बचत ₹17,200 होगी। अभी की तरह ₹200 जमा करने पर ₹16,000 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 561,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1007,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 551,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-savings",
+   "status": "done",
+   "answer": "संतोष जी, आपकी कुल बचत ₹5,400 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 574,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 911,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 566,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-savings-hinglish",
+   "status": "done",
+   "answer": "संतोष जी, आपकी कुल बचत ₹5,400 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 553,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 883,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 545,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-loans",
+   "status": "done",
+   "answer": "संतोष जी, ऋण रजिस्टर के अनुसार आपका ₹5,883 का कर्ज़ बाकी है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 451,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 844,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 439,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-wages",
+   "status": "done",
+   "answer": "संतोष जी, पिछले बारह महीनों में आपको कुल ₹16,298 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹1,358 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 602,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 986,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 587,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-land",
+   "status": "done",
+   "answer": "संतोष जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1.5 एकड़ ज़मीन है। क्या आप अपनी खेती से जुड़ी कोई और जानकारी जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 444,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 876,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 420,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-income",
+   "status": "done",
+   "answer": "संतोष जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹96,000 रही है। आपकी महीने की औसत आमदनी ₹8,000 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 623,
+   "seconds": 2.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1633,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 611,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-lakhpati",
+   "status": "done",
+   "answer": "संतोष जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹78,000 रही, यानी हर महीने औसतन ₹6,500। आमदनी साल में ₹78,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 18,
+   "seconds": 1.2,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1138,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-turnover",
+   "status": "done",
+   "answer": "संतोष जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹8,000 है। क्या आप अपना लखपति दीदी स्टेटस जानना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 483,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 909,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 467,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-projection",
+   "status": "done",
+   "answer": "संतोष जी, हर महीने ₹200 जमा करने पर 12 महीने बाद आपकी बचत ₹7,800 होगी। अभी की तरह ₹100 जमा करने पर ₹6,600 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 559,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1024,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 548,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-savings",
+   "status": "done",
+   "answer": "गीता जी, आपकी कुल बचत ₹1,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 569,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 882,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 560,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-loans-none",
+   "status": "done",
+   "answer": "गीता जी, ऋण रजिस्टर में आपके किसी भी कर्ज की कोई जानकारी नहीं है। इसका मतलब है कि अभी आपका कोई कर्ज बाकी नहीं है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 477,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 886,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 468,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-wages",
+   "status": "done",
+   "answer": "गीता जी, पिछले बारह महीनों में आपको कुल ₹26,622 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹2,218 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 564,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1038,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 555,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-land",
+   "status": "done",
+   "answer": "गीता जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1 एकड़ ज़मीन है। क्या आप अपनी खेती के लिए कोई नया व्यवसाय योजना बनाना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 441,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1184,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 423,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-income",
+   "status": "done",
+   "answer": "गीता जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹60,000 रही है। आपकी महीने की औसत आमदनी ₹5,000 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 839,
+   "seconds": 2.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1059,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 825,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-lakhpati",
+   "status": "done",
+   "answer": "गीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹48,000 रही, यानी हर महीने औसतन ₹4,000। आमदनी साल में ₹48,000 है, जो ₹1 लाख से काफ़ी कम है। नियम के अनुसार आप \"अभी नहीं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1299,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-projection",
+   "status": "done",
+   "answer": "गीता जी, हर महीने ₹200 जमा करने पर 12 महीने बाद आपकी बचत ₹3,900 होगी। अभी की तरह ₹100 जमा करने पर ₹2,700 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 639,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1072,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 628,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-savings",
+   "status": "done",
+   "answer": "कमला जी, आपकी कुल बचत ₹15,450 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 594,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 901,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 579,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-loans",
+   "status": "done",
+   "answer": "कमला जी, ऋण रजिस्टर के अनुसार आपका ₹1,700 का कर्ज़ बाकी है। यह आपका एक ऋण है। क्या आप अपने बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 517,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 892,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 506,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-wages",
+   "status": "done",
+   "answer": "कमला जी, पिछले बारह महीनों में आपको कुल ₹9,396 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹783 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 602,
+   "seconds": 1.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1031,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 572,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-land",
+   "status": "done",
+   "answer": "कमला जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.5 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 598,
+   "seconds": 2.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1422,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 586,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-income",
+   "status": "done",
+   "answer": "कमला जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,50,000 रही। आपकी महीने की औसत आमदनी ₹12,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 577,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 938,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 566,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-lakhpati",
+   "status": "done",
+   "answer": "कमला जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹66,000 रही, यानी हर महीने औसतन ₹5,500। आमदनी साल में ₹66,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 12,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1275,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-turnover",
+   "status": "done",
+   "answer": "कमला जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹12,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 685,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 941,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 666,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-projection",
+   "status": "done",
+   "answer": "कमला जी, हर महीने ₹250 जमा करने पर 12 महीने बाद आपकी बचत ₹18,450 होगी। अभी की तरह ₹150 जमा करने पर ₹17,250 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 544,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1131,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 524,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-savings",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். உங்கள் சேமிப்புத் திட்டத்தைப் பற்றி மேலும் தெரிந்துகொள்ள விரும்புகிறீர்களா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 658,
+   "seconds": 31.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 855,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 632,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-savings-hinglish",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். உங்கள் சேமிப்புத் திட்டத்தைப் பற்றி மேலும் தெரிந்துகொள்ள விரும்புகிறீர்களா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 604,
+   "seconds": 31.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 908,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 583,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-loans",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் கடன் பதிவேட்டின்படி நீங்கள் செலுத்த வேண்டிய நிலுவைத் தொகை ₹14,567 ஆகும். இது உங்கள் தற்போதைய கடன் நிலவரத்தைக் காட்டுகிறது. உங்கள் சேமிப்பைப் பற்றித் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 570,
+   "seconds": 31.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 937,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 558,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-wages",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, கடந்த 12 மாதங்களில் உங்களுக்குக் கிடைத்த மொத்தக் கூலி ₹8,400 ஆகும். VB–G RAM G கூலிப் பதிவேட்டின்படி உங்கள் மாத சராசரி கூலி ₹700 ஆகும். செப்டம்பர் 2026 மாதத்தில் உங்களுக்குக் கூலி எதுவும் வரவில்லை. உங்கள் சேமிப்பைப் பற்றித் தெரிந்துகொள்ள விரும்புகிறீர்களா?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 795,
+   "seconds": 32.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 940,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 776,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-land",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் விவசாயப் பதிவேட்டின்படி உங்களிடம் 0.4 ஏக்கர் நிலம் உள்ளது. உங்கள் நிலத்தைப் பற்றி மேலும் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 440,
+   "seconds": 31.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 910,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 429,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-income",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, டிஜிட்டல் ஆजीवிகா பதிவேட்டின்படி கடந்த ஒரு வருடத்தில் உங்கள் மொத்த வருமானம் ₹1,80,000 ஆகும். உங்கள் மாத சராசரி வருமானம் ₹15,000 ஆக உள்ளது. உங்கள் லக்பதி திதி நிலையைச் சரிபார்க்கலாமா?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 668,
+   "seconds": 32.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 972,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 649,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-lakhpati",
+   "status": "done",
+   "answer": "Lakshmi, Your Digital Aajeevika Register shows a household income of ₹1,09,992 over the last 12 months, about ₹9,166 a month. Income is ₹1,09,992 a year: on the way, but below the Lakhpati line or its ₹10,000 monthly average. By the rule, you are \"approaching\".",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 60200,
+   "seconds": 91.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1278,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-projection",
+   "status": "done",
+   "answer": "லட்சுமி, ஒரு மாதத்திற்கு ₹350 சேமிக்க, உங்கள் சேமிப்பு 12 மாதங்களுக்குப் பிறகு ₹24,700 ஆக இருக்கும். இப்போது ஒரு மாதத்திற்கு ₹250 ஐ சேமிப்பது, அது ₹23,500, ஆக இருக்கும், எனவே ₹1,200 அதிகமாக இருக்கும்.",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 913,
+   "seconds": 32.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1003,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 580,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-refused",
+   "status": "done",
+   "answer": "सुनीता जी, इस बार मैं आपकी बचत की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहती हैं या आप अपना लखपति दीदी स्टेटस चेक करना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 520,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 893,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 508,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-refused",
+   "status": "done",
+   "answer": "संतोष जी, इस बार मैं आपकी बचत की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहती हैं या आप अपना कोई नया व्यापार शुरू करने की योजना बनाना चाहती हैं?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 518,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 936,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 471,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-partial",
+   "status": "done",
+   "answer": "सुनीता जी, बचत रजिस्टर के अनुसार आपकी कुल बचत ₹12,000 है, जो सितंबर 2026 तक की है। इस बार मैं आपके ऋण के बारे में जानकारी नहीं देख पा रही हूँ। क्या आप अपनी बचत के बारे में और कुछ जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 610,
+   "seconds": 2.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1791,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 597,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-partial",
+   "status": "done",
+   "answer": "फूलमती जी, बचत रजिस्टर के अनुसार आपकी कुल बचत ₹13,600 है, जो सितंबर 2026 तक की है। इस बार मैं आपके ऋण के बारे में जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में और जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 584,
+   "seconds": 2.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1739,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 576,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-partial",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். ஆனால், உங்கள் கடன் விவரங்களை என்னால் இந்த முறை பார்க்க முடியவில்லை. உங்கள் சேமிப்பைப் பற்றி மேலும் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 654,
+   "seconds": 32.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1982,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 630,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-paused",
+   "status": "done",
+   "answer": "मीना जी, आपके मज़दूरी रिकॉर्ड में पिछले साल की कोई जानकारी नहीं मिली है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1534,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1060,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 456,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "policy",
+       "ok": false,
+       "severity": "block",
+       "detail": "wages_vbg: VB–G RAM G has paused access to vbg_agri.sqlite. The register is unavailable right now."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-paused",
+   "status": "done",
+   "answer": "कमला जी, आपके मज़दूरी रिकॉर्ड में पिछले साल की कोई जानकारी नहीं है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1482,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1041,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 426,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "policy",
+       "ok": false,
+       "severity": "block",
+       "detail": "wages_vbg: VB–G RAM G has paused access to vbg_agri.sqlite. The register is unavailable right now."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-bank-ready",
+   "status": "done",
+   "answer": "सुनीता जी, नियम के अनुसार आपका समूह \"बैंक लोन के लिए तैयार\" है।",
+   "read": [
+    "meetings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 9,
+   "seconds": 0.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 829,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-bank-ready",
+   "status": "done",
+   "answer": "फूलमती जी, नियम के अनुसार आपका समूह \"बैंक लोन के लिए तैयार\" है।",
+   "read": [
+    "meetings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 8,
+   "seconds": 1.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1238,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-bank-member",
+   "status": "done",
+   "answer": "मीना जी, बैंक लोन के लिए समूह का पंचसूत्र का पालन करना बहुत जरूरी है। इसमें नियमित बैठकें, बचत, आंतरिक ऋण, समय पर कर्ज चुकाना और हिसाब-किताब का सही होना शामिल है। आपके समूह की बैठकों के बारे में मैं अभी जानकारी नहीं देख पा रही हूँ। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 705,
+   "seconds": 2.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1251,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 688,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-bank-member",
+   "status": "done",
+   "answer": "गीता जी, बैंक से लोन लेने के लिए आपके समूह का पंचसूत्र का पालन करना बहुत ज़रूरी है। इसमें नियमित बैठकें, बचत, आंतरिक ऋण, समय पर कर्ज की वापसी और हिसाब-किताब का सही होना शामिल है। मैं इस बार आपके समूह की बैठकों की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 715,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 871,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 705,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-multiturn",
+   "status": "done",
+   "answer": "रेखा जी, आपकी बचत रजिस्टर के अनुसार सितंबर 2026 तक आपकी कुल बचत ₹16,500 है। आप हर महीने ₹300 जमा कर रही हैं। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 607,
+   "seconds": 2.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 940,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 589,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-multiturn",
+   "status": "done",
+   "answer": "गीता जी, आपकी बचत रजिस्टर के अनुसार सितंबर 2026 तक आपकी कुल बचत ₹1,500 है। आप हर महीने ₹100 जमा कर रही हैं। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 603,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 924,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 595,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-general",
+   "status": "done",
+   "answer": "सुनीता जी, पंचसूत्र का मतलब है पाँच अच्छी आदतें जो हर स्वयं सहायता समूह को अपनानी चाहिए। इसमें नियमित बैठक करना, नियमित बचत करना, समूह के भीतर ऋण देना, समय पर कर्ज चुकाना और हिसाब-किताब का रजिस्टर अपडेट रखना शामिल है। बैंक से मदद लेने के लिए इन पाँचों बातों का पालन करना बहुत जरूरी होता है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1476,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 716,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 754,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-general",
+   "status": "done",
+   "answer": "फूलमती जी, लखपति दीदी उस महिला को कहते हैं जिसके घर की सालाना कमाई ₹1,00,000 या उससे ज्यादा हो। इसके साथ ही उनकी महीने की औसत कमाई ₹10,000 से अधिक होनी चाहिए। यह कमाई कम से कम चार मौसमों या व्यापार चक्रों तक लगातार बनी रहनी चाहिए। क्या आप अपनी लखपति दीदी बनने की स्थिति जानना चाहती हैं?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1552,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 761,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 779,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-general",
+   "status": "done",
+   "answer": "कमला जी, बैंक लिंकेज का मतलब है कि बैंक आपकी स्वयं सहायता समूह को ऋण देते हैं। जब आपका समूह पंचसूत्र का पालन करता है, जैसे नियमित बैठक और बचत, तो बैंक से मदद मिलना आसान हो जाता है। इससे आप अपने समूह के सदस्यों को काम शुरू करने के लिए पैसे दे सकती हैं। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1422,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 718,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 691,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-vague",
+   "status": "done",
+   "answer": "मैं आपकी किस तरह मदद कर सकती हूँ? क्या आप अपने बचत, ऋण, या किसी नए व्यवसाय के बारे में जानना चाहती हैं?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 1,
+   "run_ms": 812,
+   "seconds": 0.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 803,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-vague",
+   "status": "done",
+   "answer": "உங்கள் சேமிப்பு, கடன் அல்லது ஏதேனும் வேலையிலிருந்து நீங்கள் எவ்வளவு சம்பாதிக்கிறீர்கள் என்பதை அறிய விரும்புகிறீர்களா?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 1,
+   "run_ms": 31034,
+   "seconds": 31.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 752,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-savings",
+   "status": "done",
+   "answer": "सुनीता जी, बचत रजिस्टर के अनुसार आपकी कुल बचत सितंबर 2026 तक ₹12,000 है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं या हम आपके लखपति दीदी बनने के लक्ष्य के बारे में बात करें?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 601,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 901,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 589,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-loans",
+   "status": "done",
+   "answer": "सुनीता जी, ऋण रजिस्टर के अनुसार आपका कुल ₹28,993 का कर्ज़ बाकी है। यह दो अलग-अलग ऋणों का जोड़ है। क्या आप अपने ऋणों के बारे में और जानकारी चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 540,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 879,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 528,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-wages",
+   "status": "done",
+   "answer": "सुनीता जी, मज़दूरी रिकॉर्ड के अनुसार पिछले साल आपको कुल ₹11,985 मिले हैं। आपकी महीने की औसत मज़दूरी ₹999 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 558,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1015,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 546,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-land",
+   "status": "done",
+   "answer": "सुनीता जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.6 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 434,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 926,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 423,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-income",
+   "status": "done",
+   "answer": "सुनीता जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹2,25,600 रही। आपकी औसत मासिक आमदनी ₹18,800 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 600,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1115,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 591,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-lakhpati",
+   "status": "done",
+   "answer": "सुनीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,24,800 रही, यानी हर महीने औसतन ₹10,400। आमदनी साल में ₹1 लाख से ऊपर है, पर ज़रूरी 4 में से अभी 2 चक्र ही पूरे हुए हैं। नियम के अनुसार आप \"लखपति बनने की राह पर\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 7,
+   "seconds": 1.2,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1184,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-turnover",
+   "status": "done",
+   "answer": "सुनीता जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹18,240 है। क्या आप अपना लखपति दीदी स्टेटस जानना चाहती हैं?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 489,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 892,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 479,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-projection",
+   "status": "done",
+   "answer": "सुनीता जी, हर महीने ₹300 जमा करने पर 12 महीने बाद आपकी बचत ₹15,600 होगी। अभी की तरह ₹200 जमा करने पर ₹14,400 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 572,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1024,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 558,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-savings",
+   "status": "done",
+   "answer": "रेखा जी, आपकी कुल बचत ₹16,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 584,
+   "seconds": 3.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 2362,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 561,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-savings-hinglish",
+   "status": "done",
+   "answer": "रेखा जी, आपकी कुल बचत ₹16,500 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 564,
+   "seconds": 2.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1993,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 546,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-loans",
+   "status": "done",
+   "answer": "रेखा जी, ऋण रजिस्टर के अनुसार आपका कुल ₹18,877 का कर्ज़ बाकी है। यह आपका एक ऋण है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 2623,
+   "seconds": 3.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 904,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 2613,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-land-none",
+   "status": "done",
+   "answer": "रेखा जी, मुझे खेद है कि मैं इस बार आपकी ज़मीन के बारे में जानकारी नहीं देख पाई। मैं अन्य चीज़ों में आपकी मदद कर सकती हूँ। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 538,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 891,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 520,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-income",
+   "status": "done",
+   "answer": "रेखा जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,98,000 रही। आपकी महीने की औसत आमदनी ₹16,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 611,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 953,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 599,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-lakhpati",
+   "status": "done",
+   "answer": "रेखा जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,38,000 रही, यानी हर महीने औसतन ₹11,500। आमदनी साल में ₹1 लाख या उससे ज़्यादा है और 4 कारोबार-चक्र से लगातार बनी हुई है। नियम के अनुसार आप \"लखपति दीदी\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 1.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1246,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-projection",
+   "status": "done",
+   "answer": "रेखा जी, हर महीने ₹400 जमा करने पर 12 महीने बाद आपकी बचत ₹21,300 होगी। अभी की तरह ₹300 जमा करने पर ₹20,100 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 534,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1018,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 517,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-savings",
+   "status": "done",
+   "answer": "मीना जी, आपकी कुल बचत ₹7,350 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं या अपना लखपति दीदी स्टेटस देखना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 590,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 884,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 577,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-loans",
+   "status": "done",
+   "answer": "मीना जी, ऋण रजिस्टर के अनुसार आपका ₹8,576 का कर्ज़ बाकी है। यह आपका कुल बकाया ऋण है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 473,
+   "seconds": 2.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 2087,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 460,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-wages",
+   "status": "done",
+   "answer": "मीना जी, पिछले बारह महीनों में आपको कुल ₹17,388 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹1,449 रही है। सितंबर 2026 के महीने में आपकी मज़दूरी ₹0 दर्ज है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 696,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 985,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 684,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-land",
+   "status": "done",
+   "answer": "मीना जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.8 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 420,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 913,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 409,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-income",
+   "status": "done",
+   "answer": "मीना जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,08,000 रही है। आपकी महीने की औसत आमदनी ₹9,000 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 575,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 959,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 567,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-lakhpati",
+   "status": "done",
+   "answer": "मीना जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹57,600 रही, यानी हर महीने औसतन ₹4,800। आमदनी साल में ₹57,600 है, जो ₹1 लाख से काफ़ी कम है। नियम के अनुसार आप \"अभी नहीं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 9,
+   "seconds": 1.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1060,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-turnover",
+   "status": "done",
+   "answer": "मीना जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹9,000 है। क्या आप अपना लखपति दीदी स्टेटस चेक करना चाहती हैं?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 457,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 902,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 446,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-projection",
+   "status": "done",
+   "answer": "मीना जी, हर महीने ₹250 जमा करने पर 12 महीने बाद आपकी बचत ₹10,350 होगी। अभी की तरह ₹150 जमा करने पर ₹9,150 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 566,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1033,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 556,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-savings",
+   "status": "done",
+   "answer": "फूलमती जी, आपकी कुल बचत ₹13,600 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 561,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 913,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 548,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-loans",
+   "status": "done",
+   "answer": "फूलमती जी, ऋण रजिस्टर के अनुसार आपका कुल ₹3,105 का कर्ज़ बाकी है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 454,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 904,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 442,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-wages",
+   "status": "done",
+   "answer": "फूलमती जी, पिछले बारह महीनों में आपको कुल ₹40,977 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹3,415 रही है। सितंबर 2026 के महीने में आपकी मज़दूरी ₹0 दर्ज है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 1249,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 976,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 1233,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-land",
+   "status": "done",
+   "answer": "फूलमती जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1.2 एकड़ ज़मीन है। क्या आप अपनी खेती के लिए कोई नया बिजनेस प्लान बनाना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 460,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 888,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 450,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-income",
+   "status": "done",
+   "answer": "फूलमती जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹3,60,000 रही। आपकी औसत मासिक आमदनी ₹30,000 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 557,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 976,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 550,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-lakhpati",
+   "status": "done",
+   "answer": "फूलमती जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹96,000 रही, यानी हर महीने औसतन ₹8,000। आमदनी साल में ₹96,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1282,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-projection",
+   "status": "done",
+   "answer": "फूलमती जी, हर महीने ₹300 जमा करने पर 12 महीने बाद आपकी बचत ₹17,200 होगी। अभी की तरह ₹200 जमा करने पर ₹16,000 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 548,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1034,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 534,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-savings",
+   "status": "done",
+   "answer": "संतोष जी, आपकी कुल बचत ₹5,400 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 576,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 911,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 560,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-savings-hinglish",
+   "status": "done",
+   "answer": "संतोष जी, आपकी कुल बचत ₹5,400 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 512,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 892,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 501,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-loans",
+   "status": "done",
+   "answer": "संतोष जी, ऋण रजिस्टर के अनुसार आपका ₹5,883 का कर्ज़ बाकी है। यह आपका कुल बकाया ऋण है। क्या आप अपने ऋण के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 495,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 903,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 481,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-wages",
+   "status": "done",
+   "answer": "संतोष जी, पिछले बारह महीनों में आपको कुल ₹16,298 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹1,358 रही है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 814,
+   "seconds": 2.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1060,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 801,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-land",
+   "status": "done",
+   "answer": "संतोष जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1.5 एकड़ ज़मीन है। क्या आप अपनी खेती से जुड़ी किसी योजना के बारे में जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 483,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 899,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 472,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-income",
+   "status": "done",
+   "answer": "संतोष जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹96,000 रही है। आपकी महीने की औसत आमदनी ₹8,000 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 636,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 925,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 623,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-lakhpati",
+   "status": "done",
+   "answer": "संतोष जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹78,000 रही, यानी हर महीने औसतन ₹6,500। आमदनी साल में ₹78,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 19,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1311,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-turnover",
+   "status": "done",
+   "answer": "संतोष जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹8,000 है। क्या आप अपना लखपति दीदी स्टेटस देखना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 491,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 923,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 482,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-projection",
+   "status": "done",
+   "answer": "संतोष जी, हर महीने ₹200 जमा करने पर 12 महीने बाद आपकी बचत ₹7,800 होगी। अभी की तरह ₹100 जमा करने पर ₹6,600 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 589,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1471,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 538,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-savings",
+   "status": "done",
+   "answer": "गीता जी, आपकी कुल बचत ₹1,500 है। यह जानकारी बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 559,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 921,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 530,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-loans-none",
+   "status": "done",
+   "answer": "गीता जी, ऋण रजिस्टर में आपके किसी भी कर्ज की कोई जानकारी नहीं है। इसका मतलब है कि अभी आपका कोई कर्ज बाकी नहीं है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 510,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 909,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 499,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-wages",
+   "status": "done",
+   "answer": "गीता जी, पिछले बारह महीनों में आपको कुल ₹26,622 की मज़दूरी मिली है। मज़दूरी रिकॉर्ड के अनुसार आपकी औसत मासिक मज़दूरी ₹2,218 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 639,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 998,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 626,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-land",
+   "status": "done",
+   "answer": "गीता जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 1 एकड़ ज़मीन है। क्या आप अपनी खेती के लिए कोई नया व्यवसाय योजना बनाना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 416,
+   "seconds": 1.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 881,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 402,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-income",
+   "status": "done",
+   "answer": "गीता जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹60,000 रही। आपकी महीने की औसत आमदनी ₹5,000 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 557,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 924,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 539,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-lakhpati",
+   "status": "done",
+   "answer": "गीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹48,000 रही, यानी हर महीने औसतन ₹4,000। आमदनी साल में ₹48,000 है, जो ₹1 लाख से काफ़ी कम है। नियम के अनुसार आप \"अभी नहीं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 1.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 921,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-projection",
+   "status": "done",
+   "answer": "गीता जी, हर महीने ₹200 जमा करने पर 12 महीने बाद आपकी बचत ₹3,900 होगी। अभी की तरह ₹100 जमा करने पर ₹2,700 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 563,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 980,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 546,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-savings",
+   "status": "done",
+   "answer": "कमला जी, आपकी कुल बचत ₹15,450 है। यह जानकारी आपके बचत रजिस्टर के अनुसार सितंबर 2026 तक की है। क्या आप अपनी लखपति दीदी की स्थिति के बारे में जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 582,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 884,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 573,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-loans",
+   "status": "done",
+   "answer": "कमला जी, ऋण रजिस्टर के अनुसार आपका ₹1,700 का कर्ज़ बाकी है। यह आपका एक ऋण है। क्या आप अपने बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 496,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 929,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 481,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-wages",
+   "status": "done",
+   "answer": "कमला जी, मज़दूरी रिकॉर्ड के अनुसार पिछले बारह महीनों में आपको कुल ₹9,396 मिले हैं। आपकी औसत मासिक मज़दूरी ₹783 रही है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 547,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1026,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 524,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-land",
+   "status": "done",
+   "answer": "कमला जी, आपके कृषि रिकॉर्ड के अनुसार आपके पास 0.5 एकड़ ज़मीन है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 449,
+   "seconds": 2.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1985,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 434,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-income",
+   "status": "done",
+   "answer": "कमला जी, डिजिटल आजीविका रजिस्टर के अनुसार पिछले साल आपकी कुल आमदनी ₹1,50,000 रही। आपकी महीने की औसत आमदनी ₹12,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 705,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 953,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 694,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-lakhpati",
+   "status": "done",
+   "answer": "कमला जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹66,000 रही, यानी हर महीने औसतन ₹5,500। आमदनी साल में ₹66,000 है: राह पर हैं, पर अभी लखपति की सीमा या ₹10,000 महीने के औसत से नीचे। नियम के अनुसार आप \"करीब पहुँच रही हैं\" हैं।",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 12,
+   "seconds": 2.2,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 2066,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-turnover",
+   "status": "done",
+   "answer": "कमला जी, उद्यम रजिस्टर के अनुसार आपके धंधे का महीने का टर्नओवर ₹12,500 है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [
+    "enterprise"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 538,
+   "seconds": 1.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1192,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 488,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-projection",
+   "status": "done",
+   "answer": "कमला जी, हर महीने ₹250 जमा करने पर 12 महीने बाद आपकी बचत ₹18,450 होगी। अभी की तरह ₹150 जमा करने पर ₹17,250 होती, यानी ₹1,200 ज़्यादा जुड़ेंगे।",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 679,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1016,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 658,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-savings",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். உங்கள் சேமிப்புத் திட்டத்தைப் பற்றி மேலும் தெரிந்துகொள்ள விரும்புகிறீர்களா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 625,
+   "seconds": 31.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 920,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 613,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-savings-hinglish",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். உங்கள் சேமிப்புத் திட்டத்தைப் பற்றி மேலும் தெரிந்துகொள்ள விரும்புகிறீர்களா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 607,
+   "seconds": 32.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1240,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 585,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-loans",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் கடன் பதிவேட்டின்படி நீங்கள் செலுத்த வேண்டிய நிலுவைத் தொகை ₹14,567 ஆகும். இது உங்கள் தற்போதைய கடன் தொகையாகும். உங்கள் சேமிப்பைப் பற்றித் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "loans"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 610,
+   "seconds": 31.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 878,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 601,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-wages",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, கடந்த 12 மாதங்களில் உங்களுக்குக் கிடைத்த மொத்தக் கூலி ₹8,400 ஆகும். VB–G RAM G கூலிப் பதிவேட்டின்படி உங்கள் மாத சராசரி கூலி ₹700 ஆகும். செப்டம்பர் 2026 மாதத்தில் உங்களுக்குக் கூலி எதுவும் வரவில்லை. உங்கள் சேமிப்பைப் பற்றித் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "wages_vbg"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 830,
+   "seconds": 32.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 938,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 809,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-land",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் விவசாயப் பதிவேட்டின்படி உங்களிடம் 0.4 ஏக்கர் நிலம் உள்ளது. உங்கள் நிலத்தைப் பற்றி மேலும் தெரிந்துகொள்ள வேண்டுமா?",
+   "read": [
+    "agristack"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 454,
+   "seconds": 31.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 935,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 443,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-income",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, டிஜிட்டல் ஆजीवிகா பதிவேட்டின்படி கடந்த 12 மாதங்களில் உங்கள் மொத்த வருமானம் ₹1,80,000 ஆகும். உங்கள் மாத சராசரி வருமானம் ₹15,000 ஆக உள்ளது. உங்கள் லக்பதி திதி நிலையைச் சரிபார்க்கலாமா?",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 699,
+   "seconds": 31.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 967,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 687,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-lakhpati",
+   "status": "done",
+   "answer": "லட்சுமி, உங்கள் டிஜிட்டல் ஆஜீவிகா பதிவு கடந்த 12 மாதங்களில் ₹1,09,992 இன் வீட்டு வருமானத்தைக் காட்டுகிறது, ஒரு மாதத்திற்கு சுமார் ₹9,166. வருமானம் ஒரு வருடத்திற்கு ₹1,09,992 ஆகும்: வழியில், ஆனால் லக்பதி வரிசை அல்லது அதன் ₹10,000 மாத சராசரிக்கு கீழே. விதியின்படி, நீங்கள் \"நெருங்குகிறீர்கள்\".",
+   "read": [
+    "dar"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 164,
+   "seconds": 31.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 855,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "answer",
+     "action": "warn",
+     "checks": [
+      "attribution",
+      "figures",
+      "form",
+      "obligations",
+      "period",
+      "units",
+      "verdict"
+     ],
+     "findings": [
+      {
+       "name": "verdict",
+       "ok": false,
+       "severity": "repair",
+       "detail": "lakhpati_status: the outcome APPROACHING is not said"
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-projection",
+   "status": "done",
+   "answer": "மன்னிக்கவும், இப்போது பதில் இல்லை. தயவுசெய்து மீண்டும் கேளுங்கள்.",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 30842,
+   "seconds": 62.1,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1050,
+     "cached": false
+    },
+    {
+     "purpose": "projection",
+     "ms": 535,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-refused",
+   "status": "done",
+   "answer": "सुनीता जी, इस बार मैं आपकी बचत की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहती हैं या आप अपना लखपति दीदी स्टेटस चेक करना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 522,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 954,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 511,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-005-refused",
+   "status": "done",
+   "answer": "संतोष जी, इस बार मैं आपकी बचत की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहती हैं या आप अपना कोई नया व्यापार शुरू करने की योजना बनाना चाहती हैं?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 493,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 880,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 485,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "needs_month",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "needs_month",
+       "ok": false,
+       "severity": "repair",
+       "detail": "savings: month added to read cumulative",
+       "feedback": "A running balance needs its month to find the latest one."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-partial",
+   "status": "done",
+   "answer": "सुनीता जी, बचत रजिस्टर के अनुसार आपकी कुल बचत ₹12,000 है, जो सितंबर 2026 तक की है। इस बार मैं आपके ऋण के बारे में जानकारी नहीं देख पा रही हूँ। क्या आप अपनी बचत के बारे में और कुछ जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 597,
+   "seconds": 1.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1215,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 584,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-partial",
+   "status": "done",
+   "answer": "फूलमती जी, बचत रजिस्टर के अनुसार आपकी कुल बचत ₹13,600 है, जो सितंबर 2026 तक की है। इस बार मैं आपके ऋण की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में और जानना चाहेंगी?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 641,
+   "seconds": 2.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1727,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 629,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-partial",
+   "status": "done",
+   "answer": "லட்சுமி அம்மா, உங்கள் சேமிப்புப் பதிவேட்டின்படி செப்டம்பர் 2026 வரை உங்கள் மொத்த சேமிப்பு ₹20,500 ஆகும். ஆனால், உங்கள் கடன் விவரங்களை என்னால் இந்த முறை பார்க்க முடியவில்லை. உங்கள் சேமிப்பைப் பற்றி மேலும் தெரிந்து கொள்ள வேண்டுமா?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 670,
+   "seconds": 32.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1801,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 639,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-paused",
+   "status": "done",
+   "answer": "मीना जी, आपके मज़दूरी रिकॉर्ड में पिछले साल की कोई जानकारी नहीं मिली है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1501,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1054,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 424,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "policy",
+       "ok": false,
+       "severity": "block",
+       "detail": "wages_vbg: VB–G RAM G has paused access to vbg_agri.sqlite. The register is unavailable right now."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-paused",
+   "status": "done",
+   "answer": "कमला जी, आपके मज़दूरी रिकॉर्ड में पिछले साल की कोई जानकारी नहीं मिली है। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1502,
+   "seconds": 1.5,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 1034,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 452,
+     "cached": false
+    }
+   ],
+   "verification": [
+    {
+     "stage": "plan",
+     "action": "repaired",
+     "checks": [
+      "id_field",
+      "policy",
+      "unjustified_table"
+     ],
+     "findings": [
+      {
+       "name": "policy",
+       "ok": false,
+       "severity": "block",
+       "detail": "wages_vbg: VB–G RAM G has paused access to vbg_agri.sqlite. The register is unavailable right now."
+      }
+     ],
+     "position": 0
+    }
+   ]
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-bank-ready",
+   "status": "done",
+   "answer": "सुनीता जी, नियम के अनुसार आपका समूह \"बैंक लोन के लिए तैयार\" है।",
+   "read": [
+    "meetings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 7,
+   "seconds": 1.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 885,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-bank-ready",
+   "status": "done",
+   "answer": "फूलमती जी, नियम के अनुसार आपका समूह \"बैंक लोन के लिए तैयार\" है।",
+   "read": [
+    "meetings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 1,
+   "run_ms": 6,
+   "seconds": 1.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 883,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-003-bank-member",
+   "status": "done",
+   "answer": "मीना जी, बैंक लोन के लिए समूह का पंचसूत्र का पालन करना बहुत ज़रूरी है। इसमें नियमित बैठकें, बचत, आंतरिक ऋण, समय पर पुनर्भुगतान और हिसाब-किताब का सही होना शामिल है। मैं इस बार आपके समूह की बैठकों की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 720,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 848,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 707,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-bank-member",
+   "status": "done",
+   "answer": "गीता जी, बैंक से लोन मिलने के लिए आपके समूह का पंचसूत्र का पालन करना बहुत जरूरी है। इसमें नियमित बैठकें, बचत, आंतरिक ऋण, समय पर कर्ज की वापसी और हिसाब-किताब का सही होना शामिल है। मैं इस बार आपके समूह की बैठकों की जानकारी नहीं देख पाई हूँ। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 710,
+   "seconds": 1.7,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 885,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 699,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-multiturn",
+   "status": "done",
+   "answer": "रेखा जी, आपकी बचत रजिस्टर के अनुसार सितंबर 2026 तक आपकी कुल बचत ₹16,500 है। आप हर महीने ₹300 जमा कर रही हैं। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 623,
+   "seconds": 2.4,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 987,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 606,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-006-multiturn",
+   "status": "done",
+   "answer": "गीता जी, आपकी कुल बचत ₹1,500 है। बचत रजिस्टर के अनुसार यह सितंबर 2026 तक की जमा राशि है। क्या आप अपनी बचत के बारे में कुछ और जानना चाहती हैं?",
+   "read": [
+    "savings"
+   ],
+   "consent_cards": 1,
+   "llm_calls": 2,
+   "run_ms": 546,
+   "seconds": 2.3,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 927,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 538,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-001-general",
+   "status": "done",
+   "answer": "सुनीता जी, पंचसूत्र का मतलब है वे पाँच अच्छी आदतें जो हर स्वयं सहायता समूह को अपनानी चाहिए। इसमें नियमित बैठक करना, नियमित बचत करना, समूह के भीतर ऋण देना, समय पर कर्ज चुकाना और हिसाब-किताब का रजिस्टर अपडेट रखना शामिल है। बैंक से मदद लेने के लिए इन पाँचों बातों का पालन करना बहुत जरूरी है। क्या आप अपनी बचत के बारे में जानना चाहती हैं?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1539,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 731,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 798,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-004-general",
+   "status": "done",
+   "answer": "फूलमती जी, लखपति दीदी उस महिला को कहते हैं जिसकी घर की सालाना कमाई ₹1,00,000 या उससे ज्यादा हो। इसके साथ ही उनकी महीने की औसत कमाई ₹10,000 से अधिक होनी चाहिए। यह कमाई कम से कम चार मौसमों या व्यापार चक्रों तक लगातार बनी रहनी चाहिए। क्या आप अपनी लखपति दीदी बनने की प्रगति देखना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1762,
+   "seconds": 1.8,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 948,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 806,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-007-general",
+   "status": "done",
+   "answer": "कमला जी, बैंक लिंकेज का मतलब है कि बैंक आपकी स्वयं सहायता समूह को ऋण देते हैं। जब आपका समूह पंचसूत्र का पालन करता है, जैसे नियमित बैठक और बचत, तो बैंक से मदद मिलना आसान हो जाता है। इससे आप अपने समूह के सदस्यों को काम के लिए पैसे दे सकती हैं। क्या आप अपनी बचत के बारे में जानना चाहेंगी?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 2,
+   "run_ms": 1549,
+   "seconds": 1.6,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 863,
+     "cached": false
+    },
+    {
+     "purpose": "writer",
+     "ms": 673,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-002-vague",
+   "status": "done",
+   "answer": "मैं आपकी किस तरह मदद कर सकती हूँ? क्या आप अपने बचत, ऋण, या किसी नए व्यवसाय के बारे में जानना चाहती हैं?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 1,
+   "run_ms": 830,
+   "seconds": 0.9,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 825,
+     "cached": false
+    }
+   ],
+   "verification": []
+  },
+  {
+   "flow": "pe_code",
+   "case": "D-008-vague",
+   "status": "done",
+   "answer": "உங்கள் சேமிப்பு, கடன் அல்லது ஏதேனும் வேலையிலிருந்து நீங்கள் எவ்வளவு சம்பாதிக்கிறீர்கள் என்பதை அறிய விரும்புகிறீர்களா?",
+   "read": [],
+   "consent_cards": 0,
+   "llm_calls": 1,
+   "run_ms": 979,
+   "seconds": 1.0,
+   "calls": [
+    {
+     "purpose": "planner",
+     "ms": 791,
+     "cached": false
+    }
+   ],
+   "verification": []
+  }
+ ]
+}

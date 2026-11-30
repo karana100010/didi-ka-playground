@@ -263,6 +263,9 @@ def check_items(contexts, info, raw):
     for item in raw:
         item = item if isinstance(item, dict) else {}
         source = str(item.get('source', ''))
+        if source not in info['tables'] and source not in info['profile']:  # as tools._items: a unique table names its source
+            having = [s for s, tables in {**info['profile'], **info['tables']}.items() if item.get('table') in tables]
+            source = having[0] if len(having) == 1 else source
         if source not in info['tables'] and source not in info['profile']:
             return None, f'Unknown source {item.get("source")!r}. Use a source id from the list in your instructions.'
         table = item.get('table')

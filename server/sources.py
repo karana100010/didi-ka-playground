@@ -154,7 +154,9 @@ def save_wording(workspace, source_id, body):
     """Register names, field labels and sensitivity, and the consent template, as the didi will hear them."""
     source = _get(workspace, source_id)
     tables = source['tables']
-    registers = {t: {lang: str(v)[:80].strip() for lang, v in (names or {}).items() if lang in ('hi', 'en', 'ta') and str(v).strip()}
+    # Names per language, and "about": what the register holds, which the planner reads to choose it.
+    registers = {t: {k: str(v)[:240 if k == 'about' else 80].strip() for k, v in (names or {}).items()
+                     if k in ('hi', 'en', 'ta', 'about') and str(v).strip()}
                  for t, names in (body.get('registers') or {}).items() if t in tables}
     fields = {}
     for table, columns in (body.get('fields') or {}).items():

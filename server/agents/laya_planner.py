@@ -55,15 +55,34 @@ ADDS = {'dairy': ('cows_to_add', r'(?:गाय|भैंस|cows?|buffalo(?:es)
         'tailoring': ('machines_to_add', r'(?:मशीन|machines?)')}
 
 
+# Experimental planner prefs that narrow: keep Laya's k most likely labels per question and ask again with only those.
+# Measured on 10 Nov 2026 (eval/tool_calls_report.html): narrowing lowered plan accuracy, so 'laya' (one pass) stays the default.
+NARROW = {'laya': [], 'laya_top3': [3], 'laya_top5': [5, 3]}
+
+
 def available():
     return laya.health().get('ok', False)
+
+
+def predict(state, ks=()):
+    """Laya's answers to QUESTIONS, asked again with only the k most likely labels for each k in ks."""
+    result = laya.predict(state, QUESTIONS)
+    passes, ms = 1, result.get('ms', 0)
+    for k in ks:
+        keep = {q: sorted(a['probabilities'], key=a['probabilities'].get, reverse=True)[:k] for q, a in result['answers'].items()}
+        questions = {q: {**spec, 'criteria': {lab: text for lab, text in spec['criteria'].items() if lab in keep[q]}} for q, spec in QUESTIONS.items()}
+        again = laya.predict(state, questions)
+        result = {**again, 'answers': {**result['answers'], **again['answers']}}
+        passes, ms = passes + 1, ms + again.get('ms', 0)
+    return {**result, 'ms': ms, 'passes': passes}
 
 
 def plan(ctx, history):
     """A raw plan dict in the LLM planner's format, or None when Laya cannot be reached."""
     state = _state(ctx, history)
+    ks = NARROW.get(ctx.prefs.get('planner'), [])
     try:
-        result = ctx.tool('laya_plan', {'state': state}, lambda: laya.predict(state, QUESTIONS), summary=_summary)
+        result = ctx.tool('laya_plan', {'state': state, 'narrow': ks}, lambda: predict(state, ks), summary=_summary)
     except laya.LayaError as error:
         ctx.emit('status', transient=True, hi='', en=f'Laya unavailable, the LLM plans instead: {error}')
         return None

@@ -40,6 +40,11 @@ def test_access_code(client, monkeypatch):
     assert client.get('/v1/sources', headers=WS).status_code == 401
     assert client.post('/api/bhashini/translate', json={'text': 'hi'}).status_code == 401
     assert client.get('/v1/sources', headers={**WS, 'X-Access-Code': 's3cret'}).status_code == 200
+    monkeypatch.setattr(settings, 'ACCESS_CODE', '')
+    monkeypatch.setattr(settings, 'HOSTED', True)  # on Vercel a missing code closes the API instead of opening it
+    r = client.get('/v1/sources', headers=WS)
+    assert r.status_code == 503 and r.json()['error']['code'] == 'not_configured'
+    assert client.get('/v1/features').status_code == 200
 
 
 def test_samples_login_flow(client):
@@ -130,10 +135,24 @@ def test_upload_rejects_wrong_files(client):
 
 
 def test_sql_url_rules(client):
-    for url in ('sqlite:////etc/passwd', 'mysql://u:p@h/db', 'not a url', 'postgresql://host-only'):
+    for url in ('sqlite:////etc/passwd', 'mysql://u:p@h/db', 'not a url', 'postgresql://host-only',
+                'postgresql://h/db', 'postgresql://u@h/db',  # libpq would add the server's own user and password
+                'postgresql://u:p@h/db?host=other', 'postgresql://u:p@h/db?passfile=/x'):
         r = client.post('/v1/sources/link', headers=WS, json={'sql_url': url})
         assert r.status_code == 422, url
         assert r.json()['error']['code'] == 'bad_url'
+
+
+def test_core_database_cannot_be_linked_as_a_source(monkeypatch):
+    import settings
+    from connectors import ConnectorError
+    from connectors.sql import check_url
+    monkeypatch.setattr(settings, 'DATABASE_URL', 'postgres://core:secret@core-pooler.db.example/neondb?sslmode=require')
+    for host in ('core-pooler.db.example', 'CORE-POOLER.DB.EXAMPLE', 'core-pooler.db.example.', 'core.db.example'):
+        with pytest.raises(ConnectorError) as refused:
+            check_url(f'postgresql://u:p@{host}/neondb')
+        assert refused.value.code == 'core_database', host
+    assert check_url('postgresql://u:p@other.db.example/neondb?sslmode=require').host == 'other.db.example'
 
 
 def test_gsheet_ids():

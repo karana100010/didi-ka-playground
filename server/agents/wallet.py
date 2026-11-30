@@ -158,7 +158,7 @@ def share_answer(ctx, intent):
         {'hi': f'आपका {title["hi"]} {to["hi"]} को भेजा जाएगा{says["hi"]}।',
          'en': f'Your {title["en"]} will be sent to the {to["en"]}{says["en"]}.'}[lang],
         lines[lang], hidden[lang] + {'hi': ' आपकी हाँ सहमति रसीद में दर्ज होगी।', 'en': ' Your answer is kept as a consent receipt.'}[lang],
-        {'hi': 'क्या भेज दूँ?', 'en': 'Shall I send it?'}[lang]) for lang in ('hi', 'en')}
+        {'hi': 'क्या भेज दूँ?', 'en': 'Shall I send it?'}[lang], lang) for lang in ('hi', 'en')}
     items = [{'source_id': 'wallet', 'source_name': 'Wallet', 'table': kind, 'fields': claims,
               'register': title, 'labels': labels}]
     purpose = {'id': 'credential_share', 'hi': f'आपका प्रमाणपत्र {to["hi"]} को भेजने के लिए',
@@ -256,7 +256,7 @@ def save_answer(ctx, intent):
         _join(labels[lang], lang) + '।' if lang == 'hi' else _join(labels[lang], lang) + '.',
         {'hi': 'फ़ाइल का हैश रखा जाएगा, ताकि फ़ाइल बदले तो पता चल जाए। किसी को भेजने से पहले आपसे फिर पूछा जाएगा।',
          'en': 'The file\'s hash is kept, so any change to the file shows. You will be asked again before it is sent to anyone.'}[lang],
-        {'hi': 'क्या आप इस प्लान को मंज़ूर करती हैं?', 'en': 'Do you approve this plan?'}[lang]) for lang in ('hi', 'en')}
+        {'hi': 'क्या आप इस प्लान को मंज़ूर करती हैं?', 'en': 'Do you approve this plan?'}[lang], lang) for lang in ('hi', 'en')}
     items = [{'source_id': 'wallet', 'source_name': 'Wallet', 'table': 'business_plan', 'fields': claims, 'register': title,
               'labels': labels}]
     purpose = {'id': 'plan_approval', 'hi': 'आपके बिज़नेस प्लान को मंज़ूर करके वॉलेट में रखने के लिए',
@@ -278,8 +278,10 @@ def save_answer(ctx, intent):
 
 # --- wording -------------------------------------------------------------------------------------
 
-def _statement(intro, line, retention, ask):
-    return {'intro': intro, 'lines': [line], 'retention': retention, 'ask': ask, 'speech': ' '.join([intro, line, retention, ask])}
+def _statement(intro, line, retention, ask, lang):
+    told = ledger.notice(lang)  # who asks, how to withdraw, her rights (DPDP Act s.5, Rule 3), as for register reads
+    return {'intro': intro, 'lines': [line], 'retention': retention, 'ask': ask, **told,
+            'speech': ' '.join([told['fiduciary'], intro, line, retention, told['withdraw'], told['rights'], ask])}
 
 
 def _name(ctx):

@@ -1,5 +1,6 @@
 import { LANGUAGES, api, authHeaders, errorNotice, h, requestAccessCode, session, toast, topBar, workspace } from '/api.js';
 import { createBhashini } from '/bhashini.js';
+import { createJoin } from '/chat-join.js?v=20261109a';
 // History helpers go through the namespace so a stale cached api.js cannot break the page with a missing export.
 import * as apiModule from '/api.js';
 
@@ -19,6 +20,8 @@ const TEXT = {
         stepCalc: 'हिसाब लगाया', stepScheme: 'योजना की जानकारी देखी', stepDiscard: 'आपकी जानकारी हटा दी',
         planFile: 'बिज़नेस प्लान (Excel)', download: 'डाउनलोड करें', stepPlan: 'बिज़नेस प्लान बनाया',
         stepChart: 'बचत का अनुमान लगाया', after: m => `${m} महीने बाद`, more: v => `${v} ज़्यादा जमा`, less: v => `${v} कम जमा`, target: 'लक्ष्य',
+        rateQ: 'यह जवाब सही था?', rateRight: 'सही', rateWrong: 'गलत', suggest: 'सही जवाब क्या होना चाहिए? किसी भी भाषा में लिखिए।',
+        sendRating: 'भेजें', rated: 'धन्यवाद, आपकी राय सहेज ली गई।', ratedHi: 'हिंदी में:',
     },
     ta: {
         audioFailed: 'ஒலி இயங்கவில்லை. பதிலைப் படியுங்கள் அல்லது கேளுங்கள் என்பதை அழுத்துங்கள்.', speak: 'பேசத் தொடங்குங்கள்', stop: 'நிறுத்து', listening: 'கேட்கிறோம்… பேசுங்கள்', transcribing: 'புரிந்துகொள்கிறோம்…', thinking: 'பதில் தயாராகிறது…', speaking: 'பதிலைக் கேளுங்கள்… மைக் இடைநிறுத்தப்பட்டுள்ளது',
@@ -34,6 +37,8 @@ const TEXT = {
         stepBlocked: 'ஒரு பதிவேட்டைப் பார்க்க முடியவில்லை', stepCalc: 'கணக்கிடப்பட்டது', stepScheme: 'திட்டத் தகவல் பார்க்கப்பட்டது',
         stepDiscard: 'உங்கள் தகவல் நீக்கப்பட்டது', planFile: 'வணிகத் திட்டம் (Excel)', download: 'பதிவிறக்கு', stepPlan: 'வணிகத் திட்டம் உருவாக்கப்பட்டது',
         stepChart: 'சேமிப்பு கணிக்கப்பட்டது', after: m => `${m} மாதங்களுக்குப் பிறகு`, more: v => `${v} கூடுதல் சேமிப்பு`, less: v => `${v} குறைவான சேமிப்பு`, target: 'இலக்கு',
+        rateQ: 'இந்தப் பதில் சரியா?', rateRight: 'சரி', rateWrong: 'தவறு', suggest: 'சரியான பதில் என்ன? எந்த மொழியிலும் எழுதுங்கள்.',
+        sendRating: 'அனுப்பு', rated: 'நன்றி, உங்கள் கருத்து சேமிக்கப்பட்டது.', ratedHi: 'இந்தியில்:',
     },
     en: {
         audioFailed: 'Audio could not play. Read the reply or tap Listen.', speak: 'Start conversation', stop: 'Stop', listening: 'Listening… speak now', transcribing: 'Understanding…', thinking: 'Preparing the answer…', speaking: 'Listen to the reply… microphone paused',
@@ -49,6 +54,8 @@ const TEXT = {
         stepCalc: 'Did the arithmetic', stepScheme: 'Looked up scheme facts', stepDiscard: 'Deleted your information',
         planFile: 'Business plan (Excel)', download: 'Download', stepPlan: 'Built your business plan',
         stepChart: 'Projected your savings', after: m => `After ${m} months`, more: v => `${v} more saved`, less: v => `${v} less saved`, target: 'Target',
+        rateQ: 'Was this answer right?', rateRight: 'Correct', rateWrong: 'Incorrect', suggest: 'What should the answer have been? Write it in any language.',
+        sendRating: 'Send', rated: 'Thanks, your rating is saved.', ratedHi: 'In Hindi:',
     },
 };
 
@@ -68,17 +75,25 @@ let state = { session: null, didi: null, prefs: null, t: TEXT.hi, models: null, 
 els.status = els['voice-status'];
 const sessionId = session.get();
 const adminDidi = new URLSearchParams(location.search).get('admin');
+const joinLanguage = ['hi', 'en'].includes(new URLSearchParams(location.search).get('join')) ? new URLSearchParams(location.search).get('join') : null;
 if (adminDidi) {
     // An admin viewing a didi: drawn by the admin view section at the end, once the chart helpers are defined.
-} else if (!sessionId) {
+} else if (!sessionId || joinLanguage) {
     els.msgs.append(h('p', { class: 'notice' }, 'Nobody is logged in. ', h('a', { href: '/connect#login-step' }, 'Log in as a didi')));
     els.mic.disabled = true;
+    offerJoin();
 } else {
     try {
         const data = await api(`/v1/sessions/${sessionId}`);
         state = { ...state, session: data, didi: data.didi, prefs: data.prefs, t: TEXT[data.didi.language] || TEXT.en };
         renderHeader();
         greet();
+        const graphButton = document.getElementById('graph-toggle');
+        graphButton.hidden = false;
+        graphButton.addEventListener('click', async () => {
+            const { openChatGraph } = await import('/chat-graph.js?v=20261118');
+            openChatGraph({ api, h, sessionId, language: state.didi.language });
+        });
         for (const turn of data.turns) renderPastTurn(turn);
         renderPanel();
         const last = data.turns.at(-1);
@@ -121,6 +136,44 @@ function greet() {
     });
 }
 
+// --- a new member joins through GRAMStack (chat-join.js) ------------------------------------
+
+async function offerJoin() {
+    let info;
+    try { info = await api('/v1/gramstack/trial'); } catch { return; }
+    if (!info.ready) return;
+    if (joinLanguage) { startJoin(joinLanguage); return; }
+    els.msgs.append(h('section', { class: 'consent', id: 'join-offer' },
+        h('div', { class: 'consent-h' }, h('span', {}, 'New member? · नई सदस्य?')),
+        h('p', { class: 'small muted' }, 'Join by talking to Didi: she checks your SHG membership with GRAMStack and asks your permission here in the chat.'),
+        h('div', { class: 'btns hi' },
+            h('button', { class: 'btn primary', type: 'button', onclick: () => startJoin('hi') }, 'हिंदी में जुड़ें'),
+            h('button', { class: 'btn', type: 'button', onclick: () => startJoin('en') }, 'Join in English'))));
+}
+
+function startJoin(language) {
+    endVoice();
+    els.msgs.replaceChildren();
+    const join = createJoin({
+        api, h, language,
+        say: (text, { note, bubble = true } = {}) => {
+            if (bubble) {
+                const node = addBubble('bot', text);
+                if (note) node.querySelector('.meta').prepend(h('span', { class: 'hi' }, note));
+            }
+            speak(text);
+        },
+        me: (text, mode) => addBubble('me', text, { mode }),
+        show: node => { els.msgs.append(node); scrollDown(); },
+        restart: () => startJoin(language),
+    });
+    state = { ...state, session: null, join, didi: { name_local: join.words.newMember, name: 'Joining through GRAMStack', language }, prefs: { speak: true }, t: TEXT[language] };
+    renderHeader();
+    setMic('idle');
+    setBusy(false);
+    join.begin();
+}
+
 // --- messages ------------------------------------------------------------------------------
 
 function scrollDown() { els.msgs.scrollTop = els.msgs.scrollHeight; }
@@ -158,6 +211,7 @@ els['text-form'].addEventListener('submit', event => {
     const text = els.text.value.trim();
     if (!text) return;
     if (state.pending) { els.text.value = ''; answerInWords(text, 'text'); return; }
+    if (state.join) { els.text.value = ''; state.join.answer(text, 'text'); return; }
     if (state.busy) return;
     els.text.value = '';
     send(text, 'text');
@@ -280,6 +334,7 @@ function onEvent(ev, view) {
     traceEvent(ev, position);
     if (ev.type === 'consent_request') { consentCard(d, position); return; }   // she answers compare runs' requests too
     if (ev.type === 'consent_result') markCard(d.consent_id, d.decision, d.summary);
+    if (ev.type === 'consent_withdrawn') { (d.consent_ids || []).forEach(id => markCard(id, 'withdrawn', 'Withdrawn')); refreshConsents(); }
     if (position > 0) { compareEvent(ev, view, position); return; }
     const step = didiStep(ev);
     if (step) (view.steps[ev.run_id] ||= []).push(step);
@@ -299,7 +354,7 @@ function onEvent(ev, view) {
         case 'answer':
             view.answered = true;
             setStatus('');
-            addAnswer(d.text, view.steps[ev.run_id] || [], d.evidence || []);
+            addAnswer(d.text, view.steps[ev.run_id] || [], d.evidence || [], ev.run_id);
             for (const file of view.files[ev.run_id] || []) addFileCard(file);
             for (const chart of view.charts[ev.run_id] || []) addChartCard(chart);
             for (const wallet of view.wallets[ev.run_id] || []) addWalletCard(wallet);
@@ -316,8 +371,9 @@ function onEvent(ev, view) {
 
 function lang() { return state.didi.language === 'hi' ? 'hi' : 'en'; }
 
-function addAnswer(text, steps, evidence) {
+function addAnswer(text, steps, evidence, runId) {
     const node = addBubble('bot', text);
+    if (runId) node.append(ratingRow(runId));
     if (evidence.length) {
         const chips = h('div', { class: 'evidence hi' }, ...evidence.map(e => h('span', { class: 'chip' }, `${e.register[lang()]} · ${e.rows}`)),
             ...[...new Set(evidence.map(e => e.consent_id))].map(id => h('span', { class: 'chip mono' }, id)));
@@ -330,6 +386,29 @@ function addAnswer(text, steps, evidence) {
             h('ol', {}, ...steps.map(s => h('li', {}, s)))));
     }
     scrollDown();
+}
+
+// Correct or incorrect, with the right answer: saved with the writer's input to retrain its prompt (scripts/dspy_writer.py).
+function ratingRow(runId) {
+    const t = state.t;
+    const status = h('p', { class: 'rate-status hi', role: 'status' });
+    const area = h('textarea', { id: `suggest-${runId}`, class: 'hi', rows: 3, maxlength: 2000, 'aria-label': t.suggest, placeholder: t.suggest });
+    const buttons = [];
+    const send = async (verdict, button) => {
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        try {
+            const out = await api(`/v1/runs/${runId}/feedback`, { method: 'PUT', body: { verdict, suggestion: verdict === 'incorrect' ? area.value : null } });
+            box.hidden = true;
+            const hindi = out.suggestion_hi && out.suggestion_language !== 'hi' ? [h('br'), `${t.ratedHi} ${out.suggestion_hi}`] : [];
+            status.replaceChildren(t.rated, ...hindi);
+        } catch (error) { toast(error.message, 5000); }
+    };
+    const right = h('button', { class: 'btn small quiet', type: 'button', 'aria-pressed': 'false', onclick: () => { box.hidden = true; send('correct', right); } }, `✓ ${t.rateRight}`);
+    const wrong = h('button', { class: 'btn small quiet', type: 'button', 'aria-pressed': 'false', onclick: () => { box.hidden = false; area.focus(); } }, `✗ ${t.rateWrong}`);
+    const box = h('div', { class: 'rate-box', hidden: true }, area,
+        h('button', { class: 'btn small primary', type: 'button', onclick: () => send('incorrect', wrong) }, t.sendRating));
+    buttons.push(right, wrong);
+    return h('div', { class: 'rate' }, h('span', { class: 'hi' }, t.rateQ), right, wrong, box, status);
 }
 
 // The didi's version of a step: plain words, no model names, prompts or values.
@@ -541,10 +620,13 @@ function consentCard(d, position) {
         h('div', { class: 'consent-h' }, h('span', { class: 'hi' }, t.consentTitle),
             h('button', { class: 'linklike', type: 'button', onclick: () => speak(words.speech) }, t.listen)),
         position > 0 ? h('p', { class: 'small muted' }, `Asked by the comparison run (${d.agent})`) : null,
+        words.fiduciary ? h('p', { class: 'hi small muted' }, words.fiduciary) : null,
         h('p', { class: 'hi' }, words.intro),
         h('ul', { class: 'hi' }, ...d.items.map(item => h('li', {}, h('b', {}, [...new Set(item.labels[l] || item.labels.en)].join(', ')),
             h('span', {}, item.register[l] || item.register.en)))),
         h('p', { class: 'hi muted' }, words.retention),
+        words.withdraw ? h('p', { class: 'hi small muted' }, words.withdraw) : null,
+        words.rights ? h('p', { class: 'hi small muted' }, words.rights) : null,
         h('p', { class: 'hi ask' }, words.ask),
         body, message, buttons,
         hint,
@@ -697,7 +779,7 @@ function setMic(mode) {
     state.mic = mode;
     if (state.pending?.hint) state.pending.hint.textContent = state.voiceActive ? (mode === 'speaking' ? state.t.speaking : state.t.speakNow) : state.t.tapToAnswer;
     els.mic.className = `mic ${mode === 'idle' ? '' : mode}`;
-    els.mic.disabled = !state.session;
+    els.mic.disabled = !state.session && !state.join;
     els.mic.setAttribute('aria-pressed', String(state.voiceActive));
     els.mic.classList.toggle('active', state.voiceActive);
     els.mic.setAttribute('aria-label', state.voiceActive ? state.t.stop : state.t.speak);
@@ -707,7 +789,7 @@ function setMic(mode) {
 function setBusy(busy) {
     els.text.disabled = busy;
     els['text-form'].querySelector('button').disabled = busy;
-    els.mic.disabled = !state.session;
+    els.mic.disabled = !state.session && !state.join;
 }
 
 function pauseListening() {
@@ -734,7 +816,7 @@ function resumeListening() {
 }
 
 async function startMic() {
-    if (!state.voiceActive || (state.busy && !state.pending) || state.consentBusy || state.mic !== 'idle' || !state.session) return;
+    if (!state.voiceActive || (state.busy && !state.pending) || state.consentBusy || state.mic !== 'idle' || (!state.session && !state.join)) return;
     clearTimeout(state.resumeTimer);
     const epoch = ++state.voiceEpoch;
     setMic('busy'); // lock before requesting permission to prevent overlapping recorders
@@ -762,6 +844,7 @@ async function startMic() {
         if (!text) { setStatus(state.t.nothing); resumeListening(); return; }
         setStatus('');
         if (state.pending) await answerInWords(text, 'voice');
+        else if (state.join) await state.join.answer(text, 'voice');
         else await send(text, 'voice');
     } catch (error) {
         if (epoch !== state.voiceEpoch) return;
@@ -879,6 +962,13 @@ async function renderPanel() {
     els.compare.replaceChildren(h('option', { value: '' }, 'Off'),
         ...state.models.agents.map(a => h('option', { value: a.id, selected: a.id === state.prefs.compare_with }, a.name)));
     els['compare-model'].hidden = !state.prefs.compare_with;
+    // A saved agent or comparison the picker no longer offers moves to what the picker shows, so the two agree.
+    const offered = new Set(state.models.agents.map(a => a.id));
+    if (!offered.has(state.prefs.agent)) savePrefs({ agent: els.agent.value });
+    if (state.prefs.compare_with && !offered.has(state.prefs.compare_with)) {
+        els['compare-model'].hidden = true;
+        savePrefs({ compare_with: '' });
+    }
     showProbe();
     els.model.addEventListener('change', () => { savePrefs({ model: els.model.value }); showProbe(); });
     els.agent.addEventListener('change', () => savePrefs({ agent: els.agent.value }));

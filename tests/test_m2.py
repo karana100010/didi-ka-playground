@@ -113,7 +113,8 @@ def test_models_and_probe(client, fake_llm, monkeypatch):
     data = client.get('/v1/llm/models', headers=WS).json()
     assert data['default'] == 'bhashini/google/gemma-4-26B-A4B-it'
     assert [m['id'] for m in data['others']] == ['meta/llama-3.2-90b-vision-instruct']
-    assert {'id': 'direct', 'name': 'Direct (no tools)'} in data['agents'] and data['agents'][0]['id'] == 'plan_execute'
+    # The picker offers only the top three flows from eval/flows_report.md; the others stay usable through prefs.
+    assert [a['id'] for a in data['agents']] == ['plan_execute', 'hybrid', 'self_review']
     monkeypatch.setattr(nvidia, 'probe', lambda model: ('tools', '812 ms'))
     assert client.post('/v1/llm/probe', headers=WS, json={'model': 'openai/gpt-oss-20b'}).json()['probe'] == 'tools'
     data = client.get('/v1/llm/models', headers=WS).json()

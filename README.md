@@ -154,6 +154,25 @@ node --test tests/voice_flow.test.mjs
 5. Every read goes through `server/gateway.py`: consent for this question, the owner's policy, the didi's own
    rows only (the filter comes from her login), office bearers only for group data. Each read is logged.
 
+## Consent and the DPDP Act
+
+The consent notice and record follow the DPDP Act 2023 and Rules 2025 (Sections 5 and 6 and Rule 3 apply from
+May 2027):
+
+- **Notice** (s.5, Rule 3): besides the itemised fields and the purpose, every card and its spoken version name
+  who asks (`DATA_FIDUCIARY_HI`/`_EN`), how to withdraw, her rights to access, correction and erasure, whom to
+  call (`GRIEVANCE_CONTACT`), and the Data Protection Board. On a phone call the voice is the whole notice, so
+  nothing is card-only. The defaults are mock values.
+- **Withdrawal** (s.6(4)-(6)): she can say "मेरी अनुमति वापस लो" in any turn, which is as easy as saying yes. Code
+  (`runner.withdrawal`) withdraws every consent of the login without an agent or LLM. The operator panel's
+  Withdraw button does the same for one consent. A withdrawn consent is never carried to a later question.
+- **Record** (s.6(10)): each consent row keeps the exact wording she heard, its `notice_version`, her answers,
+  and on withdrawal `answer.withdrawal = {at, by, was}` next to her original decision. Consent receipts in the
+  wallet carry the notice version, the fiduciary, the grievance contact, how to withdraw and `withdrawn_at`.
+- **Not covered here**: conversation memory (questions and answers, which can quote her figures) is kept
+  across logins and is not erased on withdrawal; the notice says so. Erasure requests, a grievance desk with
+  the 90-day reply (Rule 14) and a Consent Manager integration are outside the playground.
+
 ## Wallet (mock, voice-first)
 
 Each didi has a custodial wallet of W3C Verifiable Credentials 2.0, secured as SD-JWT (VC-JOSE-COSE, `typ: vc+sd-jwt`)
@@ -211,7 +230,7 @@ The same suite against a Postgres core store, and with one live Bhashini call:
 DATABASE_URL=postgresql://localhost/didi_playground_test BHASHINI_LIVE=1 .venv/bin/python -m pytest tests -q
 ```
 
-66 tests, all with a scripted fake LLM: consent and the gateway's checks, record and replay, every agent type,
+237 Python tests (plus the `node --test tests/*.test.mjs` UI tests), all with a scripted fake LLM: consent and the gateway's checks, record and replay, every agent type,
 pivot translation, the self-check, the decision outcome for all eight didis, and the business-plan workbook
 (its formulas are evaluated with the `formulas` package and must equal the Python figures).
 
@@ -238,6 +257,7 @@ instruction aimed at the assistant, for prompt-injection tests. `data/reference/
 2. In the project's **Storage** tab, add a **Neon** Postgres database (sets `DATABASE_URL`) and a **Blob**
    store (sets `BLOB_READ_WRITE_TOKEN`). Create the Blob store as private, or set `BLOB_ACCESS=public`.
 3. Add `BHASHINI_API_KEY`, `NVIDIA_API_KEY`, `PLAYGROUND_ACCESS_CODE`, and optionally `GOOGLE_SERVICE_ACCOUNT`.
+   Without the access code the hosted API answers 503 rather than run open.
 4. Deploy: `vercel deploy --prod`. Functions run in Mumbai (`bom1`).
 
 ## Layout

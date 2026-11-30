@@ -22,7 +22,7 @@ earlier question about the business, take the figures from her answer.
 
 Reply with JSON only:
 {"follow_up": null or "<one short question in her language>", "business": "<what business, in a few words, or null>",
- "monthly_income": <rupees a month of sales or income, or null>, "monthly_expense": <rupees a month of running costs, or 0>,
+ "monthly_income": <rupees a month of sales or income, or null>, "monthly_expense": <rupees a month of running costs, or null if she did not say>,
  "monthly_profit": <rupees a month left after costs, only if she said that instead, or null>,
  "investment": <one-time money to start the business, or 0>, "months": <number of months, 12 if she gave no period>}
 
@@ -33,7 +33,8 @@ Rules:
 - Convert periods to months: "एक साल" 12, "छह महीने" 6, "दो साल" 24.
 - If she gave neither monthly_income nor monthly_profit, set follow_up to one short, kind question asking roughly how
   much she expects to sell each month and what it will cost to run. Ask about sales and costs, never about savings.
-- If she gave either one, follow_up is null.
+- If she gave either one, follow_up is null. A single amount given in answer to the question about sales and costs
+  is monthly_income. Never ask again for a figure she already said earlier in the conversation.
 All numbers are plain integers, with no ₹ sign and no commas."""
 
 
@@ -59,7 +60,7 @@ def scenario(p, question=''):
     return {'business': p['business'], 'monthly_income': int(round(income)) if p['monthly_income'] is not None else None,
             'monthly_expense': int(round(expense)), 'monthly_profit': int(round(profit)),
             'investment': int(round(max(p['investment'] or 0, 0))), 'months': min(months or DEFAULT_MONTHS, MAX_MONTHS),
-            'months_defaulted': defaulted}
+            'months_defaulted': defaulted, 'expense_said': p['monthly_expense'] is not None or p['monthly_income'] is None}
 
 
 def project(s, start_month):
@@ -75,7 +76,8 @@ def project(s, start_month):
 def chart(s, r):
     series = ([{'name': INCOME, 'values': r['income']}] if r['income'] and s['monthly_expense'] else []) \
         + [{'name': EARNED, 'values': r['earned']}]
-    assumptions = [f'हर महीने ₹{indian(s["monthly_income"])} बिक्री और ₹{indian(s["monthly_expense"])} खर्च' if s['monthly_income'] is not None
+    assumptions = [f'हर महीने ₹{indian(s["monthly_income"])} बिक्री; खर्च नहीं बताया, इसलिए नहीं घटाया' if not s.get('expense_said', True)
+                   else f'हर महीने ₹{indian(s["monthly_income"])} बिक्री और ₹{indian(s["monthly_expense"])} खर्च' if s['monthly_income'] is not None
                    else f'हर महीने ₹{indian(s["monthly_profit"])} खर्च के बाद बचते हैं',
                    'हर महीने बिक्री और खर्च एक जैसे रहें']
     if s['investment']:
@@ -97,7 +99,8 @@ def code_answer(name, s, r, lang='hi'):
         text = f'{first}, ' if first else ''
         if s['months_defaulted']:
             text += 'You did not say for how long, so I worked it out for one year (12 months). '
-        text += f'If {rs(s["monthly_profit"])} is left each month after costs, ' + \
+        text += (f'You did not say the costs, so this counts all {rs(s["monthly_income"])} of monthly sales as earnings. If so, '
+                 if not s.get('expense_said', True) else f'If {rs(s["monthly_profit"])} is left each month after costs, ') + \
             (f'you would earn {rs(total)} in {months} months' if total >= 0 else f'after {months} months you would still be {rs(total)} short')
         text += f', after taking out the {rs(s["investment"])} to start.' if s['investment'] else '.'
         if r['payback_months']:
@@ -106,7 +109,8 @@ def code_answer(name, s, r, lang='hi'):
     text = f'{first} जी, ' if first else ''
     if s['months_defaulted']:
         text += 'आपने समय नहीं बताया, इसलिए एक साल (12 महीने) का हिसाब लगाया है। '
-    text += f'अगर खर्च के बाद हर महीने {rs(s["monthly_profit"])} बचते हैं, तो ' + \
+    text += (f'आपने खर्च नहीं बताया, इसलिए हर महीने की {rs(s["monthly_income"])} की बिक्री को ही कमाई माना है। तब '
+             if not s.get('expense_said', True) else f'अगर खर्च के बाद हर महीने {rs(s["monthly_profit"])} बचते हैं, तो ') + \
         (f'{months} महीने में आपकी कमाई {rs(total)} होगी' if total >= 0 else f'{months} महीने बाद भी {rs(total)} की कमी रहेगी')
     text += f', शुरू करने के {rs(s["investment"])} घटाकर।' if s['investment'] else '।'
     if r['payback_months']:
@@ -118,11 +122,11 @@ def answer(ctx, start_month):
     """Extract her figures (one LLM call), compute them (a recorded tool call), emit the chart, word the answer.
     Returns the answer text, or the one follow-up question when she has not said what the business would make."""
     lang = 'hi' if ctx.llm_language == 'hi' else 'en'
-    last = [m for q, a in ctx.history[-1:] for m in ({'role': 'user', 'content': q}, {'role': 'assistant', 'content': a})]
+    last = [m for q, a in ctx.history[-3:] for m in ({'role': 'user', 'content': q}, {'role': 'assistant', 'content': a})]
     reply = ctx.llm([{'role': 'system', 'content': INSTRUCTIONS}, *last, {'role': 'user', 'content': ctx.question}],
-                    max_tokens=300, temperature=0)['content']
+                    max_tokens=300, temperature=0, purpose='earnings')['content']
     p = clean_params(parse_json(reply))
-    said = ' '.join([q for q, _ in ctx.history[-1:]] + [ctx.question])  # the period may be in the question she is answering
+    said = ' '.join([q for q, _ in ctx.history[-3:]] + [ctx.question])  # the period may be in the question she is answering
     s = scenario(p, said)
     if s is None:  # never a savings question: what will the business sell and cost?
         return clean_answer(ASK_HI if lang == 'hi' else ASK_EN)

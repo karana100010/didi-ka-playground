@@ -137,3 +137,22 @@ def test_unreachable_redis_url_falls_back_and_waits_before_retrying(client, monk
         assert memory.recall(WORKSPACE, 'D-001') == []
     finally:
         memory.use_client(None)
+
+
+def test_this_conversation_comes_before_old_logins(client, fake_llm):
+    """Old logins fill in only while this conversation is short, and never push out what she just said."""
+    import runner
+    old = login(client, 'D-001')
+    for _ in range(5):
+        ask(client, fake_llm, old, 'han', 'आप इस व्यवसाय से हर महीने कितनी बिक्री का अंदाज़ा लगा रही हैं?')
+    ask(client, fake_llm, old, 'पंचसूत्र क्या है?', 'पंचसूत्र पाँच आदतें हैं।')
+    now = login(client, 'D-001', samples=False)
+    session = {'id': now['id'], 'didi_id': 'D-001'}
+    assert [q for q, _ in runner.history(WORKSPACE, session, 'none')] == ['han', 'पंचसूत्र क्या है?']  # repeats count once
+    for n in range(1, 4):
+        ask(client, fake_llm, now, f'सवाल {n}', f'जवाब {n}')
+    assert [q for q, _ in runner.history(WORKSPACE, session, 'none')] == ['सवाल 1', 'सवाल 2', 'सवाल 3']
+    for n in range(4, 16):
+        ask(client, fake_llm, now, f'सवाल {n}', f'जवाब {n}')
+    sent = runner.history(WORKSPACE, session, 'none')
+    assert len(sent) == runner.HISTORY and sent[-1][0] == 'सवाल 15'

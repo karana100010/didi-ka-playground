@@ -17,6 +17,7 @@ import hashlib
 import secrets
 
 import settings
+from consent import catalog as consent_catalog
 from core import files, store
 
 from . import keys, vc
@@ -54,7 +55,9 @@ CLAIMS = {  # claim -> labels; also the verifier page's schema
     'hours': ('घंटे', 'Hours'), 'result': ('परिणाम', 'Result'),
     'consent_id': ('सहमति संख्या', 'Consent id'), 'purpose': ('उद्देश्य', 'Purpose'), 'decision': ('आपका फ़ैसला', 'Her decision'),
     'registers': ('रजिस्टर', 'Registers'), 'fields': ('जानकारी', 'Fields'), 'recipient': ('किसे', 'Recipient'),
-    'decided_at': ('फ़ैसले का समय', 'Decided at'),
+    'decided_at': ('फ़ैसले का समय', 'Decided at'), 'data_fiduciary': ('किसने माँगी', 'Data fiduciary'),
+    'notice_version': ('सूचना का संस्करण', 'Notice version'), 'withdrawn_at': ('वापस लेने का समय', 'Withdrawn at'),
+    'withdraw_how': ('अनुमति वापस कैसे लें', 'How to withdraw'), 'grievance_contact': ('शिकायत के लिए', 'Grievance contact'),
 }
 
 VERIFIERS = {
@@ -240,12 +243,18 @@ def sync_receipts(workspace, didi):
 def receipt_subject(didi, consent):
     purpose = consent['purpose'] or {}
     granted = consent['granted'] or []
+    withdrawal = (consent['answer'] or {}).get('withdrawal') or {}
+    told = (consent['statement'] or {}).get('hi') or {}
     return {'name': didi.get('name'), 'consent_id': consent['id'], 'purpose': purpose.get('hi') or purpose.get('id'),
             'purpose_id': purpose.get('id'), 'decision': consent['status'],
             'registers': [i['register']['hi'] for i in consent['items']],
             'fields': sorted({f for g in granted for f in g['fields']}),
             'recipient': (VERIFIERS.get(purpose.get('verifier')) or {}).get('name', {}).get('hi'),
-            'decided_at': store.aware(consent['decided_at']).isoformat(timespec='seconds') if consent['decided_at'] else None}
+            'decided_at': store.aware(consent['decided_at']).isoformat(timespec='seconds') if consent['decided_at'] else None,
+            # What she was told (DPDP Act s.6(10): the notice and her consent can be shown later) and how to undo it.
+            'data_fiduciary': settings.DATA_FIDUCIARY_HI, 'notice_version': told.get('notice_version') or 'pre-dpdp',
+            'withdraw_how': consent_catalog.WITHDRAW['hi'], 'grievance_contact': settings.GRIEVANCE_CONTACT,
+            'withdrawn_at': withdrawal.get('at')}
 
 
 # --- sharing -----------------------------------------------------------------------------------

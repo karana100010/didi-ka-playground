@@ -85,7 +85,9 @@ def schema_text(ctx):
                 continue
             fields = [f'{c} ({ledger.field_label(source, table, c, "en")})' for c in columns if c not in catalog.KEY_COLUMNS]
             note = ' [SHG group data: only an office bearer can allow it]' if group else ''
-            lines.append(f'  - table {table}: {ledger.register(source, table, "en")}{note}. Fields: {", ".join(fields)}')
+            about = ledger.register_about(source, table)
+            name = ledger.register(source, table, 'en') + (f' ({about})' if about else '')
+            lines.append(f'  - table {table}: {name}{note}. Fields: {", ".join(fields)}')
     text = '\n'.join(lines) or '(no registers connected)'
     text = f'Already known from her login (never ask consent for these): {profile_text(ctx.didi)}\n\n{text}'
     names = ', '.join(f'{d["id"]} ({d["name"]["en"]})' for d in decisions.all_tables().values())
@@ -167,6 +169,9 @@ def _items(ctx, raw):
     items = []
     for item in raw:
         source = ctx.sources.get(str((item or {}).get('source', '')))
+        if not source:  # a mistyped source id: the table name alone is enough when only one source has that table
+            having = [s for s in ctx.sources.values() if (item or {}).get('table') in s['tables']]
+            source = having[0] if len(having) == 1 else None
         if not source:
             return None, f'Unknown source {item.get("source")!r}. Use a source id from the list in your instructions.'
         table = item.get('table')

@@ -137,6 +137,22 @@ def test_critic_rewrites_an_invented_figure(client, fake_llm):
     assert end['runs'][0]['result']['answer'] == 'कमला जी, आपकी कुल बचत ₹15,450 है।'
 
 
+def test_a_fetch_that_names_no_fields_reads_nothing(client, fake_llm):
+    """Her consent for savings does not open loans: an empty field list is refused, not read as "every column"."""
+    session = login(client, 'D-007', agent='native_tools', critic=False, verify='off')
+    lokos = lokos_id(client)
+    fake_llm.script += [
+        tool_call('request_consent', purpose='savings_question', items=[{'source': lokos, 'table': 'savings', 'fields': ['amount']}]),
+        lambda m, t: tool_call('fetch_records', consent_id=json.loads(m[-1]['content'])['consent_id'], source=lokos,
+                               table='loans', fields=[]),
+        'कमला जी, लोन की जानकारी नहीं देख पाई।',
+    ]
+    events, end = run_turn(client, session, 'मेरी कुल बचत कितनी है?')
+    reads = [(e['kind'], e['detail'].get('reason')) for e in client.get('/v1/audit', headers=WS).json()['events']
+             if e['kind'] in ('fetch', 'fetch_blocked')]
+    assert end['status'] == 'done' and reads == [('fetch_blocked', 'not_covered')]
+
+
 def test_pivot_mode_translates_and_protects_amounts(client, fake_llm, monkeypatch):
     from bhashini import client as bhashini
     calls = []

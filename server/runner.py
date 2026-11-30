@@ -13,18 +13,22 @@ import settings
 from agents import critic, pivot
 from agents.context import Pause, RunContext
 from connectors import ConnectorError
+from consent import ledger
 from core import store
 from llm import nvidia
 
 PREF_DEFAULTS = dict(model=nvidia.DEFAULT_MODEL, agent='plan_execute', compare_with='', compare_model='',
                      language_mode='direct', steps_view='hidden', speak=True, demo_cache=False, critic=True,
-                     consent_voice=True, planner='llm', verify='code')
+                     consent_voice=True, planner='llm', verify='code', writer='llm')
 # consent_voice: consent cards are read aloud and answered by voice, without buttons.
 # planner: who plans a Plan-and-Execute turn: 'llm' (the chat model) or 'laya' (the local Laya classifier).
+# writer: 'code_when_simple' words a one-register answer in code (plain_answer) and skips the writer's LLM call.
 # verify: the verification harness (server/verify): 'code' checks plans and answers in code; 'code+llm' also asks an
 # LLM whether a writer's answer answers her question (one more call); 'off' skips it.
 STEPS_VIEWS = ('hidden', 'collapsed', 'open')
-HISTORY = 8  # earlier questions and answers sent as context
+HISTORY = 12  # this conversation's earlier questions and answers sent as context
+EARLIER = 3  # at most this many from her earlier logins, and only while this conversation is shorter than that
+HISTORY_CHARS = 9000  # and no more text than this in all
 
 ERRORS_HI = {
     'not_configured': 'माफ़ कीजिए, अभी जवाब देने की व्यवस्था पूरी नहीं है।',
@@ -43,10 +47,12 @@ def clean_prefs(prefs):
         out['compare_with'] = ''
     if out['steps_view'] not in STEPS_VIEWS:
         out['steps_view'] = 'hidden'
-    if out['planner'] not in ('llm', 'laya'):
+    if out['planner'] not in ('llm', 'laya', 'laya_top3', 'laya_top5'):  # the last two: experimental narrowing, eval only
         out['planner'] = 'llm'
     if out['verify'] not in ('code', 'code+llm', 'off'):
         out['verify'] = 'code'
+    if out['writer'] not in ('llm', 'code_when_simple'):
+        out['writer'] = 'llm'
     if out['language_mode'] not in ('direct', 'pivot'):
         out['language_mode'] = 'direct'
     for flag in ('speak', 'demo_cache', 'critic', 'consent_voice'):
@@ -98,16 +104,26 @@ def leaks_setup(text):
 def history(workspace, session, before_turn_id):
     """Her earlier questions and answers, across logins (memory), before this turn."""
     try:
-        entries = memory.recall(workspace, session['didi_id'], limit=HISTORY * 3)
+        entries = memory.recall(workspace, session['didi_id'], limit=HISTORY * 5)
     except Exception:  # noqa: BLE001 - a turn goes on without context rather than fail
         return []
-    pairs = []
+    now, earlier = [], []
     for e in entries:
         if e['turn_id'] == before_turn_id:
             break
         if e.get('answer') and not leaks_setup(e['answer']):  # never feed setup text back in
-            pairs.append((e['question'], e['answer']))
-    return pairs[-HISTORY:]
+            pair = (e['question'], e['answer'])
+            if e.get('session_id') == session.get('id'):
+                now.append(pair)
+            elif pair not in earlier:  # the same exchange repeated in old logins counts once
+                earlier.append(pair)
+    # This conversation comes first: earlier logins only fill in while it is short, so old exchanges never push out
+    # what she said a few minutes ago (they did: five old "han" turns took five of the eight places).
+    pairs = earlier[-max(0, EARLIER - len(now)):] if len(now) < EARLIER else []
+    pairs += now[-HISTORY:]
+    while len(pairs) > 1 and sum(len(q) + len(a) for q, a in pairs) > HISTORY_CHARS:
+        pairs.pop(0)  # oldest first, so a long conversation stays within the model's prompt
+    return pairs
 
 
 def drive(workspace, turn_id, sink=None):
@@ -163,7 +179,7 @@ def _run_once(workspace, run, turn, session, past, sink):
                                     lambda: pivot.translate(original, ctx.language, 'en', names))
             ctx.emit('translated', direction='in', text=ctx.question)
         from agents.writer import degenerate, strip_english, tidy
-        raw = in_her_language(ctx, module.run(ctx), names)
+        raw = in_her_language(ctx, withdrawal(ctx) if ledger.wants_withdrawal(ctx.turn['question']) else module.run(ctx), names)
         answer = tidy(raw)
         if ctx.llm_language != 'en':
             answer = strip_english(answer)  # she hears only her language, never an added English translation
@@ -204,6 +220,20 @@ def _run_once(workspace, run, turn, session, past, sink):
     import judge
     judge.start(ctx, answer)  # NVIDIA judge scores on the Langfuse trace; only when tracing is on
     return 'done'
+
+
+def withdrawal(ctx):
+    """She asked aloud to take her permission back: as easy as saying yes (DPDP Act s.6(4)). Code withdraws every consent
+    of this login and words the answer; no agent or LLM is involved."""
+    ids = ctx.step('withdraw_consents', {'session_id': ctx.session['id']},
+                   lambda: ledger.withdraw_session(ctx.workspace, ctx.session['id'], by=ctx.turn.get('mode') or 'voice'))
+    ctx.emit('consent_withdrawn', consent_ids=ids)
+    name = str(ctx.didi.get('name_local' if ctx.llm_language == 'hi' else 'name') or '').split(' ')[0]
+    if ctx.llm_language == 'hi':
+        return (f'{name} जी, आपकी अनुमति वापस ले ली गई है। अब वह जानकारी नहीं देखी जाएगी; अगली बार ज़रूरत होगी तो हम फिर से पूछेंगे।'
+                if ids else f'{name} जी, अभी आपकी कोई अनुमति चालू नहीं है, इसलिए आपकी कोई जानकारी नहीं देखी जा रही।')
+    return (f'{name}, your permission has been withdrawn. That information will not be read again; we will ask you if it is needed.'
+            if ids else f'{name}, you have no permission active right now, so none of your information is being read.')
 
 
 def _discard(ctx, run):
