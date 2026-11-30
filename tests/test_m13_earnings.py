@@ -77,3 +77,29 @@ def test_new_business_question_asks_for_sales_then_charts_earnings(client, fake_
 def test_savings_projection_still_needs_a_true_flag():
     from agents import plan_execute
     assert 'earnings' in plan_execute.PLANNER and 'not a savings question' in plan_execute.PLANNER
+
+
+def test_one_amount_without_costs_is_not_called_profit_after_costs():
+    from agents import earnings
+    s = earnings.scenario(earnings.clean_params(params(monthly_income=5000, monthly_expense=None)), 'मैं 5000 का अंदाजा लगा रही हूँ')
+    r = earnings.project(s, '2026-10')
+    text = earnings.code_answer('सुनीता देवी', s, r)
+    assert 'खर्च के बाद' not in text and 'आपने खर्च नहीं बताया' in text and '₹60,000' in text
+    assert 'हर महीने ₹5,000 बिक्री; खर्च नहीं बताया, इसलिए नहीं घटाया' in earnings.chart(s, r)['assumptions']
+
+
+def test_a_business_plan_request_is_not_answered_with_the_earnings_question_again(client, fake_llm):
+    from agents import plan_execute
+    session = login(client, 'D-001')
+    fake_llm.script += [json.dumps(PLAN), lambda m, t: json.dumps({'follow_up': None, 'monthly_income': 5000, 'months': 12})]
+    run_turn(client, session, 'मैं 5000 का अंदाजा लगा रही हूँ')
+    fake_llm.script += [json.dumps(PLAN)]  # the planner wrongly plans earnings again; only that one call may run
+    events, end = run_turn(client, session, 'क्या आप मुझे इसका बिजनेस प्लान बनाकर दे सकते हैं')
+    assert end['runs'][0]['result']['answer'] == plan_execute.PLAN_ASK['hi'] and not fake_llm.script
+    assert 'chart' not in [e['type'] for e in events]
+
+    fake_llm.script += [json.dumps(PLAN)]
+    events, end = run_turn(client, session, 'डेयरी का')
+    request = next(e['data'] for e in events if e['type'] == 'consent_request')
+    assert request['purpose']['id'] == 'business_plan' and end['status'] == 'done'
+    assert end['runs'][0]['result']['answer'] != plan_execute.PLAN_ASK['hi']

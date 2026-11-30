@@ -1,0 +1,598 @@
+<title>Laya vs LLM Tool Calls</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: one reading column; summary tiles, then the two setup charts side by side, then the case grid and its detail. */
+:root {
+  --bg: #f7f7f4; --surface: #fcfcfb; --line: #e3e2dc; --grid: #ecebe6;
+  --ink: #0b0b0b; --ink-2: #52514e; --ink-3: #7a7974;
+  --laya: #2a78d6; --planner: #eb6834; --native: #1baf7a;
+  --seq-0: #f0efec; --seq-1: #cde2fb; --seq-2: #86b6ef; --seq-3: #3987e5; --seq-4: #1c5cab; --seq-5: #0d366b;
+  --good: #0ca30c; --critical: #d03b3b;
+  --k1: #86b6ef; --k2: #2a78d6; --k3: #104281;  /* strategies, ordinal blue: one pass, two, three */
+  --display: 'Fraunces', Georgia, serif; --body: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121211; --surface: #1a1a19; --line: #2f2f2c; --grid: #262624;
+  --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #8f8e86;
+  --laya: #3987e5; --planner: #d95926; --native: #199e70;
+  --seq-0: #2a2a27; --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+  --k1: #184f95; --k2: #3987e5; --k3: #9ec5f4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121211; --surface: #1a1a19; --line: #2f2f2c; --grid: #262624;
+  --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #8f8e86;
+  --laya: #3987e5; --planner: #d95926; --native: #199e70;
+  --seq-0: #2a2a27; --seq-1: #184f95; --seq-2: #256abf; --seq-3: #3987e5; --seq-4: #6da7ec; --seq-5: #b7d3f6;
+  --k1: #184f95; --k2: #3987e5; --k3: #9ec5f4;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+main { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1 { font: 600 clamp(28px, 4vw, 40px)/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 17px/1.3 var(--body); margin: 0; }
+.lede { color: var(--ink-2); max-width: 68ch; margin: 8px 0 0; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 4px; }
+.tile .v { font: 600 30px/1.1 var(--body); font-variant-numeric: tabular-nums; }
+.tile .s { color: var(--ink-2); font-size: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font: 500 13px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip:focus-visible, .cell:focus-visible { outline: 2px solid var(--laya); outline-offset: 2px; }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; min-width: 0; align-content: start; }
+.panel p.note { margin: 0; color: var(--ink-2); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg text { fill: var(--ink-2); font: 12px var(--body); }
+svg .val { fill: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--ink-3); font-weight: 500; }
+td.num, th.num { text-align: right; }
+.grid { border-collapse: separate; border-spacing: 2px; }
+.grid td, .grid th { border: 0; padding: 0; }
+.grid th.col { font: 500 11px var(--body); color: var(--ink-2); padding: 0 4px 6px; white-space: normal; width: 92px; vertical-align: bottom; }
+.grid th.rowh { padding-right: 10px; font-weight: 400; color: var(--ink); max-width: 320px; white-space: normal; }
+.grid th.rowh small { display: block; color: var(--ink-3); font-family: var(--mono); font-size: 11px; }
+.grid th.cat { padding: 12px 0 4px; color: var(--ink-3); font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.cell { width: 92px; height: 34px; border-radius: 4px; border: 0; cursor: pointer; font: 500 12px var(--mono);
+  font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.detail h3 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin: 0 0 6px; }
+.detail ul { margin: 0; padding-left: 18px; font: 13px var(--mono); }
+.detail .answer { font-size: 14px; color: var(--ink-2); grid-column: 1 / -1; margin: 0; }
+.tag { font: 500 12px var(--body); padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.ok { color: var(--good); } .bad { color: var(--critical); }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font: 12px/1.45 var(--body);
+  padding: 8px 10px; border-radius: 6px; max-width: 280px; z-index: 5; }
+#tip b { font-weight: 600; }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow" id="meta"></div>
+    <h1>Laya vs LLM tool calls</h1>
+    <p class="lede">Each setup answered the same Hindi questions from <code>eval/cases.json</code> through the running playground.
+      A call counts when its tool and key argument match the reference (for example <code>fetch_records(savings)</code>).
+      The Laya planner replaces only the planning step: it labels her question, and code turns the labels into a plan.</p>
+  </header>
+
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <section class="panel" id="findingsPanel">
+    <h2>Findings</h2>
+    <ol id="findings" style="margin:0;padding-left:20px;display:grid;gap:6px;max-width:80ch"></ol>
+  </section>
+
+  <section class="panel" id="h2hPanel">
+    <h2>Laya planner vs the Gemma planner</h2>
+    <p class="note">Both go through Plan-and-Execute. Only the planning step differs: Laya labels her question and code makes the plan,
+      or Gemma 4 26B (on Bhashini, the app’s default model) writes the plan itself. Hover for the cases; select an outcome to show its cases in the grid.</p>
+    <div class="legend" id="h2hLegend"></div>
+    <div class="row2">
+      <div class="panel" style="border:0;padding:0">
+        <h2 style="font-size:14px">Tool-call F1 by kind of question</h2>
+        <svg id="h2hBars" role="img" aria-label="Laya and Gemma planner F1 per kind of question"></svg>
+      </div>
+      <div class="panel" style="border:0;padding:0">
+        <h2 style="font-size:14px">Who got each case exactly right</h2>
+        <svg id="h2hStrip" role="img" aria-label="Cases both, only Laya, only Gemma or neither got exactly right"></svg>
+        <div class="scroll"><table id="h2hTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Three ways to pick tools</h2>
+    <p class="note">The same consent card, record reads and decision tables sit behind all three. Only who chooses the tools differs. Hover a step for what happens there.</p>
+    <div class="scroll"><svg id="lanes" role="img" aria-label="How each setup chooses its tools"></svg></div>
+  </section>
+
+  <section class="panel" id="flowPanel">
+    <h2>How the Laya planner chose, case by case</h2>
+    <p class="note">Laya labels her question (intent, register, enterprise) and code follows these branches in <code>agents/laya_planner.py</code>.
+      A line's width is the number of cases. Dashed lines are fallbacks: Laya was not sure enough, or the sidecar was down and the LLM planned instead.
+      Select a step to show only its cases in the grid below.</p>
+    <div class="scroll"><svg id="flow" role="img" aria-label="Laya planner decision flow with case counts"></svg></div>
+    <div class="filters" id="flowSel"></div>
+  </section>
+
+  <section class="panel" id="cascadePanel">
+    <h2>Does narrowing help Laya? Top 5, then top 3, then top 1</h2>
+    <p class="note">Laya is asked with every label, the k most likely per question are kept, and Laya is asked again with only those.
+      Fewer choices re-spread its confidence, which can change the winner or push it past the planner’s “sure enough” bar.
+      Scored on the <span id="cascadeN"></span> questions that go through the planner, against labels written by hand.
+      Each pass is one more Laya call.</p>
+    <div class="legend" id="cascadeLegend"></div>
+    <div class="row2">
+      <div class="panel" style="border:0;padding:0">
+        <h2 style="font-size:14px">Right label, by question</h2>
+        <svg id="cascadeBars" role="img" aria-label="Share of questions labelled right per strategy"></svg>
+      </div>
+      <div class="panel" style="border:0;padding:0">
+        <h2 style="font-size:14px">Was the right label in Laya’s first top k?</h2>
+        <p class="note">The most narrowing can recover: a label outside the first top 5 can never win.</p>
+        <svg id="cascadeTopk" role="img" aria-label="Share of questions whose right label was in the first top 1, 3 and 5"></svg>
+      </div>
+    </div>
+    <div class="panel" style="border:0;padding:0" id="narrowRunsBox">
+      <h2 style="font-size:14px">Full turns through the playground</h2>
+      <p class="note">The same three strategies as planner settings (<code>laya</code>, <code>laya_top3</code>, <code>laya_top5</code>), each answering all
+        <span id="narrowN"></span> questions end to end: consent, record reads, decisions, the writer. Scored like the setups above; errored turns are left out.</p>
+      <svg id="narrowBars" role="img" aria-label="Full-turn tool-call F1 per narrowing strategy"></svg>
+    </div>
+    <div class="scroll"><table id="cascadeSummary"></table></div>
+    <div class="filters"><span class="eyebrow">Cases</span>
+      <button class="chip" id="cascadeChanged" aria-pressed="true">Only where narrowing changed something</button></div>
+    <div class="scroll"><table id="cascadeCases"></table></div>
+  </section>
+
+  <section class="filters" aria-label="Filter by kind of question">
+    <span class="eyebrow">Questions</span>
+    <div id="chips" class="filters"></div>
+  </section>
+
+  <section class="row2">
+    <div class="panel">
+      <h2>Tool-call F1 by setup</h2>
+      <p class="note">Mean F1 over the selected cases; the count of exact matches is on the right.</p>
+      <div class="legend" id="legend"></div>
+      <svg id="bars" role="img" aria-label="Mean tool-call F1 per setup"></svg>
+    </div>
+    <div class="panel">
+      <h2>Accuracy against time per turn</h2>
+      <p class="note">Median seconds for a whole turn (planning, consent, reading records, writing the answer). Up and left is better.</p>
+      <svg id="scatter" role="img" aria-label="Mean F1 against median seconds per turn"></svg>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Every case, every setup</h2>
+    <p class="note">Darker is a higher F1; ✓ marks an exact match. A dashed “error” cell is a turn that timed out or hit an API error; it is left out of every score. Select a cell to see the calls.</p>
+    <div class="scroll"><table class="grid" id="grid"></table></div>
+    <div id="detail" class="detail" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Summary table</h2>
+    <div class="scroll"><table id="table"></table></div>
+    <p class="note" id="caveats"></p>
+  </section>
+</main>
+<div id="tip" hidden></div>
+
+<script>
+const DATA = /*DATA*/null;
+const FAMILY = s => s.startsWith('plan_execute:laya') ? 'laya' : s.startsWith('plan_execute') ? 'planner' : 'native';
+const FAMILY_NAME = {laya: 'Laya planner', planner: 'LLM planner', native: 'Native tool calling'};
+const MODEL = {'bhashini/google/gemma-4-26B-A4B-it': 'Gemma 4 26B', 'nvidia/nemotron-3.5-lightning-30b-a3b': 'Lightning 30B', 'nvidia/nemotron-3-super-120b-a12b': 'Super 120B',
+  'nvidia/nemotron-3-ultra-550b-a55b': 'Ultra 550B', 'google/gemma-4-31b-it': 'Gemma 4 31B', 'openai/gpt-oss-20b': 'gpt-oss 20B',
+  'moonshotai/kimi-k2.6': 'Kimi K2.6', 'z-ai/glm-5.3': 'GLM 5.3', 'deepseek-ai/deepseek-v4.1-flash': 'DeepSeek V4.1 Flash'};
+const label = s => { const m = s.split(':').slice(2).join(':'); const f = FAMILY(s);
+  return f === 'laya' ? 'Laya planner' : `${f === 'planner' ? 'LLM planner' : 'Native'} · ${MODEL[m] || m}`; };
+const CATS = [['records', 'Her records'], ['decision', 'Decisions'], ['plan', 'Business plan'], ['projection', 'Savings projection'],
+  ['wallet', 'Wallet'], ['none', 'No tool needed']];
+const category = r => { const n = r.expected.map(c => c.name);
+  return !n.length ? 'none' : n.includes('share_credential') || n.some(x => x.startsWith('wallet') || x === 'find_business_plan') ? 'wallet'
+    : n.includes('project_savings') ? 'projection' : n.includes('build_business_plan') ? 'plan' : n.includes('decide') ? 'decision' : 'records'; };
+const rows = DATA.rows.map(r => ({...r, cat: category(r)}));
+const setups = DATA.setups;
+const cases = [...new Map(rows.map(r => [r.case, r])).values()];
+let active = new Set(CATS.map(c => c[0])), picked = null, branchSel = null;  // branchSel: {label, cases:Set}
+const LAYA = DATA.laya || {};
+const BRANCH = {decision: 'Decision table', business_plan: 'Business plan', register: 'Read one register', follow_up: 'Ask a follow-up',
+  no_records: 'Answer without records', unsure_register: 'Read one register', unsure_no_records: 'Answer without records', laya_down: 'LLM planner'};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const median = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+const el = (tag, attrs = {}, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const callText = c => Array.isArray(c) ? `${c[0]}(${c[1] ?? ''})` : `${c.name}(${Object.values(c.args || {})[0] ?? ''})`;
+
+const tip = document.getElementById('tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false;
+  const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+const hideTip = () => { tip.hidden = true; };
+
+function stats(setup) {
+  const fell = rows.filter(r => r.setup === setup && active.has(r.cat) && r.laya_fell_back).length;
+  const sel = rows.filter(r => r.setup === setup && active.has(r.cat) && !r.laya_fell_back);  // Laya down: the LLM planned, not Laya
+  const mine = sel.filter(r => r.status === 'done');  // a timeout or API error says nothing about tool choice
+  return {setup, n: mine.length, errors: sel.length - mine.length, f1: mean(mine.map(r => r.f1)), p: mean(mine.map(r => r.precision)), r: mean(mine.map(r => r.recall)),
+    exact: mine.filter(r => r.exact).length, sec: median(mine.map(r => r.seconds)), fell, layaMs: median(mine.map(r => r.laya_ms))};
+}
+
+function tiles(all) {
+  const laya = all.find(s => FAMILY(s.setup) === 'laya'), others = all.filter(s => FAMILY(s.setup) !== 'laya');
+  const best = others.slice().sort((a, b) => b.f1 - a.f1)[0];
+  const t = [];
+  if (laya) t.push(['Laya planner F1', laya.f1.toFixed(2), `${laya.exact}/${laya.n} cases exact · ${laya.fell ? laya.fell + ' fell back to the LLM' : 'no fallbacks'}`]);
+  if (best) t.push(['Best LLM setup F1', best.f1.toFixed(2), `${label(best.setup)} · ${best.exact}/${best.n} exact`]);
+  if (laya && laya.layaMs != null) t.push(['Laya planning step', `${Math.round(laya.layaMs).toLocaleString()} ms`, 'median, on this machine, one call per turn']);
+  if (laya && best) t.push(['Median turn', `${laya.sec}s vs ${best.sec}s`, `Laya planner vs ${label(best.setup)}`]);
+  document.getElementById('tiles').innerHTML = t.map(([k, v, s]) => `<div class="tile"><span class="eyebrow">${k}</span><span class="v">${v}</span><span class="s">${esc(s)}</span></div>`).join('');
+}
+
+function bars(all) {
+  const svg = document.getElementById('bars'); svg.replaceChildren();
+  const sorted = all.slice().sort((a, b) => b.f1 - a.f1);
+  const W = svg.parentElement.clientWidth - 32, L = Math.min(170, W * 0.4), R = 84, H = 30, top = 22;
+  const x = v => L + v * (W - L - R);
+  svg.setAttribute('viewBox', `0 0 ${W} ${top + sorted.length * H + 4}`); svg.setAttribute('width', W); svg.setAttribute('height', top + sorted.length * H + 4);
+  for (const t of [0, .25, .5, .75, 1]) {
+    svg.append(el('line', {x1: x(t), x2: x(t), y1: top - 4, y2: top + sorted.length * H, stroke: css('--grid')}));
+    svg.append(el('text', {x: x(t), y: 12, 'text-anchor': t === 0 ? 'start' : t === 1 ? 'end' : 'middle'}, t.toFixed(2)));
+  }
+  sorted.forEach((s, i) => {
+    const y = top + i * H, w = Math.max(0, x(s.f1) - L);
+    svg.append(el('text', {x: L - 8, y: y + H / 2 + 4, 'text-anchor': 'end'}, label(s.setup)));
+    const bar = el('path', {d: `M${L},${y + 6} h${Math.max(0, w - 4)} a4,4 0 0 1 4,4 v${H - 20} a4,4 0 0 1 -4,4 h${-Math.max(0, w - 4)} z`,
+      fill: `var(--${FAMILY(s.setup)})`});
+    svg.append(bar);
+    svg.append(el('text', {x: x(s.f1) + 6, y: y + H / 2 + 4, class: 'val'}, `${s.f1.toFixed(2)}`));
+    svg.append(el('text', {x: W, y: y + H / 2 + 4, 'text-anchor': 'end'}, `${s.exact}/${s.n}`));
+    const hit = el('rect', {x: 0, y, width: W, height: H, fill: 'transparent'});
+    hit.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(label(s.setup))}</b><br>F1 ${s.f1.toFixed(2)} · precision ${s.p.toFixed(2)} · recall ${s.r.toFixed(2)}<br>${s.exact}/${s.n} exact · median ${s.sec}s a turn${s.errors ? `<br>${s.errors} runs ended in an error` : ''}`));
+    hit.addEventListener('mouseleave', hideTip);
+    svg.append(hit);
+  });
+  document.getElementById('legend').innerHTML = ['laya', 'planner', 'native'].filter(f => all.some(s => FAMILY(s.setup) === f))
+    .map(f => `<span><i style="background:var(--${f})"></i>${FAMILY_NAME[f]}</span>`).join('');
+}
+
+function scatter(all) {
+  const svg = document.getElementById('scatter'); svg.replaceChildren();
+  const W = svg.parentElement.clientWidth - 32, Hh = 260, L = 40, B = 34, T = 10, R = 16;
+  const maxS = Math.max(5, ...all.map(s => s.sec || 0)) * 1.1, step = maxS > 40 ? 10 : 5;
+  const x = v => L + v / maxS * (W - L - R), y = v => T + (1 - v) * (Hh - T - B);
+  svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('width', W); svg.setAttribute('height', Hh);
+  for (const t of [0, .25, .5, .75, 1]) {
+    svg.append(el('line', {x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: css('--grid')}));
+    svg.append(el('text', {x: L - 6, y: y(t) + 4, 'text-anchor': 'end'}, t.toFixed(2)));
+  }
+  for (let t = 0; t <= maxS; t += step) svg.append(el('text', {x: x(t), y: Hh - B + 18, 'text-anchor': 'middle'}, `${t}s`));
+  svg.append(el('text', {x: W - R, y: Hh - 2, 'text-anchor': 'end'}, 'median seconds per turn →'));
+  const placed = [];
+  all.filter(s => s.sec != null).sort((a, b) => b.f1 - a.f1).forEach(s => {
+    const cx = x(s.sec), cy = y(s.f1);
+    svg.append(el('circle', {cx, cy, r: 6, fill: `var(--${FAMILY(s.setup)})`, stroke: css('--surface'), 'stroke-width': 2}));
+    let ly = cy + 4; while (placed.some(p => Math.abs(p.y - ly) < 14 && Math.abs(p.x - cx) < 120)) ly += 14;  // nudge labels apart
+    placed.push({x: cx, y: ly});
+    const right = cx < W - 140;
+    svg.append(el('text', {x: right ? cx + 10 : cx - 10, y: ly, 'text-anchor': right ? 'start' : 'end'}, label(s.setup)));
+    const hit = el('circle', {cx, cy, r: 14, fill: 'transparent'});
+    hit.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(label(s.setup))}</b><br>F1 ${s.f1.toFixed(2)} · median ${s.sec}s a turn`));
+    hit.addEventListener('mouseleave', hideTip);
+    svg.append(hit);
+  });
+}
+
+const shade = f => f >= .999 ? 5 : f >= .75 ? 4 : f >= .5 ? 3 : f >= .25 ? 2 : f > 0 ? 1 : 0;
+function grid() {
+  const g = document.getElementById('grid');
+  let html = `<tr><th></th>${setups.map(s => `<th class="col">${esc(label(s))}</th>`).join('')}</tr>`;
+  for (const [cat, name] of CATS) {
+    const mine = cases.filter(c => c.cat === cat && (!branchSel || branchSel.cases.has(c.case)));
+    if (!mine.length || !active.has(cat)) continue;
+    html += `<tr><th class="cat" colspan="${setups.length + 1}">${name}</th></tr>`;
+    for (const c of mine) {
+      const lb = LAYA[c.case];
+      html += `<tr><th class="rowh">${esc(c.question)}<small>${esc(c.case)}${lb && lb.intent ? ` · Laya: ${esc(lb.intent)} ${lb.p.toFixed(2)} → ${esc(BRANCH[lb.branch] || lb.branch)}${lb.branch.startsWith('unsure') ? ' (unsure)' : ''}` : ''}</small></th>`;
+      for (const s of setups) {
+        const r = rows.find(x => x.setup === s && x.case === c.case);
+        if (!r) { html += '<td></td>'; continue; }
+        const failed = r.status !== 'done', lvl = failed ? 0 : shade(r.f1), dark = lvl >= 3;
+        const on = picked && picked.setup === s && picked.case === c.case;
+        html += `<td><button class="cell" data-s="${esc(s)}" data-c="${esc(c.case)}" aria-pressed="${on}" aria-label="${esc(label(s))}, ${esc(c.case)}: ${failed ? 'error' : `F1 ${r.f1.toFixed(2)}${r.exact ? ', exact' : ''}`}"
+          style="background:${failed ? 'transparent;border:1px dashed var(--ink-3)' : `var(--seq-${lvl})`};color:${dark ? 'var(--surface)' : failed ? 'var(--ink-3)' : 'var(--ink)'}">${failed ? 'error' : r.f1.toFixed(2) + (r.exact ? ' ✓' : '')}</button></td>`;
+      }
+      html += '</tr>';
+    }
+  }
+  g.innerHTML = html;
+  g.querySelectorAll('.cell').forEach(b => {
+    const r = rows.find(x => x.setup === b.dataset.s && x.case === b.dataset.c);
+    b.addEventListener('click', () => { picked = r; grid(); detail(); });
+    b.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(label(r.setup))}</b><br>${esc(r.case)}<br>${r.status !== 'done' ? esc(r.error || 'error') + ' (not scored)' : 'F1 ' + r.f1.toFixed(2)}${r.missing.length ? `<br>missing ${esc(r.missing.map(callText).join(', '))}` : ''}${r.extra.length ? `<br>extra ${esc(r.extra.map(callText).join(', '))}` : ''}`));
+    b.addEventListener('mouseleave', hideTip);
+  });
+}
+
+function detail() {
+  const d = document.getElementById('detail');
+  if (!picked) { d.innerHTML = '<p class="note">No cell selected.</p>'; return; }
+  const r = picked, list = a => a.length ? `<ul>${a.map(c => `<li>${esc(callText(c))}</li>`).join('')}</ul>` : '<p class="note">none</p>';
+  d.innerHTML = `<div><h3>Expected</h3>${list(r.expected)}</div>
+    <div><h3>Called (in order)</h3>${list(r.calls)}</div>
+    <div><h3>Score</h3><p class="note">F1 ${r.f1.toFixed(2)} · precision ${r.precision} · recall ${r.recall} · ${r.seconds}s
+      ${r.exact ? '<span class="tag ok">✓ exact</span>' : '<span class="tag bad">✕ not exact</span>'}
+      ${r.laya_fell_back ? '<span class="tag bad">Laya down, LLM planned</span>' : ''}</p>
+      ${r.error ? `<p class="note bad">${esc(r.error)}</p>` : ''}</div>
+    <p class="answer"><b>${esc(label(r.setup))}</b> on “${esc(r.question)}”: ${esc((r.answer || '').slice(0, 400)) || '<i>no answer</i>'}</p>`;
+}
+
+function table(all) {
+  document.getElementById('table').innerHTML = `<tr><th>Setup</th><th class="num">F1</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Exact / scored</th><th class="num">Median s</th><th class="num">Errors (not scored)</th></tr>` +
+    all.slice().sort((a, b) => b.f1 - a.f1).map(s => `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--${FAMILY(s.setup)})"></i>${esc(label(s.setup))}</td>
+      ${s.n ? `<td class="num">${s.f1.toFixed(2)}</td><td class="num">${s.p.toFixed(2)}</td><td class="num">${s.r.toFixed(2)}</td>` : '<td class="num" colspan="3">no finished turns</td>'}
+      <td class="num">${s.exact}/${s.n}</td><td class="num">${s.sec ?? '–'}</td><td class="num">${s.errors}</td></tr>`).join('');
+}
+
+function chips() {
+  document.getElementById('chips').innerHTML = CATS.filter(([c]) => cases.some(x => x.cat === c))
+    .map(([c, n]) => `<button class="chip" data-c="${c}" aria-pressed="${active.has(c)}">${n} <span style="color:inherit;opacity:.7">${cases.filter(x => x.cat === c).length}</span></button>`).join('');
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.c;
+    if (active.size === 1 && active.has(c)) active = new Set(CATS.map(x => x[0]));  // clicking the only one shows all again
+    else if (active.size === CATS.length) active = new Set([c]);
+    else active.has(c) ? active.delete(c) : active.add(c);
+    draw();
+  }));
+}
+
+const LANES = [
+  ['laya', 'Laya planner', [['Her question', 'The Hindi question as she asked it.'],
+    ['Laya labels it', 'A local classifier answers three typed questions: what she wants, which register answers it, which enterprise. No text is written.'],
+    ['Code makes the plan', 'Fixed rules turn the labels into a plan: a decision table, a business plan, one register, a follow-up question, or no records.'],
+    ['Consent, then tools', 'She sees one consent card; then the app reads the registers and runs the decision or plan.'],
+    ['LLM writes the answer', 'The chat model only words the answer from what was read.']]],
+  ['planner', 'LLM planner', [['Her question', 'The Hindi question as she asked it.'],
+    ['LLM writes a plan', 'The chat model reads the register catalogue and writes a JSON plan: which tables and fields, which decision or plan.'],
+    ['Code checks the plan', 'The plan is checked in code (known tables, fields, purposes) before anything is read.'],
+    ['Consent, then tools', 'She sees one consent card; then the app reads the registers and runs the decision or plan.'],
+    ['LLM writes the answer', 'The chat model words the answer from what was read.']]],
+  ['native', 'Native tool calling', [['Her question', 'The Hindi question as she asked it.'],
+    ['LLM picks a tool', 'The chat model gets the tool schemas and calls one (request_consent, fetch_records, decide, ...).'],
+    ['Tool runs', 'The app runs the call and hands the result back to the model.'],
+    ['Loop, up to 8 steps', 'The model picks the next tool or stops. It may also answer without calling any tool.'],
+    ['LLM answers', 'The model writes the answer itself.']]],
+];
+function lanes(all) {
+  const svg = document.getElementById('lanes'); svg.replaceChildren();
+  const W = Math.max(760, svg.parentElement.clientWidth), LW = 210, H = 64, top = 6, n = 5, gap = 14;
+  const bw = (W - LW - (n - 1) * gap - 4) / n;
+  svg.setAttribute('viewBox', `0 0 ${W} ${top + LANES.length * H}`); svg.setAttribute('width', W); svg.setAttribute('height', top + LANES.length * H);
+  LANES.forEach(([fam, name, steps], i) => {
+    const y = top + i * H, mine = all.filter(s => FAMILY(s.setup) === fam);
+    svg.append(el('rect', {x: 0, y: y + 12, width: 4, height: 34, rx: 2, fill: `var(--${fam})`}));
+    svg.append(el('text', {x: 12, y: y + 26, class: 'val'}, name));
+    svg.append(el('text', {x: 12, y: y + 42}, mine.length ? `F1 ${mine.map(s => s.f1.toFixed(2)).join(' / ')} · ${mine.map(s => s.sec + 's').join(' / ')}` : 'not run'));
+    steps.forEach(([t, why], j) => {
+      const x = LW + j * (bw + gap);
+      const box = el('rect', {x, y: y + 10, width: bw, height: 38, rx: 6, fill: css('--bg'), stroke: j === 1 || (fam === 'native' && j === 3) ? `var(--${fam})` : css('--line'), 'stroke-width': j === 1 ? 2 : 1});
+      svg.append(box);
+      svg.append(el('text', {x: x + bw / 2, y: y + 33, 'text-anchor': 'middle', fill: css('--ink')}, t));
+      if (j < n - 1) svg.append(el('path', {d: `M${x + bw + 2},${y + 29} h${gap - 6} l-4,-4 m4,4 l-4,4`, stroke: css('--ink-3'), fill: 'none', 'stroke-width': 1.5}));
+      if (fam === 'native' && j === 3) svg.append(el('path', {d: `M${x + bw / 2},${y + 48} v8 H${LW + 1 * (bw + gap) + bw / 2} v-6 l-4,4 m4,-4 l4,4`, stroke: css('--ink-3'), fill: 'none', 'stroke-width': 1.5}));
+      const hit = el('rect', {x, y: y + 6, width: bw, height: 46, fill: 'transparent'});
+      hit.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(name)}: ${esc(t)}</b><br>${esc(why)}`));
+      hit.addEventListener('mouseleave', hideTip);
+      svg.append(hit);
+    });
+  });
+}
+
+function flow() {
+  const svg = document.getElementById('flow'); svg.replaceChildren();
+  const ids = cases.map(c => c.case), lb = id => ({branch: '', ...LAYA[id]});
+  if (!Object.keys(LAYA).length) { document.getElementById('flowPanel').hidden = true; return; }
+  const layaRows = new Map(rows.filter(r => FAMILY(r.setup) === 'laya').map(r => [r.case, r]));
+  const down = new Set(ids.filter(id => lb(id).branch === 'laya_down' || (layaRows.get(id) || {}).laya_fell_back));
+  const up = ids.filter(id => !down.has(id));
+  const sureIds = up.filter(id => !lb(id).branch.startsWith('unsure')), unsureIds = up.filter(id => lb(id).branch.startsWith('unsure'));
+  const OUT = ['decision', 'business_plan', 'register', 'follow_up', 'no_records'];
+  const outIds = k => up.filter(id => lb(id).branch === k || lb(id).branch === 'unsure_' + k);
+  const W = Math.max(760, svg.parentElement.clientWidth), H = 330, nw = 150, nh = 40;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const cx = [10, W * 0.24, W * 0.47, W - nw - 10];
+  const N = {q: [cx[0], 120, 'Her question', ids], laya: [cx[1], 120, 'Laya labels it', up], llm: [cx[1], 260, 'LLM plans instead', [...down]],
+    sure: [cx[2], 120, 'Sure enough?', up]};
+  OUT.forEach((k, i) => { N[k] = [cx[3], 14 + i * 62, BRANCH[k], outIds(k)]; });
+  const wid = n => n ? 2 + 12 * n / Math.max(1, ids.length) : 1;  // widest line (all cases) is 14px
+  const f1Of = list => { const r = list.map(id => layaRows.get(id)).filter(x => x && x.status === 'done'); return r.length ? mean(r.map(x => x.f1)).toFixed(2) : '–'; };
+  const edge = (a, b, list, dashed, label, dy = 0) => {
+    const [ax, ay] = N[a], [bx, by] = N[b], x1 = ax + nw, y1 = ay + nh / 2, x2 = bx, y2 = by + nh / 2 + dy, mx = (x1 + x2) / 2;
+    const p = el('path', {d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, fill: 'none', stroke: list.length ? css('--laya') : css('--line'),
+      'stroke-width': wid(list.length), 'stroke-dasharray': dashed ? '6 5' : '', opacity: .75});
+    svg.append(p);
+    if (label) svg.append(el('text', {x: mx, y: (y1 + y2) / 2 - 6, 'text-anchor': 'middle'}, label));
+  };
+  edge('q', 'laya', up, false, `${up.length} labelled`);
+  edge('q', 'llm', [...down], true, `${down.size} sidecar down`);
+  edge('laya', 'sure', up, false);
+  OUT.forEach(k => {
+    const sure = sureIds.filter(id => lb(id).branch === k), unsure = unsureIds.filter(id => lb(id).branch === 'unsure_' + k);
+    if (sure.length || !unsure.length) edge('sure', k, sure, false);
+    if (unsure.length) edge('sure', k, unsure, true, '', 10);
+  });
+  svg.append(el("text", {x: cx[2] + 4, y: 120 + nh + 20}, `${unsureIds.length} not sure → fall back on the register`));
+  for (const [k, [x, y, t, list]] of Object.entries(N)) {
+    const on = branchSel && branchSel.key === k;
+    svg.append(el('rect', {x, y, width: nw, height: nh, rx: k === 'sure' ? 20 : 6, fill: css('--surface'),
+      stroke: on ? css('--ink') : k === 'llm' ? css('--planner') : css('--line'), 'stroke-width': on ? 2 : 1}));
+    svg.append(el('text', {x: x + 10, y: y + 17, fill: css('--ink')}, t));
+    svg.append(el('text', {x: x + 10, y: y + 32}, `${list.length} case${list.length === 1 ? '' : 's'}${['q', 'sure', 'laya'].includes(k) || !list.length ? '' : ' · F1 ' + f1Of(list)}`));
+    const hit = el('rect', {x, y, width: nw, height: nh, fill: 'transparent', tabindex: 0, role: 'button', style: 'cursor:pointer',
+      'aria-label': `${t}: ${list.length} cases. Show them in the grid.`});
+    const pick = () => { branchSel = on || !list.length ? null : {key: k, label: t, cases: new Set(list)}; draw(); };
+    hit.addEventListener('click', pick);
+    hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    hit.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(t)}</b><br>${list.slice(0, 8).map(id => {
+      const l = lb(id); return esc(id) + (l.intent ? ` · ${esc(l.intent)} ${l.p.toFixed(2)}` : ''); }).join('<br>') || 'no cases'}${list.length > 8 ? '<br>…' : ''}`));
+    hit.addEventListener('mouseleave', hideTip);
+    svg.append(hit);
+  }
+  document.getElementById('flowSel').innerHTML = branchSel
+    ? `<span class="eyebrow">Grid shows</span><button class="chip" id="clearBranch" aria-pressed="true">${esc(branchSel.label)} · ${branchSel.cases.size} ✕</button>` : '';
+  const clear = document.getElementById('clearBranch');
+  if (clear) clear.addEventListener('click', () => { branchSel = null; draw(); });
+}
+
+const CASCADE = DATA.cascade || {};
+const STRATS = [['single', 'One pass (today)', 'k1', 1, 'laya'], ['top3_top1', 'Top 3 → top 1', 'k2', 2, 'laya_top3'], ['top5_top3_top1', 'Top 5 → top 3 → top 1', 'k3', 3, 'laya_top5']];
+const NARROW = DATA.narrow_runs || [];
+const narrowRows = planner => NARROW.filter(r => r.setup.split(':')[1] === planner);
+const narrowDone = planner => narrowRows(planner).filter(r => r.status === 'done');
+const QS = [['intent', 'Intent'], ['register', 'Register'], ['enterprise', 'Enterprise']];
+let onlyChanged = true;
+
+function hbars(svg, groups, series, fmt, L = 96, R = 92) {  // groups: [{label, values: [{v, n, of, key, tip}]}]
+  svg.replaceChildren();
+  const W = svg.parentElement.clientWidth, bh = 14, gapIn = 2, gapOut = 14, top = 18;
+  const gh = series * (bh + gapIn) - gapIn, H = top + groups.length * (gh + gapOut);
+  const x = v => L + v * (W - L - R);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  for (const t of [0, .5, 1]) {
+    svg.append(el('line', {x1: x(t), x2: x(t), y1: top - 4, y2: H - gapOut + 4, stroke: css('--grid')}));
+    svg.append(el('text', {x: x(t), y: 11, 'text-anchor': t === 0 ? 'start' : t === 1 ? 'end' : 'middle'}, fmt(t)));
+  }
+  groups.forEach((g, i) => {
+    const y0 = top + i * (gh + gapOut);
+    svg.append(el('text', {x: L - 8, y: y0 + gh / 2 + 4, 'text-anchor': 'end', fill: css('--ink')}, g.label));
+    g.values.forEach((d, j) => {
+      const y = y0 + j * (bh + gapIn), w = Math.max(0, x(d.v) - L);
+      svg.append(el('path', {d: w > 4 ? `M${L},${y} h${w - 4} a4,4 0 0 1 4,4 v${bh - 8} a4,4 0 0 1 -4,4 h${-(w - 4)} z` : `M${L},${y} h${w} v${bh} h${-w} z`, fill: `var(--${d.key})`}));
+      svg.append(el('text', {x: x(d.v) + 6, y: y + bh - 3, class: 'val'}, `${d.name ? d.name + ' · ' : ''}${d.n}/${d.of}`));
+      const hit = el('rect', {x: 0, y: y - 1, width: W, height: bh + 2, fill: 'transparent'});
+      hit.addEventListener('mousemove', ev => showTip(ev, d.tip));
+      hit.addEventListener('mouseleave', hideTip);
+      svg.append(hit);
+    });
+  });
+}
+
+function cascade() {
+  const ids = Object.keys(CASCADE), panel = document.getElementById('cascadePanel');
+  if (!ids.length) { panel.hidden = true; return; }
+  document.getElementById('cascadeN').textContent = ids.length;
+  document.getElementById('cascadeLegend').innerHTML = STRATS.map(([, n, k]) => `<span><i style="background:var(--${k})"></i>${n}</span>`).join('');
+  const pct = v => `${Math.round(v * 100)}%`;
+  hbars(document.getElementById('cascadeBars'), QS.map(([q, ql]) => ({label: ql, values: STRATS.map(([s, sl, key]) => {
+    const scored = ids.map(id => CASCADE[id].strategies[s].correct[q]).filter(v => v !== undefined), n = scored.filter(Boolean).length;
+    return {v: scored.length ? n / scored.length : 0, n, of: scored.length, key, tip: `<b>${esc(ql)} · ${esc(sl)}</b><br>${n} of ${scored.length} labelled right`};
+  })})), 3, pct);
+  hbars(document.getElementById('cascadeTopk'), QS.map(([q, ql]) => ({label: ql, values: [1, 3, 5].map((k, j) => {
+    const hits = ids.map(id => (CASCADE[id].topk || {})[q]).filter(Boolean).map(t => t[k]), n = hits.filter(Boolean).length;
+    return {v: hits.length ? n / hits.length : 0, n, of: hits.length, key: 'laya', name: `top ${k}`, tip: `<b>${esc(ql)}</b><br>right label in the first top ${k}: ${n} of ${hits.length}`};
+  })})), 3, pct, 96, 112);
+  const box = document.getElementById('narrowRunsBox');
+  box.hidden = !NARROW.length;
+  if (NARROW.length) {
+    document.getElementById('narrowN').textContent = new Set(NARROW.map(r => r.case)).size;
+    hbars(document.getElementById('narrowBars'), [{label: 'Full turns', values: STRATS.map(([s, sl, key, , pl]) => {
+      const d = narrowDone(pl), n = d.filter(r => r.exact).length, f1 = mean(d.map(r => r.f1));
+      return {v: f1, n, of: d.length, key, name: `F1 ${f1.toFixed(2)} · exact`, tip: `<b>${esc(sl)}</b> (${pl})<br>F1 ${f1.toFixed(2)} · ${n}/${d.length} exact · median ${median(d.map(r => r.seconds))}s a turn`};
+    })}], 3, v => v.toFixed(2), 96, 150);
+  }
+  const full = pl => { const d = narrowDone(pl); return d.length ? [mean(d.map(r => r.f1)).toFixed(2), `${d.filter(r => r.exact).length}/${d.length}`,
+    median(d.map(r => r.seconds)), median(d.map(r => r.laya_ms)), narrowRows(pl).length - d.length] : ['–', '–', '–', '–', '–']; };
+  const sum = STRATS.map(([s, sl, key, calls, pl]) => {
+    const r = ids.map(id => CASCADE[id].strategies[s]), f = full(pl);
+    return `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--${key})"></i>${sl}</td>
+      <td class="num">${mean(r.map(x => x.f1)).toFixed(2)}</td><td class="num">${r.filter(x => x.exact).length}/${r.length}</td><td class="num">${calls}</td>
+      <td class="num">${f[0]}</td><td class="num">${f[1]}</td><td class="num">${f[2] ?? '–'}${f[2] != null && f[2] !== '–' ? 's' : ''}</td><td class="num">${f[3] != null && f[3] !== '–' ? Math.round(f[3]) + ' ms' : '–'}</td><td class="num">${f[4]}</td></tr>`;
+  }).join('');
+  document.getElementById('cascadeSummary').innerHTML = `<tr><th>Strategy</th><th class="num">Labels only: plan F1</th><th class="num">Exact plans</th><th class="num">Laya calls</th>
+    <th class="num">Full turns: F1</th><th class="num">Exact</th><th class="num">Median turn</th><th class="num">Laya time</th><th class="num">Errors</th></tr>${sum}`;
+  const changed = id => new Set(STRATS.map(([s]) => { const x = CASCADE[id].strategies[s]; return x.labels.intent[0] + x.branch; })).size > 1;
+  const show = ids.filter(id => !onlyChanged || changed(id));
+  const B = b => (BRANCH[b] || b) + (b.startsWith('unsure') ? ' (unsure)' : '');
+  document.getElementById('cascadeCases').innerHTML = `<tr><th>Question</th><th>Right intent</th>${STRATS.map(([, sl]) => `<th>${sl}</th>`).join('')}</tr>` +
+    (show.length ? show.map(id => { const c = CASCADE[id];
+      return `<tr><td style="white-space:normal;min-width:220px">${esc(c.question)}<br><small style="color:var(--ink-3);font-family:var(--mono)">${esc(id)}</small></td>
+        <td>${esc(c.truth.intent || 'no fitting label')}</td>${STRATS.map(([s]) => { const x = c.strategies[s], ok = x.correct.intent;
+          const run = narrowRows(STRATS.find(t => t[0] === s)[4]).find(r => r.case === id);
+          return `<td style="white-space:normal">${ok === undefined ? '' : ok ? '<span class="ok">✓</span> ' : '<span class="bad">✕</span> '}${esc(x.labels.intent[0])} ${x.labels.intent[1].toFixed(2)}<br>
+            <small style="color:var(--ink-3)">→ ${esc(B(x.branch))} · F1 ${x.f1.toFixed(2)}${run ? ` · full turn ${run.status === 'done' ? 'F1 ' + run.f1.toFixed(2) : 'error'}` : ''}</small></td>`; }).join('')}</tr>`; }).join('')
+      : `<tr><td colspan="${STRATS.length + 2}">Narrowing changed nothing.</td></tr>`);
+  const btn = document.getElementById('cascadeChanged');
+  btn.setAttribute('aria-pressed', onlyChanged); btn.textContent = onlyChanged ? `Only where narrowing changed something (${show.length} of ${ids.length})` : `All ${ids.length} cases`;
+}
+document.getElementById('cascadeChanged').addEventListener('click', () => { onlyChanged = !onlyChanged; cascade(); });
+
+const H2H = [setups.find(s => FAMILY(s) === 'laya'), setups.find(s => FAMILY(s) === 'planner' && /gemma/i.test(s))];
+function headToHead() {
+  const panel = document.getElementById('h2hPanel');
+  if (!H2H[0] || !H2H[1]) { panel.hidden = true; return; }
+  const [ls, gs] = H2H, row = (s, id) => rows.find(r => r.setup === s && r.case === id);
+  const names = ['Laya planner', label(gs)], keys = ['laya', 'planner'];
+  document.getElementById('h2hLegend').innerHTML = names.map((n, i) => `<span><i style="background:var(--${keys[i]})"></i>${esc(n)}</span>`).join('');
+  hbars(document.getElementById('h2hBars'), CATS.filter(([c]) => cases.some(x => x.cat === c)).map(([c, cl]) => ({label: cl, values: H2H.map((s, i) => {
+    const d = cases.filter(x => x.cat === c).map(x => row(s, x.case)).filter(r => r && r.status === 'done' && !r.laya_fell_back);
+    const f1 = mean(d.map(r => r.f1)), n = d.filter(r => r.exact).length;
+    return {v: f1, n, of: d.length, key: keys[i], name: f1.toFixed(2) + ' · exact', tip: `<b>${esc(names[i])} · ${esc(cl)}</b><br>F1 ${f1.toFixed(2)} · ${n}/${d.length} exact`};
+  })})), 2, v => v.toFixed(2), 132, 132);
+  const groups = {both: [], laya: [], gemma: [], neither: [], error: []};
+  for (const c of cases) {
+    const a = row(ls, c.case), b = row(gs, c.case);
+    if (!a || !b || a.status !== 'done' || b.status !== 'done') groups.error.push(c.case);
+    else groups[a.exact && b.exact ? 'both' : a.exact ? 'laya' : b.exact ? 'gemma' : 'neither'].push(c.case);
+  }
+  const SEG = [['laya', 'Only Laya', 'var(--laya)'], ['both', 'Both', css('--ink-3')], ['gemma', 'Only Gemma', 'var(--planner)'],
+    ['neither', 'Neither', css('--seq-0')], ['error', 'A turn errored', 'transparent']];
+  const svg = document.getElementById('h2hStrip'); svg.replaceChildren();
+  const W = svg.parentElement.clientWidth, H = 40, total = cases.length;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  let x = 0;
+  for (const [k, sl, fill] of SEG) {
+    const n = groups[k].length; if (!n) continue;
+    const w = n / total * W, on = branchSel && branchSel.key === 'h2h-' + k;
+    svg.append(el('rect', {x: x + 1, y: 4, width: Math.max(0, w - 2), height: 28, rx: 4, fill, stroke: on ? css('--ink') : k === 'error' ? css('--ink-3') : 'none',
+      'stroke-width': on ? 2 : 1, 'stroke-dasharray': k === 'error' ? '4 3' : ''}));
+    if (w > 28) svg.append(el('text', {x: x + w / 2, y: 23, 'text-anchor': 'middle', class: 'val', fill: k === 'laya' || k === 'gemma' ? css('--surface') : css('--ink')}, n));
+    const hit = el('rect', {x, y: 0, width: w, height: H, fill: 'transparent', tabindex: 0, role: 'button', style: 'cursor:pointer', 'aria-label': `${sl}: ${n} cases. Show them in the grid.`});
+    const pick = () => { branchSel = on ? null : {key: 'h2h-' + k, label: sl, cases: new Set(groups[k])}; draw(); };
+    hit.addEventListener('click', pick);
+    hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    hit.addEventListener('mousemove', ev => showTip(ev, `<b>${esc(sl)}: ${n}</b><br>${groups[k].map(esc).join('<br>')}`));
+    hit.addEventListener('mouseleave', hideTip);
+    svg.append(hit);
+    x += w;
+  }
+  document.getElementById('h2hTable').innerHTML = `<tr>${SEG.filter(([k]) => groups[k].length).map(([, sl]) => `<th class="num">${sl}</th>`).join('')}</tr>
+    <tr>${SEG.filter(([k]) => groups[k].length).map(([k]) => `<td class="num">${groups[k].length}</td>`).join('')}</tr>`;
+}
+
+function draw() {
+  const every = setups.map(stats), all = every.filter(s => s.n);  // a setup with no finished turns has no score to chart
+  chips(); tiles(all); headToHead(); lanes(all); flow(); cascade(); bars(all); scatter(all); grid(); detail(); table(every);
+}
+document.getElementById('meta').textContent = `Tool-call eval · ${DATA.at} · ${cases.length} cases · ${setups.length} setups`;
+document.getElementById('caveats').textContent = DATA.caveats || '';
+document.getElementById('findingsPanel').hidden = !(DATA.findings || []).length;
+document.getElementById('findings').innerHTML = (DATA.findings || []).map(f => `<li>${esc(f)}</li>`).join('');
+draw();
+let resize; addEventListener('resize', () => { clearTimeout(resize); resize = setTimeout(draw, 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+</script>

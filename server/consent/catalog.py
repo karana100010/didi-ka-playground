@@ -38,6 +38,17 @@ REGISTERS = {
     'wages_vbg': ('वीबी-जी राम जी मज़दूरी रिकॉर्ड', 'VB–G RAM G wage record'),
     'agristack': ('एग्रीस्टैक किसान रिकॉर्ड', 'AgriStack farmer record'),
 }
+# What each register holds, shown to the planner beside its name so it chooses by meaning, not by table name. A
+# department describes its own registers the same way (setup registers -> {table: {"about": ...}}).
+ABOUT = {
+    'meetings': "the group's meetings: attendance, savings collected, loans given and repaid",
+    'savings': 'her monthly savings deposits and the running total',
+    'loans': 'each loan she has taken: amount, source, interest, monthly instalment, what is left to repay, days overdue',
+    'dar': 'what her livelihood actually earned and spent in each past month and business cycle (profit = income - expense)',
+    'enterprise': 'her business as it is now: its type, units such as cows or machines, what it usually sells and costs to run each month, assets',
+    'wages_vbg': "her household's guaranteed rural work: days worked, wages paid and wages pending, by month",
+    'agristack': "her household's farm: land in acres, irrigation, kharif and rabi crops",
+}
 
 # column -> (Hindi label, English label, sensitivity)
 FIELDS = {
@@ -79,12 +90,30 @@ FIELDS = {
 KEY_COLUMNS = ('didi_id', 'household_id', 'shg_id')
 OFFICE_BEARERS = ('president', 'secretary', 'treasurer')
 
+# Bumped whenever the notice wording below changes; each consent row keeps the version she heard (DPDP Act s.6(10)).
+NOTICE_VERSION = 'dpdp-2025-1'
 DEFAULT_TEMPLATE = {'hi': '{source_name} से: {fields}।', 'en': 'From your {source_name}: {fields}.'}
 INTRO = {'hi': '{purpose}, हमें आपकी यह जानकारी देखनी होगी:', 'en': '{purpose}, we need to look at this information:'}
-# Her yes also covers her later questions in this login with the same purpose and fields (ledger.carried).
-RETENTION = {'hi': 'यह जानकारी सिर्फ़ इस सवाल और इस बातचीत में इसी बारे में आपके आगे के सवालों के लिए इस्तेमाल होगी, फिर हटा दी जाएगी।',
-             'en': 'It will be used only for this question and your later questions about it in this conversation, then deleted.'}
+# Her yes also covers her later questions in this login with the same purpose and fields (ledger.carried). The
+# register values are discarded after each answer, but her questions and our answers stay in her conversation memory.
+RETENTION = {'hi': 'यह जानकारी सिर्फ़ इस सवाल और इस बातचीत में इसी बारे में आपके आगे के सवालों के लिए इस्तेमाल होगी। '
+                   'जवाब के बाद रजिस्टर की जानकारी हटा दी जाएगी; आपका सवाल और हमारा जवाब बातचीत के इतिहास में रहेगा।',
+             'en': 'It will be used only for this question and your later questions about it in this conversation. '
+                   'The register details are deleted after the answer; your question and our answer stay in your conversation history.'}
 ASK = {'hi': 'क्या आप अनुमति देती हैं?', 'en': 'Do you give permission?'}
+# The rest of the notice (DPDP Act s.5(1), Rule 3): who asks, how to withdraw as easily as she said yes, her rights,
+# whom to call, and the Data Protection Board. Spoken too, because on a phone call the voice is the whole notice.
+FIDUCIARY = {'hi': '{fiduciary} आपकी अनुमति माँग रहा है।', 'en': '{fiduciary} is asking for your permission.'}
+WITHDRAW = {'hi': 'आप कभी भी "मेरी अनुमति वापस लो" बोलकर अनुमति वापस ले सकती हैं; उसके बाद यह जानकारी नहीं देखी जाएगी।',
+            'en': 'You can take back your permission at any time by saying "withdraw my permission"; after that this '
+                  'information will not be read.'}
+RIGHTS = {'hi': 'अपनी जानकारी के बारे में पूछने, उसे सुधरवाने या हटवाने, या शिकायत के लिए {contact} पर बात करें। '
+                'वहाँ हल न हो तो आप डेटा संरक्षण बोर्ड में शिकायत कर सकती हैं।',
+          'en': 'To ask about your information, have it corrected or erased, or to complain, call {contact}. '
+                'If that does not resolve it, you can complain to the Data Protection Board.'}
+# Her words for taking a consent back: a consent word together with a withdrawal word (runner.withdrawal).
+WITHDRAW_WORDS = {'consent': ('अनुमति', 'सहमति', 'इजाज़त', 'इजाजत', 'consent', 'permission', 'anumati', 'sahmati'),
+                  'back': ('वापस', 'रद्द', 'हटा', 'खत्म', 'ख़त्म', 'withdraw', 'revoke', 'cancel', 'back', 'wapas', 'vapas')}
 
 # Default answer vocabulary. Operators add their own words per language (custom words win).
 VOCABULARY = {

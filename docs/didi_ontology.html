@@ -1,0 +1,418 @@
+<title>Didi Ontology Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: header, six module cards that are also the legend and filter, then the graph beside a detail panel; the triples table sits underneath as the text view. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --ink: #17212b; --muted: #55626f; --line: #d9dee3; --faint: #c9d0d6; --sunk: #eef1f3;
+  --m1: #2a78d6; --m2: #eb6834; --m3: #1baf7a; --m4: #eda100; --m5: #e87ba4; --m6: #6250d6;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171c; --surface: #182128; --ink: #e4e9ed; --muted: #9aa7b2; --line: #2b3640; --faint: #3a4752; --sunk: #1d2830;
+    --m1: #3987e5; --m2: #d95926; --m3: #199e70; --m4: #c98500; --m5: #d55181; --m6: #9085e9; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171c; --surface: #182128; --ink: #e4e9ed; --muted: #9aa7b2; --line: #2b3640; --faint: #3a4752; --sunk: #1d2830;
+  --m1: #3987e5; --m2: #d95926; --m3: #199e70; --m4: #c98500; --m5: #d55181; --m6: #9085e9; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.page { max-width: 1320px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); }
+h2 { font-size: 20px; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 76ch; }
+button { font: inherit; cursor: pointer; color: inherit; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--m1); outline-offset: 2px; }
+
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.mod { text-align: left; display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 10px; align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.mod svg { width: 18px; height: 18px; margin-top: 2px; }
+.mod b { font-weight: 600; font-size: 14px; }
+.mod .n { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mod .q { grid-column: 2 / 4; font-size: 13px; color: var(--muted); }
+.mod[aria-pressed="false"] { opacity: .45; }
+.mod[aria-pressed="false"] b { text-decoration: line-through; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.tools input { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: min(280px, 100%); }
+.tools button { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; font-size: 14px; }
+.tools .hint { font-size: 13px; color: var(--muted); }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+@media (max-width: 960px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.graph { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; touch-action: none; }
+.graph svg { display: block; width: 100%; height: auto; cursor: grab; }
+.graph svg:active { cursor: grabbing; }
+svg text { font-family: var(--font-body); }
+.node text { font-size: 11.5px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.node.instance text { font-size: 10.5px; fill: var(--muted); }
+.node path { fill: var(--surface); stroke-width: 2px; }
+.node.instance path { stroke-width: 1.5px; }
+.node.on path { stroke-width: 3.5px; }
+.node { cursor: pointer; }
+.link { stroke: var(--faint); stroke-width: 1.2px; fill: none; }
+.link.on { stroke: var(--ink); stroke-width: 1.8px; }
+.elabel { font-size: 10.5px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; font-family: var(--font-mono); }
+.dim { opacity: .15; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.panel h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.25; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.chip i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.attrs { display: flex; flex-wrap: wrap; gap: 4px; }
+.attrs code { font-family: var(--font-mono); font-size: 12px; background: var(--sunk); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.rel { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rel button { background: none; border: 0; padding: 3px 0; text-align: left; font-size: 14px; display: block; width: 100%; }
+.rel button:hover .t { text-decoration: underline; }
+.rel .p { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.panel h4 { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.panel .empty { color: var(--muted); font-size: 14px; }
+
+details { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 560px; }
+th, td { text-align: left; padding: 6px 14px; border-top: 1px solid var(--line); }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+td.p { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">Didi ka Playground · what the app can describe · from the code on 18 November 2026</div>
+    <h1>Didi Ontology Map</h1>
+    <p class="lede">Every thing the playground reads, decides, asks permission for or issues, and how they connect. Six ontologies share one graph: the members and their groups, the registers about them, the schemes and rules that interpret those registers, consent and data governance, credentials she can carry, and the GRAMStack exchange that would carry all of it between departments. Names and fields come from the app's catalogue, mock registers, decision tables and wallet.</p>
+  </header>
+
+  <div class="modules" id="modules" role="group" aria-label="Show or hide an ontology"></div>
+
+  <div class="tools">
+    <input id="find" type="search" placeholder="Find a concept, like loan or consent" aria-label="Find a concept">
+    <button id="reset" type="button">Show everything</button>
+    <span class="hint">Click a node for its fields and links. Drag to move it, scroll or pinch to zoom.</span>
+  </div>
+
+  <div class="stage">
+    <div class="graph"><svg id="svg" role="img" aria-label="Graph of the playground's concepts and their relations"></svg></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <details>
+    <summary>Every relation as a triple</summary>
+    <div class="scroll"><table id="triples"></table></div>
+  </details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const MODULES = [
+  { id: 'people', label: 'People and places', color: '--m1', shape: d3.symbolCircle, q: 'Who is she, which group, where does she live?', at: [230, 210] },
+  { id: 'records', label: 'Registers and records', color: '--m2', shape: d3.symbolSquare, q: 'What has she saved, borrowed, earned and sold?', at: [610, 190] },
+  { id: 'knowledge', label: 'Schemes, rules and plans', color: '--m3', shape: d3.symbolDiamond, q: 'What do her records mean for her?', at: [990, 240] },
+  { id: 'consent', label: 'Consent and governance', color: '--m4', shape: d3.symbolTriangle, q: 'Who may read what, for which purpose?', at: [600, 560] },
+  { id: 'wallet', label: 'Credentials', color: '--m5', shape: d3.symbolStar, q: 'What can she prove to a bank or block office?', at: [1000, 600] },
+  { id: 'gramstack', label: 'GRAMStack exchange', color: '--m6', shape: d3.symbolWye, q: 'How does another department ask for it?', at: [200, 590] },
+];
+const M = Object.fromEntries(MODULES.map(m => [m.id, m]));
+
+// kind 'instance' marks a named member of a class (a scheme, a credential kind); everything else is a class.
+const NODES = [
+  { id: 'didi', m: 'people', label: 'Didi (member)', desc: 'A woman in a self-help group. The member list holds one row per didi; every personal register is keyed by her didi_id or her household.', attrs: ['didi_id', 'name', 'name_local', 'language', 'asr_language', 'age', 'role', 'phone_last4'] },
+  { id: 'household', m: 'people', label: 'Household', desc: 'Her household. Wage and farm records belong to the household, not to her alone, so household keys tie them to her.', attrs: ['household_id'] },
+  { id: 'shg', m: 'people', label: 'Self-help group', desc: 'Ten to twenty women who save and lend together and meet every week.', attrs: ['shg_id', 'shg_name', 'formed_on', 'members', 'meeting_day', 'grade'] },
+  { id: 'bearer', m: 'people', label: 'Office bearer', desc: 'President, secretary or treasurer of an SHG. Only an office bearer may let group-level registers be read.', attrs: ['president', 'secretary', 'treasurer'] },
+  { id: 'vo', m: 'people', label: 'Village organisation', desc: 'The federation of SHGs in a village.', attrs: ['vo_name'] },
+  { id: 'clf', m: 'people', label: 'Cluster-level federation', desc: 'The federation of village organisations across a cluster.', attrs: ['clf_name'] },
+  { id: 'village', m: 'people', label: 'Village', desc: 'Where her household lives.', attrs: ['village'] },
+  { id: 'area', m: 'people', label: 'Block, district, state', desc: 'The administrative areas above the village, used for reports and the department view.', attrs: ['block', 'district', 'state'] },
+  { id: 'branch', m: 'people', label: 'Bank branch', desc: 'The branch where the SHG holds its account.', attrs: ['bank_branch'] },
+
+  { id: 'saving', m: 'records', label: 'Monthly saving', desc: 'Her savings register: one row a month.', attrs: ['month', 'amount', 'cumulative'] },
+  { id: 'loan', m: 'records', label: 'Loan', desc: 'Her loan register: each loan, its terms and what is still owed.', attrs: ['loan_id', 'source', 'amount', 'purpose', 'disbursed_on', 'rate_pct', 'tenure_months', 'emi', 'outstanding', 'overdue_days'] },
+  { id: 'dar', m: 'records', label: 'DAR entry', desc: 'Digital Aajeevika Register: income and expense of her livelihood activity, month by month and cycle by cycle.', attrs: ['month', 'cycle_no', 'activity', 'income', 'expense', 'units_sold', 'unit', 'sale_rate'] },
+  { id: 'enterprise', m: 'records', label: 'Enterprise', desc: 'Her enterprise register: the business she runs and its monthly figures.', attrs: ['enterprise_id', 'type', 'started_on', 'units', 'unit_label', 'monthly_turnover', 'monthly_cost', 'assets_value'] },
+  { id: 'meeting', m: 'records', label: 'SHG meeting', desc: 'The group meeting register: attendance, savings collected, lending and repayment, books.', attrs: ['date', 'held', 'attendance', 'savings_collected', 'loans_given', 'repayments_due', 'repayments_made', 'books_updated'] },
+  { id: 'wage', m: 'records', label: 'Wage record', desc: 'VB–G RAM G work and wages for the household job card.', attrs: ['job_card_no', 'month', 'days_worked', 'wages_paid', 'wages_pending'] },
+  { id: 'farm', m: 'records', label: 'Farmer record', desc: 'AgriStack: the household\'s land and crops.', attrs: ['farmer_id', 'land_acres', 'irrigated', 'crop_kharif', 'crop_rabi'] },
+
+  { id: 'scheme', m: 'knowledge', label: 'Scheme', desc: 'A government programme the app explains from its scheme notes, with or without her records.', attrs: ['lakhpati_didi', 'panchsutra', 'cif', 'bank_linkage', 'vbg_ramg', 'dar'] },
+  { id: 's_lakhpati', m: 'knowledge', kind: 'instance', label: 'Lakhpati Didi', desc: 'Household income of ₹1 lakh or more a year, sustained for four cycles, averaging above ₹10,000 a month.', attrs: [] },
+  { id: 's_panch', m: 'knowledge', kind: 'instance', label: 'Panchsutra', desc: 'The five habits of a healthy SHG: regular meetings, regular saving, internal lending, timely repayment and updated books.', attrs: [] },
+  { id: 's_cif', m: 'knowledge', kind: 'instance', label: 'Community Investment Fund', desc: 'Funds the federation lends on to SHG members.', attrs: [] },
+  { id: 's_bank', m: 'knowledge', kind: 'instance', label: 'Bank linkage', desc: 'Bank credit to an SHG that meets the Panchsutra.', attrs: [] },
+  { id: 's_vbg', m: 'knowledge', kind: 'instance', label: 'VB–G RAM G', desc: 'Guaranteed rural wage employment for the household.', attrs: [] },
+  { id: 'd_lakhpati', m: 'knowledge', label: 'Decision: Lakhpati status', desc: 'A versioned decision table. It reads her DAR rows and gives one of four outcomes with the reasons.', attrs: ['LAKHPATI', 'ON_TRACK', 'APPROACHING', 'NOT_YET'] },
+  { id: 'd_bank', m: 'knowledge', label: 'Decision: bank-linkage readiness', desc: 'A versioned decision table. It reads the SHG meeting register against the Panchsutra.', attrs: ['READY', 'NEEDS_WORK'] },
+  { id: 'plan', m: 'knowledge', label: 'Business plan', desc: 'A workbook built from her enterprise and DAR figures, with costs, loan EMI and payback month.', attrs: ['dairy', 'kirana', 'tailoring', 'emi', 'payback_months'] },
+  { id: 'projection', m: 'knowledge', label: 'Savings projection', desc: 'What her savings reach after n months, or how long to a target, from her savings register.', attrs: ['months', 'projected_new', 'added', 'target'] },
+
+  { id: 'purpose', m: 'consent', label: 'Purpose', desc: 'Why a register is read. Every consent names one, and a department can limit a register to some purposes.', attrs: ['income_question', 'savings_question', 'loan_question', 'enterprise_question', 'wages_question', 'farm_question', 'group_question', 'lakhpati_status_check', 'bank_linkage_readiness', 'business_plan', 'other_question'] },
+  { id: 'consent', m: 'consent', label: 'Consent', desc: 'Her spoken or tapped decision for one question: which fields of which registers, for which purpose. It can be withdrawn.', attrs: ['status', 'granted', 'refused', 'notice_version', 'decided_at', 'used_at', 'discarded_at', 'withdrawal'] },
+  { id: 'notice', m: 'consent', label: 'Consent notice', desc: 'What she hears before she decides: who asks, what is read and why, how long it is kept, how to withdraw, her rights.', attrs: ['fiduciary', 'intro', 'lines', 'retention', 'withdraw', 'rights', 'ask', 'notice_version'] },
+  { id: 'field', m: 'consent', label: 'Field', desc: 'One column of a register, with its Hindi and English wording and how sensitive it is.', attrs: ['label_hi', 'label_en', 'sensitivity: low | medium | high'] },
+  { id: 'register', m: 'consent', label: 'Register', desc: 'A table in a connected source. Nine are known: member list, SHG profile, meetings, savings, loans, DAR, enterprise, wages, AgriStack.', attrs: ['users', 'shg', 'meetings', 'savings', 'loans', 'dar', 'enterprise', 'wages_vbg', 'agristack'] },
+  { id: 'source', m: 'consent', label: 'Data source', desc: 'Where registers live: an uploaded Excel file, a Google Sheet, a Postgres database or a SQLite file.', attrs: ['excel', 'google_sheet', 'postgres', 'sqlite', 'setup'] },
+  { id: 'dept', m: 'consent', label: 'Owner department', desc: 'The department that owns a register and sets its access policy.', attrs: ['owner_dept', 'table_owners'] },
+  { id: 'policy', m: 'consent', label: 'Access policy', desc: 'A department\'s rules for its registers: paused or open, and which purposes may read each table.', attrs: ['paused', 'purposes'] },
+  { id: 'fiduciary', m: 'consent', label: 'Data fiduciary', desc: 'The organisation that asks for her data and answers for it under the DPDP Act.', attrs: ['DATA_FIDUCIARY', 'GRIEVANCE_CONTACT'] },
+  { id: 'audit', m: 'consent', label: 'Audit event', desc: 'Every read, refusal and decision is logged for the department view.', attrs: ['fetch', 'fetch_blocked', 'consent_decided', 'consent_withdrawn'] },
+
+  { id: 'credential', m: 'wallet', label: 'Verifiable credential', desc: 'A W3C credential secured as SD-JWT, held in her custodial wallet. She can show only the fields she chooses.', attrs: ['kind', 'issued_at', 'status_index', 'revoked_at'] },
+  { id: 'c_member', m: 'wallet', kind: 'instance', label: 'SHG membership', desc: 'Proves she is a member of her SHG.', attrs: [] },
+  { id: 'c_lakhpati', m: 'wallet', kind: 'instance', label: 'Lakhpati credential', desc: 'Carries the outcome of the Lakhpati decision.', attrs: [] },
+  { id: 'c_plan', m: 'wallet', kind: 'instance', label: 'Business plan credential', desc: 'A plan she approved, with the file\'s hash so changes show.', attrs: [] },
+  { id: 'c_training', m: 'wallet', kind: 'instance', label: 'Training credential', desc: 'A training she completed.', attrs: [] },
+  { id: 'c_receipt', m: 'wallet', kind: 'instance', label: 'Consent receipt', desc: 'Her decision on a consent, with the notice version and, later, when she withdrew.', attrs: [] },
+  { id: 'issuer', m: 'wallet', label: 'Issuer', desc: 'The playground\'s issuing key, published as a did:web document.', attrs: ['did', 'kid'] },
+  { id: 'verifier', m: 'wallet', label: 'Verifier', desc: 'Who she shows a credential to.', attrs: ['bank', 'block_office'] },
+  { id: 'status', m: 'wallet', label: 'Status list', desc: 'One bit per credential: set when it is revoked.', attrs: ['status_index'] },
+
+  { id: 'g_consumer', m: 'gramstack', label: 'Consumer', desc: 'A registered application that asks GRAMStack for data, like the playground or SakhiCredit.', attrs: ['client_id', 'certificate'] },
+  { id: 'g_request', m: 'gramstack', label: 'Access request', desc: 'One bounded disclosure from one registry. It cannot change after it is accepted.', attrs: ['registry', 'resource', 'subject_hint', 'fields', 'purpose', 'access: single_use, 300 s', 'recipient_terms'] },
+  { id: 'g_registry', m: 'gramstack', label: 'Registry', desc: 'A system of record behind GRAMStack, like LokOS.', attrs: ['lokos'] },
+  { id: 'g_resource', m: 'gramstack', label: 'Resource', desc: 'A named slice of a registry with fixed fields.', attrs: ['shg.membership', 'membership_status'] },
+  { id: 'g_adapter', m: 'gramstack', label: 'Registry adapter', desc: 'Runs subject verification and the one admitted read, and writes evidence before data leaves.', attrs: ['manifest', 'subject_verification'] },
+  { id: 'g_principal', m: 'gramstack', label: 'Verified principal', desc: 'Her sign-in through eSignet with VID and OTP, then matched to her record by the registry.', attrs: ['issuer', 'pairwise subject', 'auth_time'] },
+  { id: 'g_artefact', m: 'gramstack', label: 'Consent artefact', desc: 'GRAMStack\'s signed record of her approval of one request.', attrs: ['consent_id', 'request_digest', 'notice_digest', 'valid_until'] },
+  { id: 'g_grant', m: 'gramstack', label: 'Retrieval grant', desc: 'An ES256 token bound to the consumer\'s certificate, single use, valid up to five minutes.', attrs: ['jti', 'fields', 'cnf', 'exp'] },
+  { id: 'g_receipt', m: 'gramstack', label: 'Evidence receipt', desc: 'Signed proof of what was released, anchored on DeDi.', attrs: ['receipt_id', 'attempt_id'] },
+];
+
+const LINKS = [
+  ['didi', 'member of', 'shg'], ['didi', 'belongs to', 'household'], ['didi', 'may be', 'bearer'], ['bearer', 'serves', 'shg'],
+  ['shg', 'federates into', 'vo'], ['vo', 'federates into', 'clf'], ['household', 'lives in', 'village'], ['village', 'lies in', 'area'],
+  ['shg', 'banks with', 'branch'],
+  ['didi', 'saves', 'saving'], ['didi', 'borrows', 'loan'], ['didi', 'records', 'dar'], ['didi', 'runs', 'enterprise'],
+  ['dar', 'is income of', 'enterprise'], ['shg', 'holds', 'meeting'], ['household', 'earns', 'wage'], ['household', 'farms', 'farm'],
+  ['loan', 'lent by', 'branch'],
+  ['s_lakhpati', 'is a', 'scheme'], ['s_panch', 'is a', 'scheme'], ['s_cif', 'is a', 'scheme'], ['s_bank', 'is a', 'scheme'], ['s_vbg', 'is a', 'scheme'],
+  ['d_lakhpati', 'reads', 'dar'], ['d_lakhpati', 'tests', 's_lakhpati'], ['d_bank', 'reads', 'meeting'], ['d_bank', 'tests', 's_panch'],
+  ['s_bank', 'requires', 's_panch'], ['loan', 'funded by', 's_cif'], ['loan', 'funded by', 's_bank'], ['wage', 'paid under', 's_vbg'],
+  ['plan', 'built from', 'enterprise'], ['plan', 'built from', 'dar'], ['plan', 'proposes', 'loan'], ['projection', 'built from', 'saving'],
+  ['consent', 'given by', 'didi'], ['consent', 'for', 'purpose'], ['consent', 'covers', 'field'], ['consent', 'shown as', 'notice'],
+  ['notice', 'names', 'fiduciary'], ['field', 'column of', 'register'], ['register', 'kept in', 'source'], ['register', 'owned by', 'dept'],
+  ['dept', 'sets', 'policy'], ['policy', 'allows', 'purpose'], ['audit', 'records', 'consent'], ['audit', 'records a read of', 'register'],
+  ['register', 'holds rows of', 'saving'], ['register', 'holds rows of', 'loan'], ['register', 'holds rows of', 'dar'],
+  ['register', 'holds rows of', 'meeting'], ['register', 'holds rows of', 'wage'], ['register', 'holds rows of', 'farm'],
+  ['purpose', 'authorises', 'd_lakhpati'], ['purpose', 'authorises', 'd_bank'], ['purpose', 'authorises', 'plan'],
+  ['bearer', 'may allow', 'meeting'],
+  ['c_member', 'is a', 'credential'], ['c_lakhpati', 'is a', 'credential'], ['c_plan', 'is a', 'credential'],
+  ['c_training', 'is a', 'credential'], ['c_receipt', 'is a', 'credential'],
+  ['credential', 'held by', 'didi'], ['credential', 'issued by', 'issuer'], ['credential', 'shown to', 'verifier'], ['credential', 'revoked via', 'status'],
+  ['c_member', 'attests', 'shg'], ['c_lakhpati', 'attests', 'd_lakhpati'], ['c_plan', 'attests', 'plan'], ['c_receipt', 'attests', 'consent'],
+  ['verifier', 'e.g.', 'branch'],
+  ['g_consumer', 'creates', 'g_request'], ['g_request', 'asks for', 'g_resource'], ['g_request', 'for', 'purpose'],
+  ['g_resource', 'part of', 'g_registry'], ['g_adapter', 'serves', 'g_registry'], ['g_request', 'about', 'g_principal'],
+  ['g_principal', 'verified as', 'didi'], ['g_artefact', 'approves', 'g_request'], ['consent', 'becomes', 'g_artefact'],
+  ['g_grant', 'redeems', 'g_artefact'], ['g_receipt', 'evidences', 'g_grant'], ['g_resource', 'exposes', 'shg'],
+  ['g_registry', 'acts as a', 'source'], ['g_resource', 'maps to', 'register'],
+];
+
+// ---------- state ----------
+const visible = new Set(MODULES.map(m => m.id));
+let selected = null;
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const links = LINKS.map(([s, p, t]) => ({ source: s, target: t, p, s, t }));
+LINKS.forEach(([s, , t]) => { if (!byId[s] || !byId[t]) console.error('Unknown node in link', s, t); });
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- module cards (legend + filter) ----------
+const icon = (m, size = 18) => `<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="${d3.symbol(m.shape, 90)()}" style="fill: var(--surface); stroke: var(${m.color}); stroke-width: 2.2"/></svg>`;
+d3.select('#modules').selectAll('button').data(MODULES).join('button').attr('class', 'mod').attr('type', 'button')
+  .attr('aria-pressed', 'true')
+  .html(m => `${icon(m)}<b>${m.label}</b><span class="n">${NODES.filter(n => n.m === m.id).length}</span><span class="q">${m.q}</span>`)
+  .on('click', (e, m) => {
+    if (visible.has(m.id) && visible.size === 1) return;
+    visible.has(m.id) ? visible.delete(m.id) : visible.add(m.id);
+    if (selected && !visible.has(byId[selected].m)) selected = null;
+    update();
+  });
+
+// ---------- layout: settle the forces before drawing, so the first frame is complete ----------
+const sim = d3.forceSimulation(NODES)
+  .force('link', d3.forceLink(links).id(d => d.id).distance(l => byId[l.s].m === byId[l.t].m ? 62 : 150).strength(l => byId[l.s].m === byId[l.t].m ? 0.6 : 0.08))
+  .force('charge', d3.forceManyBody().strength(-330))
+  .force('collide', d3.forceCollide(d => d.kind === 'instance' ? 36 : 48))
+  .force('x', d3.forceX(d => M[d.m].at[0]).strength(0.16))
+  .force('y', d3.forceY(d => M[d.m].at[1]).strength(0.16))
+  .stop();
+for (let i = 0; i < 420; i++) sim.tick();
+
+const svg = d3.select('#svg');
+let W = 1200, H = 800;
+function size() {
+  W = document.querySelector('.graph').clientWidth || 1200;
+  H = Math.round(Math.max(440, Math.min(760, W * 0.68)));
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
+}
+size();
+const defs = svg.append('defs');
+for (const [id, fill] of [['arrow', 'var(--faint)'], ['arrow-on', 'var(--ink)']]) {
+  defs.append('marker').attr('id', id).attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+    .attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto')
+    .append('path').attr('d', 'M0,0 L10,5 L0,10 z').style('fill', fill);
+}
+const world = svg.append('g');
+const linkG = world.append('g');
+const labelG = world.append('g');
+const nodeG = world.append('g');
+
+const linkSel = linkG.selectAll('line').data(links).join('line').attr('class', 'link').attr('marker-end', 'url(#arrow)');
+const elabelSel = labelG.selectAll('text').data(links).join('text').attr('class', 'elabel').attr('text-anchor', 'middle').text(d => d.p).style('display', 'none');
+const nodeSel = nodeG.selectAll('g').data(NODES).join('g')
+  .attr('class', d => `node ${d.kind === 'instance' ? 'instance' : ''}`)
+  .attr('tabindex', 0).attr('role', 'button').attr('aria-label', d => `${d.label}, ${M[d.m].label}`)
+  .on('click', (e, d) => { e.stopPropagation(); select(selected === d.id ? null : d.id); })
+  .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(selected === d.id ? null : d.id); } })
+  .on('mouseenter', (e, d) => { if (!selected) highlight(d.id); })
+  .on('mouseleave', () => { if (!selected) highlight(null); });
+nodeSel.append('path').attr('d', d => d3.symbol(M[d.m].shape, d.kind === 'instance' ? 150 : 300)()).style('stroke', d => `var(${M[d.m].color})`);
+nodeSel.append('text').attr('text-anchor', 'middle').attr('y', d => d.kind === 'instance' ? 20 : 25).text(d => d.label);
+
+const R = d => d.kind === 'instance' ? 9 : 13;
+function place() {
+  linkSel.each(function (l) {
+    const a = l.source, b = l.target, dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    d3.select(this).attr('x1', a.x + dx / len * R(a)).attr('y1', a.y + dy / len * R(a))
+      .attr('x2', b.x - dx / len * (R(b) + 3)).attr('y2', b.y - dy / len * (R(b) + 3));
+  });
+  elabelSel.attr('x', l => (l.source.x + l.target.x) / 2).attr('y', l => (l.source.y + l.target.y) / 2 - 3);
+  nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+}
+place();
+sim.on('tick', place);
+
+nodeSel.call(d3.drag()
+  .on('start', (e, d) => { if (!e.active && !reduce) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
+  .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; if (reduce) { d.x = e.x; d.y = e.y; place(); } })
+  .on('end', (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+const zoom = d3.zoom().scaleExtent([0.3, 4]).on('zoom', e => {
+  world.attr('transform', e.transform);
+  const k = Math.max(e.transform.k, 0.55);  // labels keep a readable size when zoomed out, and grow less when zoomed in
+  nodeSel.select('text').style('font-size', d => `${(d.kind === 'instance' ? 10.5 : 12) / Math.sqrt(k)}px`);
+  elabelSel.style('font-size', `${10.5 / Math.sqrt(k)}px`);
+});
+svg.call(zoom).on('dblclick.zoom', null).on('click', () => select(null));
+function fit(ids, ms = reduce ? 0 : 500) {
+  const pts = NODES.filter(n => ids.has(n.id));
+  if (!pts.length) return;
+  const [x0, x1] = d3.extent(pts, n => n.x), [y0, y1] = d3.extent(pts, n => n.y);
+  const k = Math.min(2.2, 0.92 / Math.max((x1 - x0 + 160) / W, (y1 - y0 + 90) / H));
+  const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  svg.transition().duration(ms).call(zoom.transform, t);
+}
+
+// ---------- highlight, select, filter ----------
+function neighbours(id) {
+  const set = new Set([id]);
+  links.forEach(l => { if (l.s === id) set.add(l.t); if (l.t === id) set.add(l.s); });
+  return set;
+}
+function highlight(id) {
+  const near = id ? neighbours(id) : null;
+  const shown = n => visible.has(n.m);
+  nodeSel.style('display', d => shown(d) ? null : 'none')
+    .classed('dim', d => near && !near.has(d.id)).classed('on', d => d.id === id);
+  const lshown = l => shown(byId[l.s]) && shown(byId[l.t]);
+  const lon = l => id && (l.s === id || l.t === id);
+  linkSel.style('display', l => lshown(l) ? null : 'none').classed('on', lon).classed('dim', l => id && !lon(l))
+    .attr('marker-end', l => lon(l) ? 'url(#arrow-on)' : 'url(#arrow)');
+  elabelSel.style('display', l => lshown(l) && lon(l) ? null : 'none');
+}
+function select(id) {
+  selected = id;
+  highlight(id);
+  panel(id);
+}
+function update() {
+  d3.selectAll('#modules button').attr('aria-pressed', m => String(visible.has(m.id)));
+  highlight(selected);
+  panel(selected);
+  fit(new Set(NODES.filter(n => visible.has(n.m)).map(n => n.id)));
+}
+
+const panelEl = d3.select('#panel');
+function panel(id) {
+  panelEl.html('');
+  if (!id) {
+    panelEl.append('h3').text('Pick a concept');
+    panelEl.append('p').attr('class', 'empty').text(`${NODES.length} concepts and ${LINKS.length} relations across six ontologies. Click any node, or a module card to hide it.`);
+    const tops = [['didi', 'Start from her'], ['consent', 'How a read is allowed'], ['d_lakhpati', 'From records to a decision'], ['g_request', 'Across departments']];
+    panelEl.append('ul').attr('class', 'rel').selectAll('li').data(tops).join('li').append('button').attr('type', 'button')
+      .html(([n, why]) => `<span class="t">${byId[n].label}</span> <span class="p">${why}</span>`)
+      .on('click', (e, [n]) => { select(n); fit(neighbours(n)); });
+    return;
+  }
+  const n = byId[id], m = M[n.m];
+  panelEl.append('span').attr('class', 'chip').html(`<i style="background: var(${m.color})"></i>${m.label} · ${n.kind === 'instance' ? 'instance' : 'class'}`);
+  panelEl.append('h3').text(n.label);
+  panelEl.append('p').text(n.desc);
+  if (n.attrs.length) {
+    panelEl.append('h4').text(n.m === 'knowledge' && n.id.startsWith('d_') ? 'Outcomes' : n.kind === 'instance' ? 'Values' : 'Fields and values');
+    panelEl.append('div').attr('class', 'attrs').selectAll('code').data(n.attrs).join('code').text(a => a);
+  }
+  const out = links.filter(l => l.s === id), inn = links.filter(l => l.t === id);
+  const list = (title, rows, other) => {
+    if (!rows.length) return;
+    panelEl.append('h4').text(title);
+    panelEl.append('ul').attr('class', 'rel').selectAll('li').data(rows).join('li').append('button').attr('type', 'button')
+      .html(l => `<span class="p">${l.p}</span> <span class="t">${byId[other(l)].label}</span>`)
+      .on('click', (e, l) => {
+        const to = other(l);
+        if (!visible.has(byId[to].m)) { visible.add(byId[to].m); d3.selectAll('#modules button').attr('aria-pressed', mm => String(visible.has(mm.id))); }
+        select(to);
+      });
+  };
+  list('Links out', out, l => l.t);
+  list('Links in', inn.map(l => ({ ...l })), l => l.s);
+}
+
+// ---------- search ----------
+const find = document.getElementById('find');
+find.addEventListener('input', () => {
+  const q = find.value.trim().toLowerCase();
+  if (!q) { select(null); return; }
+  const hit = NODES.find(n => n.label.toLowerCase().includes(q)) || NODES.find(n => n.attrs.some(a => a.toLowerCase().includes(q)) || n.desc.toLowerCase().includes(q));
+  if (hit) {
+    if (!visible.has(hit.m)) { visible.add(hit.m); d3.selectAll('#modules button').attr('aria-pressed', m => String(visible.has(m.id))); }
+    select(hit.id);
+  }
+});
+find.addEventListener('keydown', e => { if (e.key === 'Enter' && selected) fit(neighbours(selected)); });
+document.getElementById('reset').addEventListener('click', () => {
+  MODULES.forEach(m => visible.add(m.id));
+  find.value = '';
+  selected = null;
+  update();
+});
+
+// ---------- triples table ----------
+const table = d3.select('#triples');
+table.append('thead').append('tr').selectAll('th').data(['Subject', 'Relation', 'Object', 'Ontology']).join('th').text(d => d);
+table.append('tbody').selectAll('tr').data(LINKS).join('tr').selectAll('td')
+  .data(([s, p, t]) => [byId[s].label, p, byId[t].label, M[byId[s].m].label]).join('td')
+  .attr('class', (d, i) => i === 1 ? 'p' : null).text(d => d);
+
+update();
+fit(new Set(NODES.map(n => n.id)), 0);
+new ResizeObserver(() => { const w = W; size(); if (w !== W) fit(new Set(NODES.filter(n => visible.has(n.m)).map(n => n.id)), 0); })
+  .observe(document.querySelector('.graph'));
+</script>

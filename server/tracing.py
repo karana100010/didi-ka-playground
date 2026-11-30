@@ -112,7 +112,7 @@ class Tracer:
         elif type_ == 'error':
             self._span('error', 'event', now, now, **{'langfuse.observation.level': 'ERROR', 'langfuse.observation.status_message': data.get('message'),
                                                       'langfuse.observation.input': data, 'langfuse.trace.output': {'error': data.get('code')}})
-        elif type_ in ('plan', 'consent_request', 'consent_result', 'critic', 'writer_rejected', 'translated', 'discarded', 'status'):
+        elif type_ in ('plan', 'consent_request', 'consent_result', 'critic', 'writer_rejected', 'translated', 'discarded', 'status', 'consent_withdrawn'):
             warn = type_ == 'writer_rejected' or (type_ == 'critic' and data.get('rewrote'))
             self._span(type_, 'event', now, now, **{'langfuse.observation.input': data,
                                                     'langfuse.observation.level': 'WARNING' if warn else 'DEFAULT'})

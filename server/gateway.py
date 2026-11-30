@@ -70,6 +70,8 @@ def fetch(ctx, source_id, table, fields, consent_id):
         if consent['status'] not in ('granted', 'partial'):
             raise Blocked('not_granted', f'She did not give permission (consent is {consent["status"]}). Answer without these records.')
         granted = next((g for g in consent['granted'] if g['source_id'] == source_id and g['table'] == table), None)
+        if not fields:  # connectors read "no columns named" as every column, so it must never pass as "nothing missing"
+            raise Blocked('not_covered', f'Name the fields of {table} to read. Only granted fields can be read.')
         missing = [f for f in fields if not granted or f not in granted['fields']]
         if missing:
             raise Blocked('not_covered', f'Her consent does not cover {table}: {", ".join(missing)}. Only granted fields can be read.')

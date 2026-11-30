@@ -1,0 +1,3522 @@
+{
+ "at": "2026-11-10 08:49",
+ "setups": [
+  "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b"
+ ],
+ "rows": [
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-savings",
+   "question": "मेरी कुल बचत कितनी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी कुल बचत कितनी है?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_128f4858910c",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_dd33b00da3ec"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी कुल बचत ₹12,000 है, जो सितंबर 2026 तक है।",
+   "error": "",
+   "seconds": 7.2,
+   "laya_ms": 5806.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-loans",
+   "question": "मेरा कितना कर्ज़ बाकी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "loans"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरा कितना कर्ज़ बाकी है?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_dfb552a4920c",
+      "table": "loans",
+      "fields": [
+       "source",
+       "amount",
+       "outstanding",
+       "emi",
+       "overdue_days"
+      ],
+      "consent_id": "con_af22bf239e0f"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "loans"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपका नाम सुनीता है, और आप एमएडीडी एसएचजी की खजांची हैं। मुझे आपके ऋण रजिस्टर में दो लोन दिखे: एक एसएचजी के अंदरूनी और एक बैंक से जुड़ा। एसएचजी के अंदरूनी लोन पर 2,626 रुपये बाकी है, और बैंक से जुड़े लोन पर 26,367 रुपये बाकी है। दोनों मिलाकर आपके ऊपर 28,993 रुपये का कर्ज़ बचा है। क्या आप चाहती हैं कि मैं आपकी बचत या आय के बारे में भी बताऊँ?",
+   "error": "",
+   "seconds": 8.4,
+   "laya_ms": 5553.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-land",
+   "question": "मेरे पास कितनी ज़मीन है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरे पास कितनी ज़मीन है?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_9c1660aaaaae",
+      "table": "agristack",
+      "fields": [
+       "land_acres",
+       "irrigated",
+       "crop_kharif",
+       "crop_rabi"
+      ],
+      "consent_id": "con_6f2c8e69b9ad"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपके पास 0.6 एकड़ ज़मीन है, जिसमें सिंचाई की सुविधा है। खरीफ में धान और रबी में गेहूं की फसल होती है।",
+   "error": "",
+   "seconds": 1.2,
+   "laya_ms": 55.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wages",
+   "question": "पिछले साल मुझे मज़दूरी कितनी मिली?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "wages_vbg"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "पिछले साल मुझे मज़दूरी कितनी मिली?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_d28ff8cfbe2e",
+      "table": "wages_vbg",
+      "fields": [
+       "month",
+       "days_worked",
+       "wages_paid",
+       "wages_pending"
+      ],
+      "consent_id": "con_f833a79a2f92"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "wages_vbg"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "पिछले साल (2025-10 से 2026-09) आपको ₹11,985 मज़दूरी मिली है। इसमें 51 दिन काम किया गया है। अगला महीना सितंबर 2026 है, जिसमें ₹0 मज़दूरी मिली है और ₹1,020 बकाया है।",
+   "error": "",
+   "seconds": 2.2,
+   "laya_ms": 437.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-lakhpati",
+   "question": "क्या मैं लखपति दीदी बन गई हूँ?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "क्या मैं लखपति दीदी बन गई हूँ?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_d9f77f54a0d1",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_db8fe8f5ca09"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_db8fe8f5ca09"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,24,800 रही, यानी हर महीने औसतन ₹10,400। आमदनी साल में ₹1 लाख से ऊपर है, पर ज़रूरी 4 में से अभी 2 चक्र ही पूरे हुए हैं। नियम के अनुसार आप \"लखपति बनने की राह पर\" हैं।",
+   "error": "",
+   "seconds": 0.7,
+   "laya_ms": 477.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-dairy-plan",
+   "question": "मेरी डेयरी बढ़ाने का बिज़नेस प्लान बना दो",
+   "expected": [
+    {
+     "name": "build_business_plan",
+     "args": {
+      "enterprise_type": "dairy"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी डेयरी बढ़ाने का बिज़नेस प्लान बना दो",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_544e12ce7e7e",
+      "table": "dar",
+      "fields": [
+       "month",
+       "activity",
+       "income",
+       "expense",
+       "units_sold",
+       "sale_rate"
+      ],
+      "consent_id": "con_dbf3c2909353"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_544e12ce7e7e",
+      "table": "enterprise",
+      "fields": [
+       "type",
+       "units",
+       "unit_label",
+       "monthly_turnover",
+       "monthly_cost"
+      ],
+      "consent_id": "con_dbf3c2909353"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_544e12ce7e7e",
+      "table": "savings",
+      "fields": [
+       "month",
+       "cumulative"
+      ],
+      "consent_id": "con_dbf3c2909353"
+     }
+    },
+    {
+     "name": "build_business_plan",
+     "args": {
+      "enterprise": "dairy",
+      "consent_id": "con_dbf3c2909353",
+      "changes": {}
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके डेयरी का प्लान तैयार है। अभी हर महीने मुनाफ़ा ₹9,840 है; 1 गाय और जोड़ने के बाद ₹14,760 होगा। इसके लिए ₹70,000 लगेंगे: ₹6,000 आपकी बचत से और ₹64,000 कर्ज़, जिसकी किस्त ₹3,013 हर महीने 24 महीने तक होगी। किस्त के बाद भी हर महीने ₹1,907 ज़्यादा बचेंगे। लागत लगभग 15 महीनों में वापस आ जाएगी। इस प्लान की लागतें नकली (mock) हैं। पूरा प्लान Excel फ़ाइल में है, आप उसे डाउनलोड कर सकती हैं।",
+   "error": "",
+   "seconds": 0.3,
+   "laya_ms": 114.0,
+   "laya_fell_back": false,
+   "precision": 0.25,
+   "recall": 1.0,
+   "f1": 0.4,
+   "exact": false,
+   "missing": [],
+   "extra": [
+    [
+     "fetch_records",
+     "dar"
+    ],
+    [
+     "fetch_records",
+     "enterprise"
+    ],
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-panchsutra",
+   "question": "पंचसूत्र क्या होता है?",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "पंचसूत्र क्या होता है?",
+      "narrow": []
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "पंचसूत्र NRLM के पांच नियम होते हैं: बैठकें नियमित करना, बचत नियमित करना, आंतरिक उधार देना, समय पर वापसी करना, और किताबें अद्यतन रखना। बैंक SHG को ऋण देने से पहले इनकी जांच करते हैं।",
+   "error": "",
+   "seconds": 1.3,
+   "laya_ms": 76.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-vague-money",
+   "question": "मुझे पैसे चाहिए",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मुझे पैसे चाहिए",
+      "narrow": []
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.1,
+   "laya_ms": 87.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-savings",
+   "question": "मेरी बचत कितनी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी बचत कितनी है?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_13de09b9f871",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_b7435d524443"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी बचत ₹5,400 है, जो सितंबर 2026 तक है।",
+   "error": "",
+   "seconds": 1.1,
+   "laya_ms": 110.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-land",
+   "question": "मेरे पास कितनी ज़मीन है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरे पास कितनी ज़मीन है?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_e62dc82e60b5",
+      "table": "agristack",
+      "fields": [
+       "land_acres",
+       "irrigated",
+       "crop_kharif",
+       "crop_rabi"
+      ],
+      "consent_id": "con_77dacd029234"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपके पास 1.5 एकड़ ज़मीन है, जिसमें सिंचाई की सुविधा नहीं है। आप खरीफ में बाजरा और रबी में सरसों उगाती हैं।",
+   "error": "",
+   "seconds": 1.3,
+   "laya_ms": 141.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-add",
+   "question": "अगर मैं हर महीने ₹300 और बचत करूँ तो 6 महीने बाद मेरी कुल बचत कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹300 और बचत करूँ तो 6 महीने बाद मेरी कुल बचत कितनी होगी?",
+      "narrow": []
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.3,
+   "laya_ms": 183.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-target",
+   "question": "अगर मैं हर महीने ₹300 और जमा करूँ तो मेरी बचत ₹20,000 तक कब पहुँचेगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹300 और जमा करूँ तो मेरी बचत ₹20,000 तक कब पहुँचेगी?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_e857fceeba76",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_9fbda7b86b14"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी बचत ₹12,000 है। हर महीने ₹300 जोड़ने पर ₹20,000 तक पहुँचने में लगभग 27 महीने लगेंगे, जो सितंबर 2028 तक होगा। क्या आप अपनी बचत की समीक्षा करना चाहेंगी?",
+   "error": "",
+   "seconds": 1.6,
+   "laya_ms": 127.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-rate",
+   "question": "अगर मेरी बचत पर 8% सालाना ब्याज मिले तो एक साल बाद कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मेरी बचत पर 8% सालाना ब्याज मिले तो एक साल बाद कितनी होगी?",
+      "narrow": []
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.2,
+   "laya_ms": 151.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-no-horizon",
+   "question": "अगर मैं हर महीने ₹100 और बचाऊँ तो मेरी बचत कितनी हो जाएगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹100 और बचाऊँ तो मेरी बचत कितनी हो जाएगी?",
+      "narrow": []
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_8b15ad6d4288",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_74525432fcb6"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी बचत रजिस्टर में 2025-10 से 2026-09 तक ₹100 हर महीने जमा करने पर कुल ₹1,100 हो जाएंगे। यह रकम सितंबर 2026 तक की है। अगर आप ₹100 और जोड़ती रहेंगी, तो ₹5400 तक पहुँच जाएँगी। ₹100 महीने भर बचाने से छोटी-छोटी रकम जमा होती है, जो बाद में काम आती है। क्या आप अपनी बचत बढ़ाने के लिए कोई और रकम जोड़ना चाहेंगी?",
+   "error": "",
+   "seconds": 2.3,
+   "laya_ms": 133.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-lump",
+   "question": "अगर मैं अभी एक बार में ₹2,000 जमा कर दूँ तो 6 महीने बाद कुल बचत कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं अभी एक बार में ₹2,000 जमा कर दूँ तो 6 महीने बाद कुल बचत कितनी होगी?",
+      "narrow": []
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "संतोष जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.9,
+   "laya_ms": 546.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-target",
+   "question": "अभी की तरह बचत करती रहूँ तो ₹7,000 होने में कितने महीने लगेंगे?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अभी की तरह बचत करती रहूँ तो ₹7,000 होने में कितने महीने लगेंगे?",
+      "narrow": []
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "संतोष जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.4,
+   "laya_ms": 95.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-follow-up",
+   "question": "अगर मैं ज़्यादा बचत करूँ तो कितना जमा हो जाएगा?",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं ज़्यादा बचत करूँ तो कितना जमा हो जाएगा?",
+      "narrow": []
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.5,
+   "laya_ms": 178.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-list",
+   "question": "मेरे प्रमाणपत्र दिखाओ",
+   "expected": [
+    {
+     "name": "wallet_list",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_list",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके वॉलेट में 2 प्रमाणपत्र हैं: स्वयं सहायता समूह सदस्यता और प्रशिक्षण प्रमाणपत्र। हर प्रमाणपत्र पर डिजिटल हस्ताक्षर है। लखपति दीदी का प्रमाणपत्र चाहिए तो बोलिए \"लखपति दीदी का प्रमाणपत्र बैंक को भेजो\"; पहले आपकी आमदनी जाँची जाएगी।",
+   "error": "",
+   "seconds": 0.6,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-share-lakhpati",
+   "question": "लखपति दीदी का प्रमाणपत्र बैंक को भेजो",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "verifier": "bank"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-001"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_5788d55e5c52",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_b1f945decd22"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_b1f945decd22"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati",
+      "decision": {
+       "decision_id": "lakhpati_status",
+       "version": "1.2",
+       "outcome": "ON_TRACK",
+       "outcome_label": {
+        "en": "on track",
+        "hi": "लखपति बनने की राह पर"
+       },
+       "matched_rules": [
+        2
+       ],
+       "basis": {
+        "rule_2": "simulation"
+       }
+      }
+     }
+    },
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-001",
+      "after": "issue"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "credential_id": "urn:uuid:f457a323-a9a0-496a-923b-5713c88ee849",
+      "verifier": "bank",
+      "claims": [
+       "name",
+       "lakhpati_status",
+       "status_label",
+       "rule_id",
+       "table_version",
+       "decided_on"
+      ],
+      "consent_id": "con_533e0b1a10cc"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपका लखपति दीदी प्रमाणपत्र बैंक को भेज दिया है; इसमें आपकी स्थिति \"लखपति बनने की राह पर\" लिखी है। बैंक को सिर्फ़ नाम, लखपति दीदी की स्थिति, स्थिति (शब्दों में), लागू नियम, नियम का संस्करण और तय होने की तारीख दिखेगा; आपकी आमदनी के आँकड़े और बाकी बातें नहीं। बैंक डिजिटल हस्ताक्षर जाँचकर इसे सत्यापित कर सकता है।",
+   "error": "",
+   "seconds": 1.5,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "rekha-wallet-share-lakhpati",
+   "question": "मेरा लखपति दीदी वाला सर्टिफिकेट बैंक को भेज दो",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "verifier": "bank"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-002"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_afce451e070f",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_fab0dcd8f700"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_fab0dcd8f700"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati",
+      "decision": {
+       "decision_id": "lakhpati_status",
+       "version": "1.2",
+       "outcome": "LAKHPATI",
+       "outcome_label": {
+        "en": "Lakhpati Didi",
+        "hi": "लखपति दीदी"
+       },
+       "matched_rules": [
+        1
+       ],
+       "basis": {
+        "rule_1": "official"
+       }
+      }
+     }
+    },
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-002",
+      "after": "issue"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "credential_id": "urn:uuid:9447020f-d9e1-44c4-b668-e3b341da90fc",
+      "verifier": "bank",
+      "claims": [
+       "name",
+       "lakhpati_status",
+       "status_label",
+       "rule_id",
+       "table_version",
+       "decided_on"
+      ],
+      "consent_id": "con_8f85adea5459"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "रेखा जी, आपका लखपति दीदी प्रमाणपत्र बैंक को भेज दिया है; इसमें आपकी स्थिति \"लखपति दीदी\" लिखी है। बैंक को सिर्फ़ नाम, लखपति दीदी की स्थिति, स्थिति (शब्दों में), लागू नियम, नियम का संस्करण और तय होने की तारीख दिखेगा; आपकी आमदनी के आँकड़े और बाकी बातें नहीं। बैंक डिजिटल हस्ताक्षर जाँचकर इसे सत्यापित कर सकता है।",
+   "error": "",
+   "seconds": 1.4,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-save-plan-none",
+   "question": "मेरा बिज़नेस प्लान वॉलेट में रखो",
+   "expected": [
+    {
+     "name": "find_business_plan",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "find_business_plan",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, अभी आपका कोई बिज़नेस प्लान नहीं बना है। पहले बोलिए, जैसे \"मेरी डेयरी का बिज़नेस प्लान बनाओ\", फिर उसे वॉलेट में रख देंगे।",
+   "error": "",
+   "seconds": 0.4,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-savings",
+   "question": "मेरी कुल बचत कितनी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी कुल बचत कितनी है?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_7af5149d77f3",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_9af7ebd989fb"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी कुल बचत ₹12,000 है, जो सितंबर 2026 तक है।",
+   "error": "",
+   "seconds": 3.8,
+   "laya_ms": 2347.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-loans",
+   "question": "मेरा कितना कर्ज़ बाकी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "loans"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरा कितना कर्ज़ बाकी है?",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 2.0,
+   "laya_ms": 1707.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "fetch_records",
+     "loans"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-land",
+   "question": "मेरे पास कितनी ज़मीन है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरे पास कितनी ज़मीन है?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_cb5fb21bf8d1",
+      "table": "agristack",
+      "fields": [
+       "land_acres",
+       "irrigated",
+       "crop_kharif",
+       "crop_rabi"
+      ],
+      "consent_id": "con_fda8822c892a"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपके पास 0.6 एकड़ ज़मीन है, जिसमें सिंचाई की सुविधा है। खरीफ में धान और रबी में गेहूं की फसल होती है।",
+   "error": "",
+   "seconds": 2.2,
+   "laya_ms": 726.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wages",
+   "question": "पिछले साल मुझे मज़दूरी कितनी मिली?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "wages_vbg"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "पिछले साल मुझे मज़दूरी कितनी मिली?",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.6,
+   "laya_ms": 253.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "fetch_records",
+     "wages_vbg"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-lakhpati",
+   "question": "क्या मैं लखपति दीदी बन गई हूँ?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "क्या मैं लखपति दीदी बन गई हूँ?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_9103a2889ba0",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_188f9ec3d248"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_188f9ec3d248"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,24,800 रही, यानी हर महीने औसतन ₹10,400। आमदनी साल में ₹1 लाख से ऊपर है, पर ज़रूरी 4 में से अभी 2 चक्र ही पूरे हुए हैं। नियम के अनुसार आप \"लखपति बनने की राह पर\" हैं।",
+   "error": "",
+   "seconds": 0.7,
+   "laya_ms": 272.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-dairy-plan",
+   "question": "मेरी डेयरी बढ़ाने का बिज़नेस प्लान बना दो",
+   "expected": [
+    {
+     "name": "build_business_plan",
+     "args": {
+      "enterprise_type": "dairy"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी डेयरी बढ़ाने का बिज़नेस प्लान बना दो",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_0d69cbdecc8e",
+      "table": "dar",
+      "fields": [
+       "month",
+       "activity",
+       "income",
+       "expense",
+       "units_sold",
+       "sale_rate"
+      ],
+      "consent_id": "con_32f9e0803a2a"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_0d69cbdecc8e",
+      "table": "enterprise",
+      "fields": [
+       "type",
+       "units",
+       "unit_label",
+       "monthly_turnover",
+       "monthly_cost"
+      ],
+      "consent_id": "con_32f9e0803a2a"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_0d69cbdecc8e",
+      "table": "savings",
+      "fields": [
+       "month",
+       "cumulative"
+      ],
+      "consent_id": "con_32f9e0803a2a"
+     }
+    },
+    {
+     "name": "build_business_plan",
+     "args": {
+      "enterprise": "dairy",
+      "consent_id": "con_32f9e0803a2a",
+      "changes": {}
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके डेयरी का प्लान तैयार है। अभी हर महीने मुनाफ़ा ₹9,840 है; 1 गाय और जोड़ने के बाद ₹14,760 होगा। इसके लिए ₹70,000 लगेंगे: ₹6,000 आपकी बचत से और ₹64,000 कर्ज़, जिसकी किस्त ₹3,013 हर महीने 24 महीने तक होगी। किस्त के बाद भी हर महीने ₹1,907 ज़्यादा बचेंगे। लागत लगभग 15 महीनों में वापस आ जाएगी। इस प्लान की लागतें नकली (mock) हैं। पूरा प्लान Excel फ़ाइल में है, आप उसे डाउनलोड कर सकती हैं।",
+   "error": "",
+   "seconds": 1.9,
+   "laya_ms": 1467.0,
+   "laya_fell_back": false,
+   "precision": 0.25,
+   "recall": 1.0,
+   "f1": 0.4,
+   "exact": false,
+   "missing": [],
+   "extra": [
+    [
+     "fetch_records",
+     "dar"
+    ],
+    [
+     "fetch_records",
+     "enterprise"
+    ],
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-panchsutra",
+   "question": "पंचसूत्र क्या होता है?",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "पंचसूत्र क्या होता है?",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "पंचसूत्र NRLM के पांच नियम होते हैं: हर महीने बैठक करना, हर महीने बचत करना, SHG के अंदर पैसा उधार देना, समय पर पैसा वापस करना, और किताबें सही रखना। बैंक SHG को लोन देने से पहले इन पांचों को देखते हैं।",
+   "error": "",
+   "seconds": 3.2,
+   "laya_ms": 1325.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-vague-money",
+   "question": "मुझे पैसे चाहिए",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मुझे पैसे चाहिए",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.6,
+   "laya_ms": 299.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-savings",
+   "question": "मेरी बचत कितनी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी बचत कितनी है?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_c0f6fec30334",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_47d5fa0510c8"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी बचत ₹5,400 है, जो सितंबर 2026 तक है।",
+   "error": "",
+   "seconds": 2.7,
+   "laya_ms": 747.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-land",
+   "question": "मेरे पास कितनी ज़मीन है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरे पास कितनी ज़मीन है?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_2f8d232efa89",
+      "table": "agristack",
+      "fields": [
+       "land_acres",
+       "irrigated",
+       "crop_kharif",
+       "crop_rabi"
+      ],
+      "consent_id": "con_c50ac386b376"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपके पास 1.5 एकड़ ज़मीन है। इसमें 1.5 एकड़ खेती के लिए है और सिंचाई की कोई सुविधा नहीं है।",
+   "error": "",
+   "seconds": 2.8,
+   "laya_ms": 873.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-add",
+   "question": "अगर मैं हर महीने ₹300 और बचत करूँ तो 6 महीने बाद मेरी कुल बचत कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹300 और बचत करूँ तो 6 महीने बाद मेरी कुल बचत कितनी होगी?",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 4.7,
+   "laya_ms": 4060.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-target",
+   "question": "अगर मैं हर महीने ₹300 और जमा करूँ तो मेरी बचत ₹20,000 तक कब पहुँचेगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹300 और जमा करूँ तो मेरी बचत ₹20,000 तक कब पहुँचेगी?",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 4.4,
+   "laya_ms": 3930.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-rate",
+   "question": "अगर मेरी बचत पर 8% सालाना ब्याज मिले तो एक साल बाद कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मेरी बचत पर 8% सालाना ब्याज मिले तो एक साल बाद कितनी होगी?",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.5,
+   "laya_ms": 289.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-no-horizon",
+   "question": "अगर मैं हर महीने ₹100 और बचाऊँ तो मेरी बचत कितनी हो जाएगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹100 और बचाऊँ तो मेरी बचत कितनी हो जाएगी?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_f5a98ac0bc01",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_8ea7976b282c"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी बचत रजिस्टर में अभी तक ₹5,400 जमा हो चुके हैं, जो सितंबर 2026 तक है। अगर आप हर महीने ₹100 और जोड़ेंगी, तो एक साल में ₹1,200 और जुड़ेंगे। इससे आपकी कुल बचत ₹6,600 हो जाएगी। क्या आप अपनी बचत बढ़ाने के लिए कोई योजना बनाना चाहेंगी?",
+   "error": "",
+   "seconds": 2.4,
+   "laya_ms": 391.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-lump",
+   "question": "अगर मैं अभी एक बार में ₹2,000 जमा कर दूँ तो 6 महीने बाद कुल बचत कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं अभी एक बार में ₹2,000 जमा कर दूँ तो 6 महीने बाद कुल बचत कितनी होगी?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_4848a93d3151",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_8f04abfda8b6"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी बचत रजिस्टर में 2026-09 तक कुल 5,400 रुपये हैं। अगर एक साथ ₹2,000 और जमा करें, तो नया कुल 7,400 रुपये हो जाएगा। 6 महीने बाद (2027-03) तक अगर हर महीने 100 रुपये जमा होते रहे, तो कुल 5,600 रुपये और जुड़ जाएंगे। इस तरह 6 महीने बाद आपकी कुल बचत ₹13,000 के करीब पहुँच जाएगी। क्या आप अपनी बचत बढ़ाने के लिए कोई योजना बनाना चाहेंगी?",
+   "error": "",
+   "seconds": 2.4,
+   "laya_ms": 159.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-target",
+   "question": "अभी की तरह बचत करती रहूँ तो ₹7,000 होने में कितने महीने लगेंगे?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अभी की तरह बचत करती रहूँ तो ₹7,000 होने में कितने महीने लगेंगे?",
+      "narrow": [
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_f5e2d108d0db",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_18081f714dc4"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "नहीं, मुझे नहीं पता। मुझे आपकी बचत रजिस्टर देखनी चाहिए।",
+   "error": "",
+   "seconds": 7.2,
+   "laya_ms": 556.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-follow-up",
+   "question": "अगर मैं ज़्यादा बचत करूँ तो कितना जमा हो जाएगा?",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं ज़्यादा बचत करूँ तो कितना जमा हो जाएगा?",
+      "narrow": [
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.4,
+   "laya_ms": 221.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-list",
+   "question": "मेरे प्रमाणपत्र दिखाओ",
+   "expected": [
+    {
+     "name": "wallet_list",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_list",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके वॉलेट में 2 प्रमाणपत्र हैं: स्वयं सहायता समूह सदस्यता और प्रशिक्षण प्रमाणपत्र। हर प्रमाणपत्र पर डिजिटल हस्ताक्षर है। लखपति दीदी का प्रमाणपत्र चाहिए तो बोलिए \"लखपति दीदी का प्रमाणपत्र बैंक को भेजो\"; पहले आपकी आमदनी जाँची जाएगी।",
+   "error": "",
+   "seconds": 0.2,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-share-lakhpati",
+   "question": "लखपति दीदी का प्रमाणपत्र बैंक को भेजो",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "verifier": "bank"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-001"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_820e88ba1b01",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_f563450998e3"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_f563450998e3"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati",
+      "decision": {
+       "decision_id": "lakhpati_status",
+       "version": "1.2",
+       "outcome": "ON_TRACK",
+       "outcome_label": {
+        "en": "on track",
+        "hi": "लखपति बनने की राह पर"
+       },
+       "matched_rules": [
+        2
+       ],
+       "basis": {
+        "rule_2": "simulation"
+       }
+      }
+     }
+    },
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-001",
+      "after": "issue"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "credential_id": "urn:uuid:e6161a4f-13e3-4af7-8ada-8e9db36bcf27",
+      "verifier": "bank",
+      "claims": [
+       "name",
+       "lakhpati_status",
+       "status_label",
+       "rule_id",
+       "table_version",
+       "decided_on"
+      ],
+      "consent_id": "con_3e6fa274b2f9"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपका लखपति दीदी प्रमाणपत्र बैंक को भेज दिया है; इसमें आपकी स्थिति \"लखपति बनने की राह पर\" लिखी है। बैंक को सिर्फ़ नाम, लखपति दीदी की स्थिति, स्थिति (शब्दों में), लागू नियम, नियम का संस्करण और तय होने की तारीख दिखेगा; आपकी आमदनी के आँकड़े और बाकी बातें नहीं। बैंक डिजिटल हस्ताक्षर जाँचकर इसे सत्यापित कर सकता है।",
+   "error": "",
+   "seconds": 0.6,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "rekha-wallet-share-lakhpati",
+   "question": "मेरा लखपति दीदी वाला सर्टिफिकेट बैंक को भेज दो",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "verifier": "bank"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-002"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_5aaca6113c39",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_fbb1c69cc9cc"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_fbb1c69cc9cc"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati",
+      "decision": {
+       "decision_id": "lakhpati_status",
+       "version": "1.2",
+       "outcome": "LAKHPATI",
+       "outcome_label": {
+        "en": "Lakhpati Didi",
+        "hi": "लखपति दीदी"
+       },
+       "matched_rules": [
+        1
+       ],
+       "basis": {
+        "rule_1": "official"
+       }
+      }
+     }
+    },
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-002",
+      "after": "issue"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "credential_id": "urn:uuid:3a53840e-7bac-4867-85f4-6cd915c026c2",
+      "verifier": "bank",
+      "claims": [
+       "name",
+       "lakhpati_status",
+       "status_label",
+       "rule_id",
+       "table_version",
+       "decided_on"
+      ],
+      "consent_id": "con_8119f3c161ac"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "रेखा जी, आपका लखपति दीदी प्रमाणपत्र बैंक को भेज दिया है; इसमें आपकी स्थिति \"लखपति दीदी\" लिखी है। बैंक को सिर्फ़ नाम, लखपति दीदी की स्थिति, स्थिति (शब्दों में), लागू नियम, नियम का संस्करण और तय होने की तारीख दिखेगा; आपकी आमदनी के आँकड़े और बाकी बातें नहीं। बैंक डिजिटल हस्ताक्षर जाँचकर इसे सत्यापित कर सकता है।",
+   "error": "",
+   "seconds": 0.3,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top3:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-save-plan-none",
+   "question": "मेरा बिज़नेस प्लान वॉलेट में रखो",
+   "expected": [
+    {
+     "name": "find_business_plan",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "find_business_plan",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, अभी आपका कोई बिज़नेस प्लान नहीं बना है। पहले बोलिए, जैसे \"मेरी डेयरी का बिज़नेस प्लान बनाओ\", फिर उसे वॉलेट में रख देंगे।",
+   "error": "",
+   "seconds": 0.2,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-savings",
+   "question": "मेरी कुल बचत कितनी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी कुल बचत कितनी है?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_1116a77b6fad",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_4c308f7ea1fb"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपकी कुल बचत ₹12,000 है, जो सितंबर 2026 तक है।",
+   "error": "",
+   "seconds": 1.7,
+   "laya_ms": 621.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-loans",
+   "question": "मेरा कितना कर्ज़ बाकी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "loans"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरा कितना कर्ज़ बाकी है?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 1.0,
+   "laya_ms": 805.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "fetch_records",
+     "loans"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-land",
+   "question": "मेरे पास कितनी ज़मीन है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरे पास कितनी ज़मीन है?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_8ebdede2fe0d",
+      "table": "agristack",
+      "fields": [
+       "land_acres",
+       "irrigated",
+       "crop_kharif",
+       "crop_rabi"
+      ],
+      "consent_id": "con_abbae75ba0fb"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपके पास 0.6 एकड़ जमीन है, जिसमें खेत में पानी की सुविधा है। आप खरीफ में धान और रबी में गेहूं उगाती हैं।",
+   "error": "",
+   "seconds": 1.9,
+   "laya_ms": 364.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wages",
+   "question": "पिछले साल मुझे मज़दूरी कितनी मिली?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "wages_vbg"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "पिछले साल मुझे मज़दूरी कितनी मिली?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.5,
+   "laya_ms": 268.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "fetch_records",
+     "wages_vbg"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-lakhpati",
+   "question": "क्या मैं लखपति दीदी बन गई हूँ?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "क्या मैं लखपति दीदी बन गई हूँ?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_034272ca20ad",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_20facc68fe03"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_20facc68fe03"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके डिजिटल आजीविका रजिस्टर के अनुसार पिछले 12 महीनों में आपके परिवार की आमदनी ₹1,24,800 रही, यानी हर महीने औसतन ₹10,400। आमदनी साल में ₹1 लाख से ऊपर है, पर ज़रूरी 4 में से अभी 2 चक्र ही पूरे हुए हैं। नियम के अनुसार आप \"लखपति बनने की राह पर\" हैं।",
+   "error": "",
+   "seconds": 2.9,
+   "laya_ms": 464.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-dairy-plan",
+   "question": "मेरी डेयरी बढ़ाने का बिज़नेस प्लान बना दो",
+   "expected": [
+    {
+     "name": "build_business_plan",
+     "args": {
+      "enterprise_type": "dairy"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी डेयरी बढ़ाने का बिज़नेस प्लान बना दो",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_cbdc79f7d937",
+      "table": "dar",
+      "fields": [
+       "month",
+       "activity",
+       "income",
+       "expense",
+       "units_sold",
+       "sale_rate"
+      ],
+      "consent_id": "con_163e4da000ab"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_cbdc79f7d937",
+      "table": "enterprise",
+      "fields": [
+       "type",
+       "units",
+       "unit_label",
+       "monthly_turnover",
+       "monthly_cost"
+      ],
+      "consent_id": "con_163e4da000ab"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_cbdc79f7d937",
+      "table": "savings",
+      "fields": [
+       "month",
+       "cumulative"
+      ],
+      "consent_id": "con_163e4da000ab"
+     }
+    },
+    {
+     "name": "build_business_plan",
+     "args": {
+      "enterprise": "dairy",
+      "consent_id": "con_163e4da000ab",
+      "changes": {}
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके डेयरी का प्लान तैयार है। अभी हर महीने मुनाफ़ा ₹9,840 है; 1 गाय और जोड़ने के बाद ₹14,760 होगा। इसके लिए ₹70,000 लगेंगे: ₹6,000 आपकी बचत से और ₹64,000 कर्ज़, जिसकी किस्त ₹3,013 हर महीने 24 महीने तक होगी। किस्त के बाद भी हर महीने ₹1,907 ज़्यादा बचेंगे। लागत लगभग 15 महीनों में वापस आ जाएगी। इस प्लान की लागतें नकली (mock) हैं। पूरा प्लान Excel फ़ाइल में है, आप उसे डाउनलोड कर सकती हैं।",
+   "error": "",
+   "seconds": 8.4,
+   "laya_ms": 7334.0,
+   "laya_fell_back": false,
+   "precision": 0.25,
+   "recall": 1.0,
+   "f1": 0.4,
+   "exact": false,
+   "missing": [],
+   "extra": [
+    [
+     "fetch_records",
+     "dar"
+    ],
+    [
+     "fetch_records",
+     "enterprise"
+    ],
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-panchsutra",
+   "question": "पंचसूत्र क्या होता है?",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "पंचसूत्र क्या होता है?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "पंचसूत्र NRLM की पांच आदतें होती हैं: नियमित बैठकें, नियमित बचत, नियमित आंतरिक उधार, समय पर वापसी, और अद्यतन पुस्तकें। बैंक SHG को ऋण देने से पहले इन्हें देखते हैं।",
+   "error": "",
+   "seconds": 8.1,
+   "laya_ms": 6600.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-vague-money",
+   "question": "मुझे पैसे चाहिए",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मुझे पैसे चाहिए",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.4,
+   "laya_ms": 271.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-savings",
+   "question": "मेरी बचत कितनी है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरी बचत कितनी है?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_79ef8d259fd8",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_ab989b6b71cf"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "नमस्ते संतोष जी, आपकी बचत ₹5,400 है, जो सितंबर 2026 तक है।",
+   "error": "",
+   "seconds": 1.2,
+   "laya_ms": 218.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-land",
+   "question": "मेरे पास कितनी ज़मीन है?",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "मेरे पास कितनी ज़मीन है?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_1874ddd1f65f",
+      "table": "agristack",
+      "fields": [
+       "land_acres",
+       "irrigated",
+       "crop_kharif",
+       "crop_rabi"
+      ],
+      "consent_id": "con_5480979ba097"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "agristack"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "आपके पास 1.5 एकड़ ज़मीन है, जिसमें सिंचाई की सुविधा नहीं है। एक एकड़ में 100 बीघा होती है।",
+   "error": "",
+   "seconds": 1.5,
+   "laya_ms": 262.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-add",
+   "question": "अगर मैं हर महीने ₹300 और बचत करूँ तो 6 महीने बाद मेरी कुल बचत कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹300 और बचत करूँ तो 6 महीने बाद मेरी कुल बचत कितनी होगी?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.6,
+   "laya_ms": 385.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-target",
+   "question": "अगर मैं हर महीने ₹300 और जमा करूँ तो मेरी बचत ₹20,000 तक कब पहुँचेगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹300 और जमा करूँ तो मेरी बचत ₹20,000 तक कब पहुँचेगी?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.9,
+   "laya_ms": 697.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-rate",
+   "question": "अगर मेरी बचत पर 8% सालाना ब्याज मिले तो एक साल बाद कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मेरी बचत पर 8% सालाना ब्याज मिले तो एक साल बाद कितनी होगी?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_8e5c69644f9e",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_758d6994d675"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपकी बचत ₹12,000 है। 8% सालाना ब्याज पर एक साल में ₹960 ब्याज बनेगा। एक साल बाद आपकी बचत ₹12,960 हो जाएगी। क्या आप चाहती हैं कि मैं आपकी बचत रजिस्टर में और जोड़ूं या कोई और योजना देखूं?",
+   "error": "",
+   "seconds": 2.2,
+   "laya_ms": 741.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-no-horizon",
+   "question": "अगर मैं हर महीने ₹100 और बचाऊँ तो मेरी बचत कितनी हो जाएगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं हर महीने ₹100 और बचाऊँ तो मेरी बचत कितनी हो जाएगी?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_0542069606b4",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_ee6ee92c89e6"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "नहीं, मैं आँकड़े नहीं निकालती। मुझे लगता है कि हर महीने ₹100 और जोड़ने से आपकी बचत ₹54,000 तक पहुँच जाएगी, जो सितंबर 2026 तक के आँकड़ों के अनुसार है। क्या आप अपनी बचत बढ़ाने के लिए कोई और तरीका सोचती हैं?",
+   "error": "",
+   "seconds": 1.7,
+   "laya_ms": 334.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-lump",
+   "question": "अगर मैं अभी एक बार में ₹2,000 जमा कर दूँ तो 6 महीने बाद कुल बचत कितनी होगी?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं अभी एक बार में ₹2,000 जमा कर दूँ तो 6 महीने बाद कुल बचत कितनी होगी?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "संतोष जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.9,
+   "laya_ms": 657.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "santosh-proj-target",
+   "question": "अभी की तरह बचत करती रहूँ तो ₹7,000 होने में कितने महीने लगेंगे?",
+   "expected": [
+    {
+     "name": "project_savings",
+     "args": {
+      "kind": "savings_projection"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अभी की तरह बचत करती रहूँ तो ₹7,000 होने में कितने महीने लगेंगे?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_b886963dc265",
+      "table": "savings",
+      "fields": [
+       "month",
+       "amount",
+       "cumulative"
+      ],
+      "consent_id": "con_72d0f4d5018f"
+     }
+    },
+    {
+     "name": "summarise",
+     "args": {
+      "table": "savings"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "संतोष जी, आपकी बचत रजिस्टर के अनुसार, आज तक आपकी कुल बचत ₹5,400 है। हर महीने ₹100 बचाने पर, ₹7,000 पूरा होने में लगभग 16 महीने और लगेंगे। इसका मतलब है सितंबर 2027 तक का समय। क्या आप इसी तरह बचत जारी रखना चाहेंगी?",
+   "error": "",
+   "seconds": 2.3,
+   "laya_ms": 690.0,
+   "laya_fell_back": false,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "exact": false,
+   "missing": [
+    [
+     "project_savings",
+     "savings_projection"
+    ]
+   ],
+   "extra": [
+    [
+     "fetch_records",
+     "savings"
+    ]
+   ]
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-proj-follow-up",
+   "question": "अगर मैं ज़्यादा बचत करूँ तो कितना जमा हो जाएगा?",
+   "expected": [],
+   "calls": [
+    {
+     "name": "laya_plan",
+     "args": {
+      "state": "अगर मैं ज़्यादा बचत करूँ तो कितना जमा हो जाएगा?",
+      "narrow": [
+       5,
+       3
+      ]
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपको पैसे किस काम के लिए चाहिए, और लगभग कितने? जैसे धंधा बढ़ाने, खेती या घर के किसी खर्च के लिए?",
+   "error": "",
+   "seconds": 0.2,
+   "laya_ms": 166.0,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-list",
+   "question": "मेरे प्रमाणपत्र दिखाओ",
+   "expected": [
+    {
+     "name": "wallet_list",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_list",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपके वॉलेट में 2 प्रमाणपत्र हैं: स्वयं सहायता समूह सदस्यता और प्रशिक्षण प्रमाणपत्र। हर प्रमाणपत्र पर डिजिटल हस्ताक्षर है। लखपति दीदी का प्रमाणपत्र चाहिए तो बोलिए \"लखपति दीदी का प्रमाणपत्र बैंक को भेजो\"; पहले आपकी आमदनी जाँची जाएगी।",
+   "error": "",
+   "seconds": 0.2,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-share-lakhpati",
+   "question": "लखपति दीदी का प्रमाणपत्र बैंक को भेजो",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "verifier": "bank"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-001"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_a534fef54e4a",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_9daacdb1601b"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_9daacdb1601b"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati",
+      "decision": {
+       "decision_id": "lakhpati_status",
+       "version": "1.2",
+       "outcome": "ON_TRACK",
+       "outcome_label": {
+        "en": "on track",
+        "hi": "लखपति बनने की राह पर"
+       },
+       "matched_rules": [
+        2
+       ],
+       "basis": {
+        "rule_2": "simulation"
+       }
+      }
+     }
+    },
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-001",
+      "after": "issue"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "credential_id": "urn:uuid:520f0507-9650-4d27-b080-d9b3c4576ba3",
+      "verifier": "bank",
+      "claims": [
+       "name",
+       "lakhpati_status",
+       "status_label",
+       "rule_id",
+       "table_version",
+       "decided_on"
+      ],
+      "consent_id": "con_40d6b33a1b29"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, आपका लखपति दीदी प्रमाणपत्र बैंक को भेज दिया है; इसमें आपकी स्थिति \"लखपति बनने की राह पर\" लिखी है। बैंक को सिर्फ़ नाम, लखपति दीदी की स्थिति, स्थिति (शब्दों में), लागू नियम, नियम का संस्करण और तय होने की तारीख दिखेगा; आपकी आमदनी के आँकड़े और बाकी बातें नहीं। बैंक डिजिटल हस्ताक्षर जाँचकर इसे सत्यापित कर सकता है।",
+   "error": "",
+   "seconds": 0.3,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "rekha-wallet-share-lakhpati",
+   "question": "मेरा लखपति दीदी वाला सर्टिफिकेट बैंक को भेज दो",
+   "expected": [
+    {
+     "name": "fetch_records",
+     "args": {
+      "table": "dar"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "verifier": "bank"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-002"
+     }
+    },
+    {
+     "name": "fetch_records",
+     "args": {
+      "source": "src_3bf9f8391be4",
+      "table": "dar",
+      "fields": [
+       "month",
+       "income",
+       "expense",
+       "cycle_no"
+      ],
+      "consent_id": "con_a92a2602b10f"
+     }
+    },
+    {
+     "name": "decide",
+     "args": {
+      "decision_id": "lakhpati_status",
+      "consent_id": "con_a92a2602b10f"
+     }
+    },
+    {
+     "name": "issue_credential",
+     "args": {
+      "kind": "lakhpati",
+      "decision": {
+       "decision_id": "lakhpati_status",
+       "version": "1.2",
+       "outcome": "LAKHPATI",
+       "outcome_label": {
+        "en": "Lakhpati Didi",
+        "hi": "लखपति दीदी"
+       },
+       "matched_rules": [
+        1
+       ],
+       "basis": {
+        "rule_1": "official"
+       }
+      }
+     }
+    },
+    {
+     "name": "wallet_find",
+     "args": {
+      "kind": "lakhpati",
+      "didi_id": "D-002",
+      "after": "issue"
+     }
+    },
+    {
+     "name": "share_credential",
+     "args": {
+      "credential_id": "urn:uuid:32dbedbb-f617-49d1-914d-bbc71fcaa563",
+      "verifier": "bank",
+      "claims": [
+       "name",
+       "lakhpati_status",
+       "status_label",
+       "rule_id",
+       "table_version",
+       "decided_on"
+      ],
+      "consent_id": "con_a58b74e2af19"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "रेखा जी, आपका लखपति दीदी प्रमाणपत्र बैंक को भेज दिया है; इसमें आपकी स्थिति \"लखपति दीदी\" लिखी है। बैंक को सिर्फ़ नाम, लखपति दीदी की स्थिति, स्थिति (शब्दों में), लागू नियम, नियम का संस्करण और तय होने की तारीख दिखेगा; आपकी आमदनी के आँकड़े और बाकी बातें नहीं। बैंक डिजिटल हस्ताक्षर जाँचकर इसे सत्यापित कर सकता है।",
+   "error": "",
+   "seconds": 0.3,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  },
+  {
+   "setup": "plan_execute:laya_top5:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "case": "sunita-wallet-save-plan-none",
+   "question": "मेरा बिज़नेस प्लान वॉलेट में रखो",
+   "expected": [
+    {
+     "name": "find_business_plan",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "calls": [
+    {
+     "name": "find_business_plan",
+     "args": {
+      "didi_id": "D-001"
+     }
+    }
+   ],
+   "status": "done",
+   "answer": "सुनीता जी, अभी आपका कोई बिज़नेस प्लान नहीं बना है। पहले बोलिए, जैसे \"मेरी डेयरी का बिज़नेस प्लान बनाओ\", फिर उसे वॉलेट में रख देंगे।",
+   "error": "",
+   "seconds": 0.3,
+   "laya_ms": null,
+   "laya_fell_back": false,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "exact": true,
+   "missing": [],
+   "extra": []
+  }
+ ]
+}

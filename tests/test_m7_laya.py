@@ -115,9 +115,11 @@ def test_english_translations_are_removed_from_a_hindi_answer(client, fake_llm):
 
 
 def test_a_run_becomes_one_langfuse_trace(client, fake_llm, monkeypatch):
+    import judge
     import tracing
     sent = {'spans': [], 'scores': []}
     monkeypatch.setattr(tracing, 'enabled', lambda: True)
+    monkeypatch.setattr(judge, 'start', lambda ctx, answer: None)  # no judge thread outliving the fake LLM
     monkeypatch.setattr(tracing.Tracer, 'flush', lambda self: (sent['spans'].extend(self.spans), sent['scores'].extend(self.scores)))
     session = login(client, 'D-001', agent='direct', critic=False)
     fake_llm.script += ['पंचसूत्र समूह की पाँच आदतें हैं।']
@@ -187,3 +189,13 @@ def test_wallet_off_on_hosted(monkeypatch):
     for path in ('/verify', '/v1/verifiers', '/.well-known/did.json', '/v1/sessions/abc/wallet'):
         assert c.get(path, headers=headers).status_code == 404, path
     assert c.get('/healthz').json()['wallet'] == 'off'
+
+
+def test_narrowing_planner_asks_laya_again_with_fewer_labels(client, fake_llm, laya):
+    session = login(client, 'D-001', planner='laya_top3')
+    laya.next += [laya_answers('my_numbers', 0.6, 'savings'), laya_answers('my_numbers', 0.9, 'savings')]
+    fake_llm.script += ['सुनीता जी, आपकी बचत अच्छी है।']
+    events, end = run_turn(client, session, 'मेरी कुल बचत कितनी है?')
+    assert len(laya) == 2, 'one pass with every label, one with the top 3'
+    request = next(e for e in events if e['type'] == 'consent_request')['data']
+    assert [i['table'] for i in request['items']] == ['savings'] and end['status'] == 'done'

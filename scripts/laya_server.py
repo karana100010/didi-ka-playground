@@ -20,6 +20,7 @@ from pydantic import BaseModel
 app = FastAPI(title='Laya sidecar')
 _router = None
 _lock = threading.Lock()
+_predict_lock = threading.Lock()
 _info = {'loaded': False, 'load_seconds': None}
 
 
@@ -48,7 +49,9 @@ def health():
 @app.post('/predict')
 def predict(body: Predict):
     started = time.monotonic()
-    result = router().predict(body.state, body.questions)
+    model = router()
+    with _predict_lock:  # concurrent predicts on Apple MPS abort the process (MTLCommandBuffer assertion)
+        result = model.predict(body.state, body.questions)
     return {'answers': result.get('answers', {}), 'routing': result.get('routing', {}),
             'ms': round((time.monotonic() - started) * 1000)}
 

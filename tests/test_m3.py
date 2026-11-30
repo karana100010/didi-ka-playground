@@ -76,7 +76,8 @@ def test_lakhpati_question_end_to_end(client, fake_llm):
     gate = next(e['data'] for e in events if e['type'] == 'verification')
     assert gate['stage'] == 'plan' and gate['action'] == 'repaired'
     assert [f['name'] for f in gate['findings']] == ['unjustified_table'] and 'enterprise' in gate['findings'][0]['detail']
-    assert card['statement']['hi']['speech'].startswith('यह जाँचने के लिए कि आप लखपति दीदी हैं या नहीं, हमें आपकी यह जानकारी देखनी होगी:')
+    assert card['statement']['hi']['speech'].startswith(card['statement']['hi']['fiduciary'] +
+                                                        ' यह जाँचने के लिए कि आप लखपति दीदी हैं या नहीं, हमें आपकी यह जानकारी देखनी होगी:')
 
     answered = client.post(f'/v1/consents/{card["consent_id"]}/answer', headers=WS,
                            json={'text': 'हाँ देख लो, पर लोन वाली बात मत देखना', 'mode': 'voice'}).json()

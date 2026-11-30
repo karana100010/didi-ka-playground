@@ -1,0 +1,4407 @@
+[
+ {
+  "when": "2026-11-19 11:18",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "production PLANNER (keyword rules)",
+  "split": "test",
+  "n": 35,
+  "as_named": 0.934,
+  "renamed": 0.829,
+  "by_category": {
+   "as_named": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 0.9,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 0.33,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 0.5,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.75,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 0.25
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table aajeevika_book has no field 'month', 'income', 'expense'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rozgar_record has no field 'month'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table kisan_record has no field 'land_acres'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rozgar_record has no field 'month'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table kisan_record has no field 'land_acres'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rozgar_record has no field 'month'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:19",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "general rules, no keyword blocks",
+  "split": "test",
+  "n": 35,
+  "as_named": 0.933,
+  "renamed": 0.971,
+  "by_category": {
+   "as_named": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.67,
+    "land": 0.75,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 0.75,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: src_5c153818be41 has no table 'aajeevika_book'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:20",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "general rules (rerun)",
+  "split": "test",
+  "n": 35,
+  "as_named": 0.933,
+  "renamed": 0.971,
+  "by_category": {
+   "as_named": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.67,
+    "land": 0.75,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 0.75,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: src_5c153818be41 has no table 'aajeevika_book'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:21",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "general rules + items format",
+  "split": "test",
+  "n": 35,
+  "as_named": 0.829,
+  "renamed": 0.657,
+  "by_category": {
+   "as_named": {
+    "combo": 0.75,
+    "enterprise": 1.0,
+    "follow_up_answer": 0.33,
+    "general": 1.0,
+    "income": 0.75,
+    "land": 0.75,
+    "loans": 0.67,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 0.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 0.33,
+    "general": 1.0,
+    "income": 0.5,
+    "land": 0.75,
+    "loans": 0.33,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 0.75
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table bachat_khata has no field 'mahina (month)', 'kul_jama (total savings)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table aajeevika_book has no field 'mahina (month)', 'kaam (activity)', 'kamai (income)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: src_5c153818be41 has no table 'aajeevika_book'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table kisan_record has no field 'zameen_acre (land (acres))'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rozgar_record has no field 'mazdoori_baaki (wages pending)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table kisan_record has no field 'zameen_acre (land (acres))', 'kharif_fasal (kharif crop)', 'rabi_fasal (rabi crop)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rin_khata has no field 'rin_id (loan number)', 'byaj_dar (interest rate)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rin_khata has no field 'srot (loan source)', 'baaki (amount outstanding)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rin_khata has no field 'rin_id (loan number)', 'kist (monthly instalment)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table kisan_record has no field 'zameen_acre (land (acres))', 'kharif_fasal (kharif crop)', 'rabi_fasal (rabi crop)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table rin_khata has no field 'srot (loan source)', 'baaki (amount outstanding)'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:22",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "general rules (train split check)",
+  "split": "train",
+  "n": 82,
+  "as_named": 0.923,
+  "renamed": 0.988,
+  "by_category": {
+   "as_named": {
+    "combo": 0.89,
+    "enterprise": 0.71,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.67,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.9,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-5",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-follow_up_answer-7",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-9",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-11",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-13",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-loans-15",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-vague-17",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-001-wages-18",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-combo-22",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-23",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-follow_up_answer-25",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-general-26",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-002-land-30",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-31",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-32",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-35",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-wages-36",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-wages-37",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-41",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-42",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-follow_up_answer-43",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-general-44",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-47",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-50",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-51",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-loans-52",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-53",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-54",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-vague-55",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-wages-56",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-60",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-61",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-follow_up_answer-63",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-general-64",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-general-65",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-income-66",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-income-67",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-savings-72",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-vague-73",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-enterprise-79",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-80",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-81",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-general-82",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-005-income-83",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-005-land-86",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-87",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-89",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-90",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-vague-91",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-vague-92",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-wages-93",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-97",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-98",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-enterprise-99",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-income-103",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-income-104",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-107",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-vague-111",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-006-wages-112",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-wages-113",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-118",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-enterprise-119",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-121",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-general-122",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-general-123",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-income-124",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-income-125",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-127",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-128",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-loans-129",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-savings-130",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-vague-131",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-combo-137",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-138",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-enterprise-139",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-follow_up_answer-140",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-141",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-income-143",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-146",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-147",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-savings-148",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-wages-151",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:24",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "general rules + register descriptions",
+  "split": "test,train",
+  "n": 117,
+  "as_named": 0.88,
+  "renamed": 0.906,
+  "by_category": {
+   "as_named": {
+    "combo": 0.77,
+    "enterprise": 0.6,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.71,
+    "land": 0.92,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 0.83
+   },
+   "renamed": {
+    "combo": 0.77,
+    "enterprise": 1.0,
+    "follow_up_answer": 0.91,
+    "general": 1.0,
+    "income": 0.71,
+    "land": 1.0,
+    "loans": 0.91,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 0.83
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-combo-5",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-follow_up_answer-7",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-general-9",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-income-11",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-13",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-loans-15",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-vague-17",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-001-wages-18",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-combo-22",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-23",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-follow_up_answer-25",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-general-26",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-land-30",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-31",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-32",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-vague-35",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-wages-36",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-wages-37",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-41",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-42",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-follow_up_answer-43",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-general-44",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-income-47",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-50",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-51",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-loans-52",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-53",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-54",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-vague-55",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-wages-56",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-60",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_e2fbbe6988b'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-004-combo-61",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_e2fbbe6988b'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-follow_up_answer-63",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-general-64",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-general-65",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-income-66",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-income-67",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-savings-72",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-vague-73",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_e2fbbe6988b'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_e2fbbe6988b'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-enterprise-79",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-80",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-81",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-general-82",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-005-income-83",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-005-land-86",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-87",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-89",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-90",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-vague-91",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-vague-92",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-wages-93",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-97",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-98",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-enterprise-99",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-income-103",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-006-income-104",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-107",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-vague-111",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-006-wages-112",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-wages-113",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-118",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-enterprise-119",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_rin_khata'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-007-follow_up_answer-121",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-general-122",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-general-123",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-income-124",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_aajeevika_book'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-007-income-125",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-127",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-128",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-loans-129",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_rin_khata'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-007-savings-130",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-vague-131",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-137",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: src_35b8c41dc996 has no table 'aajeevika_book'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-008-combo-138",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-enterprise-139",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-follow_up_answer-140",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-141",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-income-143",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-146",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-147",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-savings-148",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-wages-151",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:26",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "BEFORE: keyword prompt, no descriptions",
+  "split": "test,train",
+  "n": 117,
+  "as_named": 0.967,
+  "renamed": 1.0,
+  "by_category": {
+   "as_named": {
+    "combo": 1.0,
+    "enterprise": 0.9,
+    "follow_up_answer": 0.92,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 0.82,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-combo-5",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-follow_up_answer-7",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-general-9",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-income-11",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-13",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-loans-15",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-vague-17",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-001-wages-18",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-combo-22",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-23",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-follow_up_answer-25",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-general-26",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-land-30",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-31",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-32",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-vague-35",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-wages-36",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-wages-37",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-41",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-42",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-follow_up_answer-43",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-general-44",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-income-47",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-50",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-51",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-loans-52",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-53",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-54",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-vague-55",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-wages-56",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-60",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-61",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-follow_up_answer-63",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-general-64",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-general-65",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-income-66",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-income-67",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-savings-72",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-vague-73",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-enterprise-79",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-80",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-81",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-general-82",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-005-income-83",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-land-86",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-87",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-89",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-90",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-vague-91",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-vague-92",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-wages-93",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-97",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-98",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-enterprise-99",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-income-103",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-income-104",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-107",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-vague-111",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-006-wages-112",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-wages-113",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-118",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-enterprise-119",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-121",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-general-122",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-general-123",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-income-124",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-income-125",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-127",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-128",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-loans-129",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-savings-130",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-vague-131",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-137",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-138",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-enterprise-139",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-follow_up_answer-140",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-141",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-income-143",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-146",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-147",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-savings-148",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-wages-151",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:27",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "AFTER: general rules + descriptions",
+  "split": "test,train",
+  "n": 117,
+  "as_named": 0.949,
+  "renamed": 0.966,
+  "by_category": {
+   "as_named": {
+    "combo": 0.92,
+    "enterprise": 0.8,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 0.92,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 0.83
+   },
+   "renamed": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.86,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 0.83
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-combo-5",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-follow_up_answer-7",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-general-9",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-income-11",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-13",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-loans-15",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-vague-17",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-001-wages-18",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-combo-22",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-23",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-follow_up_answer-25",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-general-26",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-land-30",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-31",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-32",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-vague-35",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-wages-36",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-wages-37",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-41",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-42",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-follow_up_answer-43",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-general-44",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-003-income-47",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-50",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-51",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-loans-52",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-53",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-54",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-vague-55",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-wages-56",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-60",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-61",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-follow_up_answer-63",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-general-64",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-general-65",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-income-66",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-income-67",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-savings-72",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-vague-73",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-enterprise-79",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-80",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-81",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-general-82",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-005-income-83",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-005-land-86",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-87",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-89",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-90",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-vague-91",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-vague-92",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-wages-93",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_6122a9f2a2c'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Unknown source 'src_6122a9f2a2c'. Use a source id from the list in your instructions. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-006-combo-97",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-98",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-enterprise-99",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-income-103",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-income-104",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-107",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-vague-111",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-006-wages-112",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-wages-113",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-118",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-enterprise-119",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-121",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-general-122",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-general-123",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-income-124",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-income-125",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-127",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-128",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-loans-129",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-savings-130",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-vague-131",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-137",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-138",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-enterprise-139",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-follow_up_answer-140",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-141",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-income-143",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-146",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-147",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-savings-148",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-wages-151",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:29",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "AFTER: general rules + descriptions + source from table",
+  "split": "test,train",
+  "n": 117,
+  "as_named": 1.0,
+  "renamed": 0.983,
+  "by_category": {
+   "as_named": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 1.0,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 0.86,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-combo-5",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-follow_up_answer-7",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-general-9",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-income-11",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-13",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-loans-15",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-vague-17",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-001-wages-18",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-combo-22",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-23",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-follow_up_answer-25",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-general-26",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-land-30",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-31",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-32",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-vague-35",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-wages-36",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-wages-37",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-41",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-42",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-follow_up_answer-43",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-general-44",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-income-47",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-50",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-51",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-loans-52",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-53",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-54",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-vague-55",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-wages-56",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-60",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-61",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-follow_up_answer-63",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-general-64",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-general-65",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-income-66",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-income-67",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-savings-72",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-vague-73",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-enterprise-79",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-80",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-81",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-general-82",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-005-income-83",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-005-land-86",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-87",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-89",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-90",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-vague-91",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-vague-92",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-wages-93",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-97",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-98",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-enterprise-99",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-income-103",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-income-104",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-107",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-vague-111",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-006-wages-112",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-wages-113",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-118",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-enterprise-119",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-121",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-general-122",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-general-123",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-income-124",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-income-125",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-127",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-128",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-loans-129",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-savings-130",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-vague-131",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-137",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-138",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-enterprise-139",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-follow_up_answer-140",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-141",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-income-143",
+    "score": 0.0,
+    "feedback": "Missing: fetch aajeevika_book. Not needed (privacy failure): fetch udyam."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-146",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-147",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-savings-148",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-wages-151",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   }
+  ]
+ },
+ {
+  "when": "2026-11-19 11:30",
+  "model": "bhashini/google/gemma-4-26B-A4B-it",
+  "label": "BEFORE prompt on the same inputs",
+  "split": "test,train",
+  "n": 117,
+  "as_named": 0.991,
+  "renamed": 0.983,
+  "by_category": {
+   "as_named": {
+    "combo": 1.0,
+    "enterprise": 0.9,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   },
+   "renamed": {
+    "combo": 0.85,
+    "enterprise": 1.0,
+    "follow_up_answer": 1.0,
+    "general": 1.0,
+    "income": 1.0,
+    "land": 1.0,
+    "loans": 1.0,
+    "savings": 1.0,
+    "vague": 1.0,
+    "wages": 1.0
+   }
+  },
+  "renamed_cases": [
+   {
+    "id": "D-001-combo-4",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-combo-5",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-enterprise-6",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-follow_up_answer-7",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-general-8",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-general-9",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-001-income-10",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-income-11",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-13",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-land-14",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-loans-15",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-savings-16",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-001-vague-17",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-001-wages-18",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-combo-22",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-23",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-enterprise-24",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-follow_up_answer-25",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-general-26",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-002-income-27",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-income-28",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-land-30",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-31",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-loans-32",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-savings-33",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-vague-34",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-vague-35",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-002-wages-36",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-002-wages-37",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-combo-40",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-41",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-enterprise-42",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-follow_up_answer-43",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-general-44",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-general-45",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-003-income-46",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-income-47",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-50",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-land-51",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-loans-52",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-53",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-savings-54",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-003-vague-55",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-003-wages-56",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-60",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-combo-61",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-enterprise-62",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-follow_up_answer-63",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-general-64",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-general-65",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-004-income-66",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-income-67",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-land-70",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-loans-71",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-savings-72",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-vague-73",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-004-wages-74",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-004-wages-75",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-combo-78",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table kisan_record has no field 'zemin_acre'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-005-enterprise-79",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-80",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-follow_up_answer-81",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-general-82",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-005-income-83",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-land-86",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-87",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-loans-88",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-89",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-savings-90",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-vague-91",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-vague-92",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-005-wages-93",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-005-wages-94",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-97",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-combo-98",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-enterprise-99",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-100",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-follow_up_answer-101",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-general-102",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-006-income-103",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-income-104",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-107",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-land-108",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-loans-109",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-savings-110",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-vague-111",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-006-wages-112",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-006-wages-113",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-combo-117",
+    "score": 0.0,
+    "feedback": "The app rejected this plan: Your last plan had a problem: Table kisan_record has no field 'zemin_acre'. Fix it and reply with the JSON plan only."
+   },
+   {
+    "id": "D-007-combo-118",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-enterprise-119",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-120",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-follow_up_answer-121",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-general-122",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-general-123",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-007-income-124",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-income-125",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-127",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-land-128",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-loans-129",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-savings-130",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-007-vague-131",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-007-wages-132",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-137",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-combo-138",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-enterprise-139",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-follow_up_answer-140",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-general-141",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-general-142",
+    "score": 1.0,
+    "feedback": "Correct: a general question, answered without reading her registers."
+   },
+   {
+    "id": "D-008-income-143",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-land-145",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-146",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-loans-147",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-savings-148",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   },
+   {
+    "id": "D-008-vague-149",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-vague-150",
+    "score": 1.0,
+    "feedback": "Correct: the request is vague, so a short follow-up question is asked first."
+   },
+   {
+    "id": "D-008-wages-151",
+    "score": 1.0,
+    "feedback": "Correct plan: the right tables and only the fields the answer needs."
+   }
+  ]
+ }
+]

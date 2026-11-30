@@ -1,0 +1,28 @@
+{
+  "write": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Answer her question in 2 to 5 short spoken sentences, with no lists, headings or line breaks. Continue the\nconversation: use what she said in earlier turns, and you may end with one short question about a next step. Use the figures\nin the facts below exactly as they are and do not work out new totals; say which register they came from.\nFor a general question, use the scheme notes in the facts and what you know about NRLM, simply.\nIf something could not be read (she refused, or it was blocked), say kindly what you could not check.\nHer permission has already been given and her records have already been read: never ask for permission or\nsay you need information. If a register shows no rows for her, say so simply.\nNever mention table names, field names, tool names, or words like \"facts\", \"registers: decision\" or \"JSON\".",
+      "fields": [
+        {
+          "prefix": "Messages Json:",
+          "description": "${messages_json}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

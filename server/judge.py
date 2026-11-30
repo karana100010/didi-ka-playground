@@ -55,7 +55,9 @@ def _judge(trace_id, case):
         reply = nvidia.chat(JUDGE_MODEL, messages, temperature=0, max_tokens=300, deadline=time.monotonic() + 55)
         text = reply['message']['content'] or ''
         verdict = json.loads(text[text.index('{'):text.rindex('}') + 1])
-    except (nvidia.LlmError, ValueError):
+        if not isinstance(verdict, dict):
+            return
+    except (nvidia.LlmError, ValueError, KeyError, TypeError):
         return  # judging is best effort
     public, secret, url = tracing._config()
     reason = str(verdict.get('reason') or '')[:500]

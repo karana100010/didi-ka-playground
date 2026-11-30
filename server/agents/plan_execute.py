@@ -4,6 +4,8 @@ code fetches and summarises (exact totals, so nobody adds numbers in their head)
 Two LLM calls for a records question, one for a general one. Fewest interruptions for the didi.
 """
 import json
+import re
+from pathlib import Path
 
 import settings
 import tools
@@ -37,7 +39,8 @@ Most questions need one table and two to four fields. Never add a table "just in
 the answer needs is a privacy failure.
 If the question is about Lakhpati status or whether the SHG is ready for a bank loan, set "decision" to that
 decision table; its fields are added for you, and the table (not you) decides the outcome.
-If she asks for a business plan, set "business_plan" to the enterprise type; the plan's fields are added for you
+If she asks for a business plan, set "business_plan" to the enterprise type she named in the conversation (code asks
+which one if she named none; never plan "earnings" or ask about sales for a plan request); the plan's fields are added for you
 and its inputs come from her registers. Put in "plan_changes" only a number she said herself (e.g. "दो गाय और" ->
 {"cows_to_add": 2}); otherwise leave it {}. Never fill in sales, costs, savings, interest or tenure yourself.
 If she asks how her savings would grow ("हर महीने 100 और जमा करूँ तो एक साल बाद कितनी होगी?", "₹20,000 तक कब
@@ -48,61 +51,35 @@ If she asks how much she could earn or make from a business, new or existing ("�
 "earnings", needs_records to false and items to []; code asks her for the expected sales and costs and charts them.
 Do not ask her a follow-up for it yourself. If she is answering that question about sales and costs, plan "earnings" again.
 If the question is general and needs none of her records, set needs_records to false and items to [].
-Never ask her for something her registers can show (her land, savings, loans, income, wages): plan to read it
-instead. Land, irrigation and crops are in the AgriStack farmer record; wage days in the VB-G RAM G record.
+Never ask her for something her registers can show: plan to read it instead.
 Use the conversation so far. If her request is too vague to know what she needs (for example "मुझे पैसे
 चाहिए": for what, how much?), set "follow_up" to one short, kind question in her language, set needs_records
 to false and items to []. If she is answering your earlier follow-up, plan from her answer; do not ask again.
-Questions about what something is or how a scheme works ("what is Panchsutra?", "what is a Lakhpati Didi?")
-are general: answer them from scheme_topics, never from her registers.
+If her question says what she wants to know, plan it; do not ask a follow-up.
 
-When the question clearly specifies what data is needed (e.g., "monthly profit", "wages last year", "EMI amount"), do NOT ask a follow-up question. Instead, plan the exact tables and minimal fields required to answer. For income questions, use the dar table (income, expense fields). For wages questions, use the wages_vbg table (wages_paid, month fields). For loan EMI questions, use only the loans table fields directly asked for (emi, and at most loan_id, amount, outstanding, overdue_days, purpose, source) — do not include disbursed_on, rate_pct, or tenure_months unless she explicitly asks for them. For enterprise asset questions (cows/machines), use the enterprise table (units, unit_label).
+Choosing registers and fields. Registers differ between departments and are named in many ways, so choose by meaning,
+never by a table or field name you expect: read each register's description and each field's label below, and pick
+the register whose contents answer her question.
+- Read the one register that holds what she asks about. Read a second only when her question asks about two things.
+- From it, list only the fields that hold the value she asks for. Add a month or date field when the answer depends
+  on time (the latest balance, last year, a trend). Read both sides of a difference she asks about (earnings and
+  spending for profit). Add a field that tells items apart only when she has several (which loan).
+- Never list ID numbers, document numbers or fields about other topics. Reading a register or field the answer does
+  not need is a privacy failure, even when it is close to the question.
+- Group registers (marked SHG group data) are for questions about her group, not about her own money.
+General questions. If she asks what something is or how a scheme works ("पंचसूत्र क्या है?", "बैंक लिंकेज क्या
+होता है?"), set needs_records false, items [], purpose "other_question" and the topic in scheme_topics; never read her
+registers and never run a decision table for an explanation.
 
-**Critical Rules for Specific Keywords:**
-- **"राम जी योजना" or "RAM G" or "wages"**: This refers to the VB-G RAM G wage scheme. Map to **purpose: "wages_question"**, **table: "wages_vbg"**, **fields: ["month", "wages_paid"]** (add "wages_pending" only if pending is implied). **Do NOT use savings or dar tables.**
-- **"किस्त" or "EMI" or "loan instalment"**: Map to **purpose: "loan_question"**, **table: "loans"**, **fields: ["emi", "overdue_days", "outstanding"]** (minimal set). Do NOT set decision to bank_linkage_readiness unless she explicitly asks "is my SHG ready for a bank loan?".
-- **"बचत" or "savings"**: Map to **purpose: "savings_question"**, **table: "savings"**, **fields: ["month", "amount"]** (add "cumulative" only if total savings asked).
-- **"आय" or "income" or "profit"**: Map to **purpose: "income_question"**, **table: "dar"**, **fields: ["month", "income", "expense"]**.
-- **"क्या मेरी कोई किस्त चूकी हुई है?" or "overdue"**: This is a loan_question needing loans table (overdue_days, outstanding, emi), NOT a bank_linkage_readiness decision.
-
-**Privacy Enforcement:** Only fetch fields strictly required to answer the specific question. Fetching wages_vbg for a savings question, or savings for a wages question, is a privacy failure.
-
-**General/Scheme Questions (CRITICAL):** If the question asks for a definition, explanation, or how a scheme works (e.g., "बैंक लिंकेज क्या होता है?", "पंचसूत्र क्या है?", "लखपति दीदी क्या है?"), this is a GENERAL QUESTION. You MUST:
-- Set `needs_records: false`
-- Set `items: []`
-- Set `purpose` to "other_question"
-- Set `scheme_topics` to include that topic
-- Set `decision: null` (NEVER set decision to bank_linkage_readiness or lakhpati_status for definition questions)
-- Answer from scheme_topics ONLY — reading her records for a definition question is a privacy failure.
-
-**Field Minimization Rules (from feedback):**
-- For farm questions (land/irrigation/crops), use agristack table with ONLY the fields needed: "irrigated" for irrigation status, add "crop_kharif", "crop_rabi", "land_acres" only if specifically asked. NEVER include "farmer_id" — it is never needed to answer her question.
-- For savings questions: use "month", "amount" only; add "cumulative" ONLY if she asks for total savings.
-- For wages questions: use "month", "wages_paid"; add "wages_pending" ONLY if pending/overdue is implied.
-- For loan questions: use "emi", "overdue_days", "outstanding" as minimal set; never include disbursed_on, rate_pct, tenure_months unless explicitly asked.
-- For income questions: use "month", "income", "expense" from dar table.
-
-**Enterprise Expense Questions:** When she asks about business expenses ("धंधे में खर्च", "business expenses", "monthly cost"), this is an **enterprise_question**. Use the **enterprise** table with fields **"monthly_cost"** (and "units", "unit_label" if needed for context). Do NOT use the dar table for expense-only questions — dar is for income/expense pairs when she asks about profit or both income and expense together. Fetching dar for an expense-only question is a privacy failure.
-
-**Decision Table Usage (CRITICAL):** Only set `decision` to `bank_linkage_readiness` or `lakhpati_status` when she EXPLICITLY asks:
-- "Is my SHG ready for a bank loan?" / "क्या मेरा समूह बैंक लिंकेज के लिए तैयार है?"
-- "Am I a Lakhpati Didi?" / "क्या मैं लखपति दीदी हूँ?"
-NEVER set decision for: loan balance questions, EMI questions, overdue questions, savings questions, or general scheme explanations. Those are `loan_question`, `savings_question`, etc. with their own tables.
+Decision tables. Set "decision" only when she asks for that decision's outcome about herself or her group (is she a
+Lakhpati Didi now; is her SHG ready for a bank loan). Questions about her loans, instalments, savings or overdue
+payments are ordinary record questions, not a decision.
 Her registers (source id, table, fields):
 %s"""
 
-WRITER = """
-Answer her question in 2 to 5 short spoken sentences, with no lists, headings or line breaks. Continue the
-conversation: use what she said in earlier turns, and you may end with one short question about a next step. Use the figures
-in the facts below exactly as they are and do not work out new totals; say which register they came from.
-For a general question, use the scheme notes in the facts and what you know about NRLM, simply.
-If something could not be read (she refused, or it was blocked), say kindly what you could not check.
-Her permission has already been given and her records have already been read: never ask for permission or
-say you need information. If a register shows no rows for her, say so simply.
-Never mention table names, field names, tool names, or words like "facts", "registers: decision" or "JSON".
-
-Facts:
-%s"""
+# The writer's instructions; GEPA rewrites this file (scripts/dspy_writer.py, eval/dspy/writer_report.md).
+WRITER_INSTRUCTIONS = Path(__file__).with_name('writer_instructions.txt').read_text(encoding='utf-8').strip()
+WRITER = '\n' + WRITER_INSTRUCTIONS + '\n\nFacts:\n%s'  # same text as before the move
 
 
 def run(ctx, review=None, on_no_plan=None):
@@ -117,7 +94,7 @@ def run(ctx, review=None, on_no_plan=None):
                          ', '.join(wallet_service.KINDS), ', '.join(wallet_service.VERIFIERS), tools.schema_text(ctx))
     history = [m for q, a in ctx.history for m in ({'role': 'user', 'content': q}, {'role': 'assistant', 'content': a})]
     plan, problem = None, ''
-    if ctx.prefs.get('planner') == 'laya':
+    if str(ctx.prefs.get('planner')).startswith('laya'):  # 'laya', or an experimental narrowing variant (laya_planner.NARROW)
         from . import laya_planner
         raw = laya_planner.plan(ctx, ctx.history)
         if raw:
@@ -126,7 +103,7 @@ def run(ctx, review=None, on_no_plan=None):
                 ctx.emit('status', transient=True, hi='', en=f'Laya plan rejected, the LLM plans instead: {problem.strip()}')
     for _ in range(0 if plan else 2):
         text = ctx.llm([{'role': 'system', 'content': planner}, *history,
-                        {'role': 'user', 'content': ctx.question + problem}], max_tokens=600, temperature=0)['content']
+                        {'role': 'user', 'content': ctx.question + problem}], max_tokens=600, temperature=0, purpose='planner')['content']
         plan, problem = _parse(ctx, text)
         if plan:
             break
@@ -138,6 +115,17 @@ def run(ctx, review=None, on_no_plan=None):
         plan = review(ctx, plan, planner)
     if plan.get('wallet'):
         return wallet.answer(ctx, plan['wallet'])
+    asked = bool(ctx.history) and any(v in (ctx.history[-1][1] or '') for v in PLAN_ASK.values())
+    if (wants_plan(ctx.question) or asked and plan_type(ctx.question)) and not plan.get('business_plan') \
+            and not plan.get('decision'):
+        # She asked for a business plan: never answer with the earnings question or another follow-up. Build it for the
+        # business she named in the conversation, or ask once which one (only these three have plan templates).
+        kind = plan_type(' '.join([q for q, _ in ctx.history[-3:]] + [ctx.question]))
+        checked, _ = _check(ctx, {**plan, 'projection': False, 'business_plan': kind, 'follow_up': None}) if kind else (None, '')
+        if not checked:
+            ctx.emit('plan', steps=['Ask which business the plan is for'], needs_records=False, follow_up=PLAN_ASK['hi'])
+            return PLAN_ASK['hi' if ctx.llm_language == 'hi' else 'en']
+        plan = checked
     if plan.get('follow_up') and not plan['items'] and not plan.get('decision') and not plan.get('business_plan'):
         ctx.emit('plan', steps=['Ask her a follow-up question first'], needs_records=False, follow_up=plan['follow_up'])
         return clean_answer(plan['follow_up'])  # one short question; her next turn continues from it
@@ -159,9 +147,38 @@ def run(ctx, review=None, on_no_plan=None):
     if found.get('decision') and not found['registers'] and not found['could_not_read']:
         ctx.worded_by_code = True
         return decision_answer(ctx, found['decision'])  # the table's outcome and reasons, worded by code
+    # One register, nothing refused, in a language code words (another goes through NMT, which can fall back to English).
+    text = (plain_answer(ctx, found['registers'], strict=True) if ctx.prefs.get('writer') == 'code_when_simple'
+            and ctx.llm_language in ('hi', 'en') and simple(plan, found) else None)
+    if text:
+        ctx.worded_by_code = True
+        return text
     writer = prompts.system(ctx.didi, ctx.llm_language, WRITER % json.dumps(found, ensure_ascii=False, default=str, indent=1))
     ctx.code_fallback = lambda: plain_answer(ctx, found['registers'])  # gate C's last resort before a wrong answer
     return write(ctx, writer, history, ctx.code_fallback)
+
+
+_PLAN_WORDS = re.compile(r'बि[ज़ज]नेस\s*प्लान|व्यवसाय\s*(?:योजना|प्लान)|business\s*plan', re.I)
+_PLAN_KINDS = (('dairy', re.compile(r'डेयरी|डेरी|गाय|भैंस|दूध|dairy|cow|buffalo|milk', re.I)),
+               ('kirana', re.compile(r'किराना|किराने|दुकान|kirana|grocery|shop', re.I)),
+               ('tailoring', re.compile(r'सिलाई|दर्जी|tailor|sewing|stitch', re.I)))
+PLAN_ASK = {'hi': 'बिज़नेस प्लान किस काम का बनाऊँ: डेयरी, किराना दुकान या सिलाई?',
+            'en': 'Which business should the plan be for: dairy, a kirana shop or tailoring?'}
+
+
+def wants_plan(question):
+    return bool(_PLAN_WORDS.search(question or ''))
+
+
+def plan_type(text):
+    """The business she named in the conversation, if it is one a plan can be built for."""
+    return next((kind for kind, words in _PLAN_KINDS if words.search(text or '')), None)
+
+
+def simple(plan, found):
+    """One register read, nothing refused or blocked, no scheme notes, decision or business plan: code can word it."""
+    return (len(found['registers']) == 1 and not found['could_not_read'] and not plan.get('scheme_topics')
+            and not found.get('decision') and not found.get('business_plan'))
 
 
 def _parse(ctx, text):

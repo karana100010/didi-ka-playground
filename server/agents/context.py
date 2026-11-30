@@ -105,7 +105,7 @@ class RunContext:
 
     # --- LLM -----------------------------------------------------------------------------------
 
-    def llm(self, messages, tools=None, max_tokens=900, temperature=0.2, model=None, stop=None):
+    def llm(self, messages, tools=None, max_tokens=900, temperature=0.2, model=None, stop=None, purpose='other'):
         model = model or self.run['model']
         if not self.replaying and time.monotonic() > self.deadline - 10:
             raise Pause('time')
@@ -128,6 +128,8 @@ class RunContext:
             return result
 
         fresh = not self.replaying  # a replayed call was already shown to the operator when it first ran
+        if purpose == 'writer' and fresh:
+            store.save_run_prompt(self.run['id'], purpose, messages)  # its exact input, for rating it later (feedback)
         result = self.step('llm', {'model': model, 'messages': messages, 'tools': tools, 'stop': stop}, do)
         usage = result.get('usage') or {}
         self.metrics['llm_calls'] += 1
@@ -135,12 +137,12 @@ class RunContext:
         self.metrics['completion_tokens'] += usage.get('completion_tokens') or 0
         self.metrics['llm_ms'] += result.get('ms') or 0
         self.metrics['cached_llm_calls'] += 1 if result.get('cached') else 0
-        self.emit('llm', model=model, ms=result.get('ms'), tokens=usage.get('total_tokens'), cached=bool(result.get('cached')),
+        self.emit('llm', purpose=purpose, model=model, ms=result.get('ms'), tokens=usage.get('total_tokens'), cached=bool(result.get('cached')),
                   tool_calls=[c['function']['name'] for c in result['message'].get('tool_calls') or []], call=self.seq)
         if fresh:
             # The full request and response, for the operator's trace. Transient: streamed live, never stored,
             # because prompts can carry her fetched records.
-            self.emit('llm_detail', transient=True, call=self.seq, usage=usage, ms=result.get('ms'),
+            self.emit('llm_detail', transient=True, purpose=purpose, call=self.seq, usage=usage, ms=result.get('ms'),
                       request={'model': model, 'temperature': temperature, 'max_tokens': max_tokens, 'stop': stop,
                                'tools': [t['function']['name'] for t in tools or []], 'messages': messages},
                       response=result['message'])

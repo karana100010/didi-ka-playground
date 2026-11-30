@@ -244,9 +244,9 @@ def answer(ctx, rows):
     facts = her_facts(rows, name)
     if not facts:
         return None
-    last = [m for q, a in ctx.history[-1:] for m in ({'role': 'user', 'content': q}, {'role': 'assistant', 'content': a})]
+    last = [m for q, a in ctx.history[-3:] for m in ({'role': 'user', 'content': q}, {'role': 'assistant', 'content': a})]
     reply = ctx.llm([{'role': 'system', 'content': f'{INSTRUCTIONS}\n\nHer savings register:\n{facts_text(facts)}'},
-                     *last, {'role': 'user', 'content': ctx.question}], max_tokens=300, temperature=0)['content']
+                     *last, {'role': 'user', 'content': ctx.question}], max_tokens=300, temperature=0, purpose='projection')['content']
     p = guard(facts, clean_params(parse_json(reply)), ctx.question)
     if p['follow_up']:
         return clean_answer(p['follow_up'])  # she is asked first; no chart, her next turn continues from it

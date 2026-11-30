@@ -102,3 +102,48 @@ These were language-path bugs, not flow or prompt problems. **Fixed (29 Oct):**
 - **Scorer fixes before the final numbers.** Its first version counted the deposit she named and her SHG's meeting
   figures as "wrong", and knew only one phrasing for "could not check". Both were fixed, and every run was re-scored
   from the saved answers.
+
+## 9 Nov: writer GEPA and the fast path
+
+Plan `docs/superpowers/plans/2026-11-09-writer-gepa-and-latency.md`. The run is `eval/flows/nov9.json`: `pe_code`
+and `pe_fast`, 80 cases × 3 each, Gemma 4 26B on Bhashini. Each eval run now records the time of every LLM call and
+what the call was for.
+
+| Flow | n | Verified-correct (95% CI) | vs pe_code, paired (95% CI) | Wrong figures | LLM calls | p50 s | p95 s (excluding D-008) |
+|---|---|---|---|---|---|---|---|
+| pe_code, 29 Oct | 240 | 0.975 (0.954–0.992) | – | 0 | 1.85 | 1.6 | 2.8 |
+| pe_code, 9 Nov | 240 | 0.975 (0.954–0.992) | +0.00 (−0.02 to +0.02) vs 29 Oct | 0 | 1.86 | 1.7 | 2.6 |
+| pe_fast, 9 Nov | 240 | 0.854 (0.808–0.900) | **−0.12 (−0.17 to −0.08)** | 1 | 1.26 | 1.3 | 2.1 |
+
+| Call (9 Nov, uncached) | Calls per run, pe_code | p50 ms | p95 ms |
+|---|---|---|---|
+| Planner | 1.01 | 948 | 1,388 |
+| Writer | 0.75 | 565 | 1,109 |
+
+**Writer GEPA: adopted.**
+- The second GEPA run, after a reviewer's metric fix, scores 1.000 held-out against 0.846.
+- On the live run (`eval/flows/writer-gepa.json`), `pe_code` reaches 0.988 verified-correct against 0.975, paired
+  +0.013 (−0.004 to +0.029).
+- The writer call is no slower: p50 558 against 565 ms, p95 809 against 1,109 ms.
+- See `eval/dspy/writer_report.md`.
+
+**`pe_fast` (code wording for one-register answers): fails its gate. Keep it off.**
+- It is 0.4 s faster at the median, but loses 12 points of verified-correct.
+- `plain_answer` can't word the land register (21 of 24 land runs answer "couldn't put the answer together") or
+  enterprise turnover (12 of 12).
+- Its wording is mechanical ("पिछले 12 महीनों में net_income 124,800": a raw field name, and no lakh grouping).
+- For D-008 it falls back to English in 7 of 30 runs.
+
+**New finding: answers to D-008 (Tamil) take about 32 s.**
+- In this run, 27 of 30 D-008 `pe_code` runs took over 30 s, while their LLM calls total about 1–1.5 s.
+- The rest of the time is outside the model, most likely the translation into her language (`runner.in_her_language`
+  → `pivot.translate`, Bhashini NMT) added by the 29 Oct D-008 fix.
+- That accounts for the whole p95 tail in this run (p95 over all runs: `pe_code` 32 s). For the other seven didis,
+  `pe_code` has a p95 of 2.6 s.
+- This is now the largest latency problem, ahead of the planner call.
+
+**Next steps, by size of gain:**
+1. Find why the Tamil translation takes about 30 s. It looks like a timeout or retry in the NMT call.
+2. Shorten the planner's output, which is the slowest model call at 948 ms p50.
+3. If the fast path is still wanted, teach `plain_answer` the land and enterprise registers, and give it lakh
+   grouping and labels before re-testing.

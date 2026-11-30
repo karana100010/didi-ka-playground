@@ -37,7 +37,7 @@ APP = 'http://localhost:8800'
 GEMMA = 'bhashini/google/gemma-4-26B-A4B-it'
 OUT = ROOT / 'eval' / 'flows'
 
-FLOWS = {  # name: (agent, verify, what it tests)
+FLOWS = {  # name: (agent, verify, what it tests[, extra prefs])
     'pe_off': ('plan_execute', 'off', 'Plan-and-Execute, no harness (the baseline for the harness itself)'),
     'pe_code': ('plan_execute', 'code', 'F1: Plan-and-Execute + code checks (the default)'),
     'pe_llm': ('plan_execute', 'code+llm', 'F2: F1 + the LLM "answers her question" verifier'),
@@ -47,6 +47,8 @@ FLOWS = {  # name: (agent, verify, what it tests)
     'self_review': ('self_review', 'code', 'F6: F1 + LLM self-critique and revise'),
     'plan_review': ('plan_review', 'code', 'F7: F1 + an LLM plan reviewer before consent'),
     'hybrid': ('hybrid', 'code', 'F8: F1, ReAct when no valid plan'),
+    'pe_fast': ('plan_execute', 'code', 'F1 + code wording for one-register answers (no writer call)',
+                {'writer': 'code_when_simple'}),
 }
 
 
@@ -152,8 +154,9 @@ def build_cases():
 
 # --- running a case -------------------------------------------------------------------------------------------------
 
-def run_case(flow, case, model=GEMMA, timeout=240):
-    agent, verify, _ = FLOWS[flow]
+def run_case(flow, case, model=GEMMA, timeout=240, capture=False):
+    agent, verify, *_ = FLOWS[flow]
+    extra = FLOWS[flow][3] if len(FLOWS[flow]) > 3 else {}
     ws = {'X-Workspace': f'flows-{uuid.uuid4().hex[:16]}'}  # one fresh workspace per run (sources, pauses, consents)
     requests.post(f'{APP}/v1/sources/sample', headers=ws, timeout=60)
     if case['setup'].get('pause'):
@@ -162,7 +165,7 @@ def run_case(flow, case, model=GEMMA, timeout=240):
         requests.put(f'{APP}/v1/sources/{source["id"]}/policy', headers=ws, json={'paused': True}, timeout=30)
     session = requests.post(f'{APP}/v1/sessions', headers=ws, json={'didi_id': case['didi']}, timeout=30).json()['id']
     requests.put(f'{APP}/v1/sessions/{session}/prefs', headers=ws, json={
-        'agent': agent, 'verify': verify, 'model': model, 'critic': True, 'compare_with': ''}, timeout=30)
+        'agent': agent, 'verify': verify, 'model': model, 'critic': True, 'compare_with': '', **extra}, timeout=30)
     started, events, answer, status = time.time(), [], '', 'error'
     for question in case['turns']:
         turn = requests.post(f'{APP}/v1/sessions/{session}/turns', headers=ws, json={'text': question}, timeout=30).json()['id']
@@ -190,8 +193,9 @@ def run_case(flow, case, model=GEMMA, timeout=240):
                    and e['data'].get('tool') == 'fetch_records' and 'rows' in e['data']})
     return {'flow': flow, 'case': case['id'], 'status': status, 'answer': answer, 'read': read,
             'consent_cards': sum(e['type'] == 'consent_request' for e in events), 'llm_calls': metrics.get('llm_calls'),
-            'run_ms': metrics.get('run_ms'), 'seconds': round(time.time() - started, 1),
-            'verification': [e['data'] for e in events if e['type'] == 'verification']}
+            'run_ms': metrics.get('run_ms'), 'seconds': round(time.time() - started, 1), 'calls': calls_from(events),
+            'verification': [e['data'] for e in events if e['type'] == 'verification'],
+            **({'writer_messages': writer_messages(events)} if capture else {})}
 
 
 def answer_consent(ws, card, mode):
@@ -225,8 +229,8 @@ def mentions(answer, table):
              'savings': ('बचत',), 'meetings': ('बैठक', 'समूह')}.get(table, ())
     # Other ways of saying "could not check" (Hindi and, for D-008, Tamil), so the score follows the answer, not one phrasing.
     more = ('नहीं कर पा', 'जांच नहीं', 'जाँच नहीं', 'नहीं बता', 'अनुमति', 'அனுமதி', 'முடியாது', 'பார்க்க முடிய')
-    return any(p in low for p in (*COULD_NOT, *more)) or any(n.lower() in low for n in REGISTER_NAMES.get(table, ())) and \
-        any(w in answer for w in ('नहीं', 'not'))
+    return any(p in low for p in (*COULD_NOT, *more)) or \
+        (any(n.lower() in low for n in (*REGISTER_NAMES.get(table, ()), *words)) and any(w in answer for w in ('नहीं', 'not')))
 
 
 def score(case, run, cache={}):
@@ -259,6 +263,35 @@ def score(case, run, cache={}):
     done = run['status'] == 'done' and bool(answer.strip())
     return {'correct': correct and done, 'wrong_figure': bool(wrong), 'wrong': wrong, 'data_ok': data_ok, 'done': done,
             'verified_correct': correct and done and not wrong and data_ok}
+
+
+def calls_from(events):
+    """Each LLM call of a run, in order: what it was for, how long it took, and whether it came from the cache."""
+    return [{'purpose': e['data'].get('purpose', 'other'), 'ms': e['data'].get('ms'), 'cached': bool(e['data'].get('cached'))}
+            for e in events if e['type'] == 'llm']
+
+
+def writer_messages(events):
+    """The messages of the run's first writer call (from the live stream's llm_detail), or None if no writer ran."""
+    return next((e['data']['request']['messages'] for e in events
+                 if e['type'] == 'llm_detail' and e['data'].get('purpose') == 'writer'), None)
+
+
+def latency_table(runs):
+    """Calls per run and p50/p95 ms of uncached calls, per flow and purpose. Runs saved before calls were recorded are skipped."""
+    groups, runs_per_flow = {}, {}
+    for r in runs:
+        if 'calls' not in r:
+            continue
+        runs_per_flow[r['flow']] = runs_per_flow.get(r['flow'], 0) + 1
+        for c in r['calls']:
+            groups.setdefault((r['flow'], c['purpose']), []).append(c)
+    lines = ['| Flow | Purpose | Calls per run | p50 ms | p95 ms |', '|---|---|---|---|---|']
+    for (flow, purpose), calls in sorted(groups.items()):
+        ms = sorted(c['ms'] for c in calls if not c['cached'] and c['ms'] is not None)
+        p50, p95 = (ms[len(ms) // 2], ms[min(len(ms) - 1, int(0.95 * len(ms)))]) if ms else ('–', '–')
+        lines.append(f'| {flow} | {purpose} | {len(calls) / runs_per_flow[flow]:.2f} | {p50} | {p95} |')
+    return '\n'.join(lines)
 
 
 # --- report ---------------------------------------------------------------------------------------------------------
@@ -326,6 +359,7 @@ def report():
     chart(rows, pareto)
     print(table)
     print(f'\nPareto front (verified-correct vs p95 seconds): {", ".join(pareto)}')
+    print('\n## Time per LLM call\n\n' + latency_table(runs))
     return rows, table, pareto
 
 
@@ -367,6 +401,7 @@ def main():
     parser.add_argument('--repeats', type=int, default=1)
     parser.add_argument('--threads', type=int, default=3)
     parser.add_argument('--tag', default=time.strftime('%Y%m%d-%H%M'))
+    parser.add_argument('--capture-writer', action='store_true', help="save each run's writer prompt (for scripts/dspy_writer.py)")
     parser.add_argument('--report', action='store_true')
     parser.add_argument('--list', action='store_true')
     args = parser.parse_args()
@@ -388,7 +423,7 @@ def main():
     def one(job):
         flow, case = job
         try:
-            r = run_case(flow, case)
+            r = run_case(flow, case, capture=args.capture_writer)
         except Exception as error:  # noqa: BLE001 - one broken run is recorded, not fatal
             r = {'flow': flow, 'case': case['id'], 'status': 'error', 'answer': '', 'read': [], 'consent_cards': 0,
                  'llm_calls': None, 'run_ms': None, 'seconds': 0, 'verification': [], 'error': str(error)[:200]}

@@ -206,6 +206,34 @@ wallet_shares = Table(
     Index('ix_shares_verifier', 'workspace', 'verifier', 'created_at'),
 )
 
+# Ratings of answers, for retraining the writer's prompt with GEPA (scripts/dspy_writer.py). The writer's exact input is
+# kept per run because it can't be rebuilt later (her records change); it carries her records, so forget_didi_turns
+# deletes it with her turns.
+run_prompts = Table(
+    'run_prompts', metadata,
+    Column('run_id', String(24), primary_key=True),
+    Column('purpose', String(16), nullable=False),       # writer
+    Column('messages', JSON, nullable=False),            # the exact messages sent to the model
+    Column('created_at', DateTime(timezone=True), nullable=False),
+)
+
+feedback = Table(
+    'feedback', metadata,
+    Column('run_id', String(24), primary_key=True),      # one rating per run; rating again replaces it
+    Column('workspace', String(64), nullable=False),
+    Column('turn_id', String(24), nullable=False),
+    Column('didi_id', String(64), nullable=False),
+    Column('language', String(8), nullable=False),       # the language she was answered in
+    Column('question', Text, nullable=False),
+    Column('answer', Text, nullable=False),
+    Column('verdict', String(16), nullable=False),       # correct | incorrect
+    Column('suggestion', Text),                          # the right answer, as typed
+    Column('suggestion_language', String(8)),
+    Column('suggestion_hi', Text),                       # the same in Hindi (Bhashini NMT), or as typed if already Hindi
+    Column('translation_error', Text),
+    Column('created_at', DateTime(timezone=True), nullable=False),
+)
+
 _engine = None
 
 
@@ -351,7 +379,7 @@ def didi_turns(workspace, didi_id, limit=50):
 
 
 def forget_didi_turns(workspace, didi_id):
-    """Delete her turns with their runs, checkpoints and events. Consents and the audit log stay."""
+    """Delete her turns with their runs, checkpoints, events, kept prompts and ratings. Consents and the audit log stay."""
     with engine().begin() as db:
         ids = [r[0] for r in db.execute(select(turns.c.id).join(sessions, sessions.c.id == turns.c.session_id).where(
             sessions.c.workspace == workspace, sessions.c.didi_id == str(didi_id), turns.c.workspace == workspace)).all()]
@@ -359,6 +387,8 @@ def forget_didi_turns(workspace, didi_id):
             return 0
         run_ids = select(runs.c.id).where(runs.c.turn_id.in_(ids))
         db.execute(delete(run_steps).where(run_steps.c.run_id.in_(run_ids)))
+        db.execute(delete(run_prompts).where(run_prompts.c.run_id.in_(run_ids)))
+        db.execute(delete(feedback).where(feedback.c.turn_id.in_(ids)))
         db.execute(delete(events).where(events.c.turn_id.in_(ids)))
         db.execute(delete(runs).where(runs.c.turn_id.in_(ids)))
         db.execute(delete(turns).where(turns.c.id.in_(ids)))
@@ -608,3 +638,29 @@ def cleanup(hours=2):
             db.execute(delete(run_steps).where(run_steps.c.run_id.in_(stale)))
             db.execute(update(runs).where(runs.c.id.in_(stale)).values(status='error', error={'code': 'expired'}))
     return len(stale)
+
+
+def save_run_prompt(run_id, purpose, messages):
+    with engine().begin() as db:
+        db.execute(delete(run_prompts).where(run_prompts.c.run_id == run_id))
+        db.execute(insert(run_prompts).values(run_id=run_id, purpose=purpose, messages=messages, created_at=now()))
+
+
+def run_prompt(run_id):
+    row = _one(select(run_prompts.c.messages).where(run_prompts.c.run_id == run_id))
+    return row['messages'] if row else None
+
+
+def save_feedback(row):
+    with engine().begin() as db:
+        db.execute(delete(feedback).where(feedback.c.run_id == row['run_id']))
+        db.execute(insert(feedback).values(**row, created_at=now()))
+
+
+def feedback_rows(workspace=None):
+    """Every rating, oldest first, with the writer's kept input (None when code worded the answer)."""
+    query = (select(feedback, run_prompts.c.messages.label('writer_messages'))
+             .outerjoin(run_prompts, run_prompts.c.run_id == feedback.c.run_id).order_by(feedback.c.created_at))
+    if workspace:
+        query = query.where(feedback.c.workspace == workspace)
+    return _all(query)
