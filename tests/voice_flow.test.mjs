@@ -7,7 +7,7 @@ const voice = chat.slice(chat.indexOf("// One tap starts"), chat.indexOf('// ---
 const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => { resolve=a; reject=b; }); return {promise, resolve, reject}; };
 const tick = async () => { for (let i=0;i<12;i++) await Promise.resolve(); };
 function harness() {
-    const recordings = [], timers = new Map(), intervals = new Map(), statuses = [], sent = [], consents = [];
+    const recordings = [], timers = new Map(), intervals = new Map(), statuses = [], asked = [], sent = [], consents = [];
     let click, id=0;
     const state = {session:{}, didi:{language:'hi'}, t:{}, mic:'idle', voiceActive:false, voiceEpoch:0, speechEpoch:0};
     const mic = {addEventListener:(_,f)=>click=f, setAttribute(){}, classList:{toggle(){}}};
@@ -16,12 +16,12 @@ function harness() {
         async transcribe() { return 'question'; }, async speak(){}, stop(){}
     };
     const context=vm.createContext({state,bhashini,els:{mic,'mic-label':{},text:{},'text-form':{querySelector:()=>({})}},
-        setStatus:s=>statuses.push(s), traceAdd(){}, toast(){}, window:{addEventListener(){}}, document:{addEventListener(){}},
+        setStatus:s=>statuses.push(s), traceAdd(){}, requestAccessCode(){ asked.push(1); }, toast(){}, window:{addEventListener(){}}, document:{addEventListener(){}},
         setTimeout:f=>{timers.set(++id,f);return id;}, clearTimeout:i=>timers.delete(i),
         setInterval:f=>{intervals.set(++id,f);return id;}, clearInterval:i=>intervals.delete(i),
         send:async text=>{sent.push(text);}, answerInWords:async text=>{consents.push(text);}});
     vm.runInContext(voice,context);
-    return {state,bhashini,recordings,sent,consents,intervals,statuses,click:()=>click(),run:code=>vm.runInContext(code,context),
+    return {state,bhashini,recordings,sent,consents,intervals,statuses,asked,click:()=>click(),run:code=>vm.runInContext(code,context),
         flush:async()=>{const fs=[...timers.values()];timers.clear();for(const f of fs) f();await tick();},tick};
 }
 test('one tap captures successive utterances without another click', async()=>{
@@ -120,4 +120,11 @@ test('a mic that cannot open says why, in a toast as well as the status line', a
     const h=harness(); h.state.t={micUnsupported:'unsupported'}; h.run('globalThis.navigator={}');
     h.bhashini.startRecording=async()=>{throw new TypeError('no mediaDevices');}; h.click(); await tick(); await h.flush();
     assert.ok(h.statuses.includes('unsupported'));
+});
+
+test('speech-to-text rejected for the access code asks for the code', async()=>{
+    const h=harness(); h.click(); await tick();
+    h.bhashini.transcribe=async()=>{const e=new Error('Enter the access code'); e.status=401; throw e;};
+    h.recordings[0].finish('wav'); await tick(); await h.flush();
+    assert.equal(h.asked.length,1); assert.equal(h.state.voiceActive,false);
 });

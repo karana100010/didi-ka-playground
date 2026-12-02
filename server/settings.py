@@ -28,7 +28,8 @@ def _load_dotenv(path):
 _load_dotenv(ROOT / '.env')
 
 HOSTED = bool(os.environ.get('VERCEL'))
-ACCESS_CODE = os.environ.get('PLAYGROUND_ACCESS_CODE') or os.environ.get('BHASHINI_ACCESS_CODE', '')
+# Stripped like the browser strips what she types: a pasted newline/space in the variable otherwise locks everyone out.
+ACCESS_CODE = (os.environ.get('PLAYGROUND_ACCESS_CODE') or os.environ.get('BHASHINI_ACCESS_CODE', '')).strip()
 # Neon through the Vercel Marketplace sets DATABASE_URL (and POSTGRES_URL on older integrations).
 DATABASE_URL = os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL', '')
 # Neon also sets these on Vercel. libpq would use them to complete any other connection (a linked source) with the core

@@ -869,6 +869,7 @@ async function startMic() {
         setStatus(message);
         if (recordingFailed) toast(message, 8000);  // the button snaps back at once, so say why where she will see it
         traceAdd(recordingFailed ? 'mic' : 'asr', `${error.name}: ${error.message}`, 'e');
+        if (error.status === 401) requestAccessCode();  // a rejected access code, not her voice: ask for the code
     } finally {
         clearInterval(partials);
         if (epoch === state.voiceEpoch) resumeListening();
