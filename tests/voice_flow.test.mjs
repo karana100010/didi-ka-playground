@@ -105,3 +105,19 @@ test('while she speaks, partial text shows; the timer stops when the utterance e
     h.recordings[0].finish('wav'); await tick();
     assert.equal(h.intervals.size,0); assert.deepEqual(h.sent,['question']);
 });
+test('a mic that cannot open says why, in a toast as well as the status line', async()=>{
+    const toasts=[];
+    for (const [name, key] of [['NotAllowedError','micDenied'],['NotFoundError','micMissing']]) {
+        const h=harness(); h.state.t={micDenied:'denied',micMissing:'missing',micUnsupported:'unsupported'};
+        h.run('globalThis.navigator={mediaDevices:{getUserMedia(){}}}; toast=(m)=>__toasts.push(m)');
+        h.run(`__toasts=[]`); h.bhashini.startRecording=async()=>{const e=new Error('x'); e.name=name; throw e;};
+        h.click(); await tick(); await h.flush();
+        assert.equal(h.state.voiceActive,false);
+        assert.ok(h.statuses.includes(h.state.t[key]), `${name} -> ${key}`);
+        toasts.push(...h.run('__toasts'));
+    }
+    assert.deepEqual(toasts,['denied','missing']);
+    const h=harness(); h.state.t={micUnsupported:'unsupported'}; h.run('globalThis.navigator={}');
+    h.bhashini.startRecording=async()=>{throw new TypeError('no mediaDevices');}; h.click(); await tick(); await h.flush();
+    assert.ok(h.statuses.includes('unsupported'));
+});

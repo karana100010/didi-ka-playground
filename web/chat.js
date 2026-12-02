@@ -9,7 +9,7 @@ const TEXT = {
     hi: {
         audioFailed: 'आवाज़ नहीं चल पाई। जवाब पढ़िए या सुनें दबाइए।', speak: 'बात शुरू करें', stop: 'रोकें', listening: 'सुन रहे हैं… बोलिए', transcribing: 'समझ रहे हैं…', thinking: 'जवाब तैयार हो रहा है…', speaking: 'जवाब सुनिए… माइक रुका हुआ है',
         placeholder: 'या यहाँ लिखिए…', listen: '▶ सुनें', spoke: 'बोला गया', typed: 'लिखा गया', again: 'फिर से बोलें',
-        nothing: 'कुछ सुनाई नहीं दिया। फिर से बोलिए।', micDenied: 'माइक चालू नहीं हो पाया। ब्राउज़र में माइक की अनुमति दीजिए।',
+        nothing: 'कुछ सुनाई नहीं दिया। फिर से बोलिए।', micDenied: 'माइक चालू नहीं हो पाया। ब्राउज़र में माइक की अनुमति दीजिए।', micMissing: 'कोई माइक नहीं मिला। माइक लगाइए या दूसरा फ़ोन आज़माइए।', micUnsupported: 'इस ब्राउज़र में माइक नहीं चलता। लिंक Chrome में खोलिए।',
         asrFailed: 'आवाज़ समझ नहीं आई। फिर से बोलिए या लिखिए।', error: 'माफ़ कीजिए, अभी जवाब नहीं मिल पाया। फिर से कोशिश कीजिए।',
         greet: name => `नमस्ते ${name} जी! अपना सवाल बोलिए या लिखिए।`, steps: n => `यह जवाब कैसे बना · ${n} कदम`,
         consentTitle: 'अनुमति चाहिए', yes: 'हाँ', no: 'नहीं', some: 'कुछ ही दिखाइए', showThese: 'ये दिखाइए', confirm: 'हाँ, सही है',
@@ -26,7 +26,7 @@ const TEXT = {
     ta: {
         audioFailed: 'ஒலி இயங்கவில்லை. பதிலைப் படியுங்கள் அல்லது கேளுங்கள் என்பதை அழுத்துங்கள்.', speak: 'பேசத் தொடங்குங்கள்', stop: 'நிறுத்து', listening: 'கேட்கிறோம்… பேசுங்கள்', transcribing: 'புரிந்துகொள்கிறோம்…', thinking: 'பதில் தயாராகிறது…', speaking: 'பதிலைக் கேளுங்கள்… மைக் இடைநிறுத்தப்பட்டுள்ளது',
         placeholder: 'அல்லது இங்கே எழுதுங்கள்…', listen: '▶ கேளுங்கள்', spoke: 'பேசியது', typed: 'எழுதியது', again: 'மீண்டும் பேசுங்கள்',
-        nothing: 'எதுவும் கேட்கவில்லை. மீண்டும் பேசுங்கள்.', micDenied: 'மைக் இயங்கவில்லை. உலாவியில் மைக் அனுமதி கொடுங்கள்.',
+        nothing: 'எதுவும் கேட்கவில்லை. மீண்டும் பேசுங்கள்.', micDenied: 'மைக் இயங்கவில்லை. உலாவியில் மைக் அனுமதி கொடுங்கள்.', micMissing: 'மைக் கிடைக்கவில்லை. மைக்கை இணைக்கவும் அல்லது வேறு தொலைபேசியை முயலவும்.', micUnsupported: 'இந்த உலாவியில் மைக் இயங்காது. இணைப்பை Chrome-இல் திறக்கவும்.',
         asrFailed: 'குரல் புரியவில்லை. மீண்டும் பேசுங்கள் அல்லது எழுதுங்கள்.', error: 'மன்னிக்கவும், இப்போது பதில் கிடைக்கவில்லை. மீண்டும் முயலுங்கள்.',
         greet: name => `வணக்கம் ${name}! உங்கள் கேள்வியைப் பேசுங்கள் அல்லது எழுதுங்கள்.`, steps: n => `இந்தப் பதில் எப்படி உருவானது · ${n} படிகள்`,
         consentTitle: 'அனுமதி தேவை', yes: 'ஆம்', no: 'இல்லை', some: 'சிலவற்றை மட்டும்', showThese: 'இவற்றைக் காட்டுங்கள்',
@@ -43,7 +43,7 @@ const TEXT = {
     en: {
         audioFailed: 'Audio could not play. Read the reply or tap Listen.', speak: 'Start conversation', stop: 'Stop', listening: 'Listening… speak now', transcribing: 'Understanding…', thinking: 'Preparing the answer…', speaking: 'Listen to the reply… microphone paused',
         placeholder: 'Or type here…', listen: '▶ Listen', spoke: 'spoken', typed: 'typed', again: 'Speak again',
-        nothing: 'Nothing was heard. Please speak again.', micDenied: 'The microphone did not start. Allow it in the browser.',
+        nothing: 'Nothing was heard. Please speak again.', micDenied: 'The microphone did not start. Allow it in the browser.', micMissing: 'No microphone was found. Connect one or try another phone.', micUnsupported: 'This browser cannot use the microphone. Open the link in Chrome.',
         asrFailed: 'Could not understand the voice. Speak again or type.', error: 'Sorry, no answer right now. Please try again.',
         greet: name => `Hello ${name}! Ask your question by voice or text.`, steps: n => `How this answer was made · ${n} steps`,
         consentTitle: 'Permission needed', yes: 'Yes', no: 'No', some: 'Only some', showThese: 'Show these', confirm: 'Yes, that is right',
@@ -865,12 +865,21 @@ async function startMic() {
         if (epoch !== state.voiceEpoch) return;
         const recordingFailed = !recorder;
         endVoice(); // explicit retry on device/network failure; never loop on a denied mic
-        setStatus(recordingFailed ? state.t.micDenied : state.t.asrFailed);
-        traceAdd(recordingFailed ? 'mic' : 'asr', error.message, 'e');
+        const message = recordingFailed ? micError(error) : state.t.asrFailed;
+        setStatus(message);
+        if (recordingFailed) toast(message, 8000);  // the button snaps back at once, so say why where she will see it
+        traceAdd(recordingFailed ? 'mic' : 'asr', `${error.name}: ${error.message}`, 'e');
     } finally {
         clearInterval(partials);
         if (epoch === state.voiceEpoch) resumeListening();
     }
+}
+
+// Why the mic did not open, in words she can act on.
+function micError(error) {
+    if (!globalThis.navigator?.mediaDevices?.getUserMedia) return state.t.micUnsupported;  // in-app browsers, plain http
+    if (['NotFoundError', 'OverconstrainedError', 'NotReadableError'].includes(error?.name)) return state.t.micMissing;
+    return state.t.micDenied;
 }
 
 /** Text as the speech engine should get it: "!" is read out or makes TTS stumble, so it becomes a plain stop. */
