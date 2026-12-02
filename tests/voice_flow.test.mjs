@@ -12,7 +12,7 @@ function harness() {
     const state = {session:{}, didi:{language:'hi'}, t:{}, mic:'idle', voiceActive:false, voiceEpoch:0, speechEpoch:0};
     const mic = {addEventListener:(_,f)=>click=f, setAttribute(){}, classList:{toggle(){}}};
     const bhashini = {
-        async startRecording() { const d=deferred(); const r={done:d.promise, cancel:()=>{r.cancelled=true; d.resolve(null);}, finish:d.resolve}; recordings.push(r); return r; },
+        async startRecording() { const d=deferred(); const r={done:d.promise, cancel:()=>{r.cancelled=true; d.resolve(null);}, stop:()=>{r.stopped=true; d.resolve('wav'); return d.promise;}, finish:d.resolve}; recordings.push(r); return r; },
         async transcribe() { return 'question'; }, async speak(){}, stop(){}
     };
     const context=vm.createContext({state,bhashini,els:{mic,'mic-label':{},text:{},'text-form':{querySelector:()=>({})}},
@@ -24,10 +24,11 @@ function harness() {
     return {state,bhashini,recordings,sent,consents,intervals,statuses,asked,click:()=>click(),run:code=>vm.runInContext(code,context),
         flush:async()=>{const fs=[...timers.values()];timers.clear();for(const f of fs) f();await tick();},tick};
 }
-test('one tap captures successive utterances without another click', async()=>{
+test('after a question is sent the mic stays off until she taps again', async()=>{
     const h=harness(); h.click(); await tick();
     h.recordings[0].finish('wav'); await tick(); assert.deepEqual(h.sent,['question']);
-    await h.flush(); assert.equal(h.recordings.length,2); assert.equal(h.state.mic,'listening');
+    await h.flush(); assert.equal(h.recordings.length,1); assert.equal(h.state.voiceActive,false); assert.equal(h.state.mic,'idle');
+    h.click(); await tick(); assert.equal(h.recordings.length,2); assert.equal(h.state.mic,'listening');
 });
 test('speech cancels capture, then resumes after playback',async()=>{
     const h=harness();h.click();await tick(); const playback=deferred(); h.bhashini.speak=()=>playback.promise;
@@ -35,15 +36,15 @@ test('speech cancels capture, then resumes after playback',async()=>{
     await h.flush();assert.equal(h.recordings.length,1);assert.equal(h.state.mic,'speaking');
     playback.resolve();await speaking;await h.flush();assert.equal(h.recordings.length,2);assert.equal(h.sent.length,0);
 });
-test('stop while ASR is pending discards its late transcript',async()=>{
+test('a tap while her question is being transcribed does nothing; the question still goes',async()=>{
     const h=harness(), asr=deferred();h.bhashini.transcribe=()=>asr.promise;
     h.click();await tick();h.recordings[0].finish('wav');await tick();h.click();asr.resolve('late');await tick();await h.flush();
-    assert.equal(h.sent.length,0);assert.equal(h.state.voiceActive,false);assert.equal(h.recordings.length,1);
+    assert.deepEqual(h.sent,['late']);assert.equal(h.state.voiceActive,false);assert.equal(h.recordings.length,1);
 });
-test('silent recording rearms without sending audio for transcription',async()=>{
+test('an empty recording sends nothing and leaves the mic off',async()=>{
     const h=harness();let calls=0;h.bhashini.transcribe=async()=>{calls++;return '';};
     h.click();await tick();h.recordings[0].finish(null);await tick();await h.flush();
-    assert.equal(calls,0);assert.equal(h.recordings.length,2);
+    assert.equal(calls,0);assert.equal(h.recordings.length,1);assert.equal(h.state.voiceActive,false);
 });
 test('pending consent receives voice words even while the turn is busy',async()=>{
     const h=harness();h.state.pending={};h.state.busy=true;h.click();await tick();h.recordings[0].finish('wav');await tick();
@@ -90,11 +91,11 @@ test('bho and hne speakers are transcribed with the Hindi model; ta stays ta', a
         assert.deepEqual(langs,[want]);
     }
 });
-test('the mic stays open between utterances and is released only when the conversation ends', async()=>{
+test('the mic is released once her question is recorded', async()=>{
     const h=harness(); let released=0; h.bhashini.releaseMic=()=>released++;
-    h.click(); await tick(); h.recordings[0].finish('wav'); await tick(); await h.flush();
-    assert.equal(released,0);
-    h.click(); assert.equal(released,1); assert.equal(h.state.voiceActive,false);
+    h.click(); await tick(); assert.equal(released,0);
+    h.recordings[0].finish('wav'); await tick(); await h.flush();
+    assert.ok(released>=1); assert.equal(h.state.voiceActive,false);
 });
 test('while she speaks, partial text shows; the timer stops when the utterance ends', async()=>{
     const h=harness(); h.click(); await tick();
@@ -127,4 +128,13 @@ test('speech-to-text rejected for the access code asks for the code', async()=>{
     h.bhashini.transcribe=async()=>{const e=new Error('Enter the access code'); e.status=401; throw e;};
     h.recordings[0].finish('wav'); await tick(); await h.flush();
     assert.equal(h.asked.length,1); assert.equal(h.state.voiceActive,false);
+});
+
+test('tapping while listening sends what she said to ASR, then leaves the mic off', async()=>{
+    const h=harness(); let released=0; h.bhashini.releaseMic=()=>released++;
+    h.click(); await tick(); assert.equal(h.state.mic,'listening');
+    h.click(); await tick(); await h.flush();
+    assert.equal(h.recordings[0].stopped,true); assert.notEqual(h.recordings[0].cancelled,true);
+    assert.deepEqual(h.sent,['question']);
+    assert.equal(h.state.voiceActive,false); assert.equal(h.recordings.length,1); assert.ok(released>=1);
 });

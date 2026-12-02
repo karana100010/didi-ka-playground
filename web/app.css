@@ -565,3 +565,7 @@ textarea{min-height:auto;line-height:1.5}
   dialog{padding:20px}
 }
 @media print{.top,.composer,.panel{display:none!important}body{background:#fff}}
+/* recording: the mic button sends what she said */
+.mic .icon-send{display:none}
+.mic.listening .icon-stop{display:none}
+.mic.listening .icon-send{display:block}

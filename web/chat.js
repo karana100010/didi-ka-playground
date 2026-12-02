@@ -7,13 +7,13 @@ import * as apiModule from '/api.js';
 // What the didi sees and hears, per language. The operator panel stays in English.
 const TEXT = {
     hi: {
-        audioFailed: 'आवाज़ नहीं चल पाई। जवाब पढ़िए या सुनें दबाइए।', speak: 'बात शुरू करें', stop: 'रोकें', listening: 'सुन रहे हैं… बोलिए', transcribing: 'समझ रहे हैं…', thinking: 'जवाब तैयार हो रहा है…', speaking: 'जवाब सुनिए… माइक रुका हुआ है',
+        audioFailed: 'आवाज़ नहीं चल पाई। जवाब पढ़िए या सुनें दबाइए।', speak: 'बात शुरू करें', stop: 'रोकें', send: 'भेजें', listening: 'सुन रहे हैं… बोलिए, फिर भेजें दबाइए', transcribing: 'समझ रहे हैं…', thinking: 'जवाब तैयार हो रहा है…', speaking: 'जवाब सुनिए… माइक रुका हुआ है',
         placeholder: 'या यहाँ लिखिए…', listen: '▶ सुनें', spoke: 'बोला गया', typed: 'लिखा गया', again: 'फिर से बोलें',
         nothing: 'कुछ सुनाई नहीं दिया। फिर से बोलिए।', micDenied: 'माइक चालू नहीं हो पाया। ब्राउज़र में माइक की अनुमति दीजिए।', micMissing: 'कोई माइक नहीं मिला। माइक लगाइए या दूसरा फ़ोन आज़माइए।', micUnsupported: 'इस ब्राउज़र में माइक नहीं चलता। लिंक Chrome में खोलिए।',
         asrFailed: 'आवाज़ समझ नहीं आई। फिर से बोलिए या लिखिए।', error: 'माफ़ कीजिए, अभी जवाब नहीं मिल पाया। फिर से कोशिश कीजिए।',
         greet: name => `नमस्ते ${name} जी! अपना सवाल बोलिए या लिखिए।`, steps: n => `यह जवाब कैसे बना · ${n} कदम`,
         consentTitle: 'अनुमति चाहिए', yes: 'हाँ', no: 'नहीं', some: 'कुछ ही दिखाइए', showThese: 'ये दिखाइए', confirm: 'हाँ, सही है',
-        reject: 'नहीं', orSpeak: 'बात चालू है तो अपने शब्दों में बोलिए; वरना माइक दबाइए', speakNow: 'सुन रहे हैं… हाँ या नहीं, अपने शब्दों में बोलिए',
+        reject: 'नहीं', orSpeak: 'बात चालू है तो अपने शब्दों में बोलिए; वरना माइक दबाइए', speakNow: 'सुन रहे हैं… हाँ या नहीं, अपने शब्दों में बोलिए, फिर भेजें दबाइए',
         tapToAnswer: 'जवाब देने के लिए माइक दबाइए', why: 'किसलिए:', pickSome: 'जो दिखाना है, उसे चुनिए:',
         stepAsked: 'आपकी अनुमति माँगी', stepGranted: id => `आपकी अनुमति ली (${id})`, stepDenied: 'आपने अनुमति नहीं दी',
         stepSkipped: 'पहले मना की गई जानकारी नहीं माँगी', stepRead: r => `${r} से जानकारी देखी`, stepBlocked: 'एक रजिस्टर नहीं देख पाए',
@@ -24,14 +24,14 @@ const TEXT = {
         sendRating: 'भेजें', rated: 'धन्यवाद, आपकी राय सहेज ली गई।', ratedHi: 'हिंदी में:',
     },
     ta: {
-        audioFailed: 'ஒலி இயங்கவில்லை. பதிலைப் படியுங்கள் அல்லது கேளுங்கள் என்பதை அழுத்துங்கள்.', speak: 'பேசத் தொடங்குங்கள்', stop: 'நிறுத்து', listening: 'கேட்கிறோம்… பேசுங்கள்', transcribing: 'புரிந்துகொள்கிறோம்…', thinking: 'பதில் தயாராகிறது…', speaking: 'பதிலைக் கேளுங்கள்… மைக் இடைநிறுத்தப்பட்டுள்ளது',
+        audioFailed: 'ஒலி இயங்கவில்லை. பதிலைப் படியுங்கள் அல்லது கேளுங்கள் என்பதை அழுத்துங்கள்.', speak: 'பேசத் தொடங்குங்கள்', stop: 'நிறுத்து', send: 'அனுப்பு', listening: 'கேட்கிறோம்… பேசி, பிறகு அனுப்பு அழுத்துங்கள்', transcribing: 'புரிந்துகொள்கிறோம்…', thinking: 'பதில் தயாராகிறது…', speaking: 'பதிலைக் கேளுங்கள்… மைக் இடைநிறுத்தப்பட்டுள்ளது',
         placeholder: 'அல்லது இங்கே எழுதுங்கள்…', listen: '▶ கேளுங்கள்', spoke: 'பேசியது', typed: 'எழுதியது', again: 'மீண்டும் பேசுங்கள்',
         nothing: 'எதுவும் கேட்கவில்லை. மீண்டும் பேசுங்கள்.', micDenied: 'மைக் இயங்கவில்லை. உலாவியில் மைக் அனுமதி கொடுங்கள்.', micMissing: 'மைக் கிடைக்கவில்லை. மைக்கை இணைக்கவும் அல்லது வேறு தொலைபேசியை முயலவும்.', micUnsupported: 'இந்த உலாவியில் மைக் இயங்காது. இணைப்பை Chrome-இல் திறக்கவும்.',
         asrFailed: 'குரல் புரியவில்லை. மீண்டும் பேசுங்கள் அல்லது எழுதுங்கள்.', error: 'மன்னிக்கவும், இப்போது பதில் கிடைக்கவில்லை. மீண்டும் முயலுங்கள்.',
         greet: name => `வணக்கம் ${name}! உங்கள் கேள்வியைப் பேசுங்கள் அல்லது எழுதுங்கள்.`, steps: n => `இந்தப் பதில் எப்படி உருவானது · ${n} படிகள்`,
         consentTitle: 'அனுமதி தேவை', yes: 'ஆம்', no: 'இல்லை', some: 'சிலவற்றை மட்டும்', showThese: 'இவற்றைக் காட்டுங்கள்',
         confirm: 'ஆம், சரி', reject: 'இல்லை', orSpeak: 'அல்லது மைக்கை அழுத்தி உங்கள் வார்த்தைகளில் சொல்லுங்கள்', why: 'எதற்காக:',
-        speakNow: 'கேட்கிறோம்… உங்கள் வார்த்தைகளில் பதில் சொல்லுங்கள்', tapToAnswer: 'பதில் சொல்ல மைக்கை அழுத்துங்கள்',
+        speakNow: 'கேட்கிறோம்… உங்கள் வார்த்தைகளில் பதில் சொல்லி, அனுப்பு அழுத்துங்கள்', tapToAnswer: 'பதில் சொல்ல மைக்கை அழுத்துங்கள்',
         pickSome: 'காட்ட வேண்டியதைத் தேர்ந்தெடுங்கள்:', stepAsked: 'உங்கள் அனுமதி கேட்கப்பட்டது', stepGranted: id => `உங்கள் அனுமதி பெறப்பட்டது (${id})`,
         stepDenied: 'நீங்கள் அனுமதி தரவில்லை', stepSkipped: 'முன்பு மறுத்த தகவல் கேட்கப்படவில்லை', stepRead: r => `${r} பார்க்கப்பட்டது`,
         stepBlocked: 'ஒரு பதிவேட்டைப் பார்க்க முடியவில்லை', stepCalc: 'கணக்கிடப்பட்டது', stepScheme: 'திட்டத் தகவல் பார்க்கப்பட்டது',
@@ -41,13 +41,13 @@ const TEXT = {
         sendRating: 'அனுப்பு', rated: 'நன்றி, உங்கள் கருத்து சேமிக்கப்பட்டது.', ratedHi: 'இந்தியில்:',
     },
     en: {
-        audioFailed: 'Audio could not play. Read the reply or tap Listen.', speak: 'Start conversation', stop: 'Stop', listening: 'Listening… speak now', transcribing: 'Understanding…', thinking: 'Preparing the answer…', speaking: 'Listen to the reply… microphone paused',
+        audioFailed: 'Audio could not play. Read the reply or tap Listen.', speak: 'Start conversation', stop: 'Stop', send: 'Send', listening: 'Listening… speak, then press Send', transcribing: 'Understanding…', thinking: 'Preparing the answer…', speaking: 'Listen to the reply… microphone paused',
         placeholder: 'Or type here…', listen: '▶ Listen', spoke: 'spoken', typed: 'typed', again: 'Speak again',
         nothing: 'Nothing was heard. Please speak again.', micDenied: 'The microphone did not start. Allow it in the browser.', micMissing: 'No microphone was found. Connect one or try another phone.', micUnsupported: 'This browser cannot use the microphone. Open the link in Chrome.',
         asrFailed: 'Could not understand the voice. Speak again or type.', error: 'Sorry, no answer right now. Please try again.',
         greet: name => `Hello ${name}! Ask your question by voice or text.`, steps: n => `How this answer was made · ${n} steps`,
         consentTitle: 'Permission needed', yes: 'Yes', no: 'No', some: 'Only some', showThese: 'Show these', confirm: 'Yes, that is right',
-        reject: 'No', orSpeak: 'Or press the mic and answer in your own words', speakNow: 'Listening… answer in your own words',
+        reject: 'No', orSpeak: 'Or press the mic and answer in your own words', speakNow: 'Listening… answer in your own words, then press Send',
         tapToAnswer: 'Press the mic to answer', why: 'Why:', pickSome: 'Choose what may be seen:',
         stepAsked: 'Asked for your permission', stepGranted: id => `Took your permission (${id})`, stepDenied: 'You did not give permission',
         stepSkipped: 'Did not ask again for what you refused', stepRead: r => `Looked at your ${r}`, stepBlocked: 'Could not read one register',
@@ -766,9 +766,11 @@ async function withdraw(id) {
 
 // --- voice ---------------------------------------------------------------------------------
 
-// One tap starts a conversation; another ends it, even while waiting for ASR/TTS.
+// One tap starts recording; the next tap sends it. A tap while the mic is still opening cancels.
 els.mic.addEventListener('click', () => {
+    if (state.voiceActive && state.mic === 'listening' && state.recorder) { finishUtterance(); return; }
     if (state.voiceActive) { endVoice(); return; }
+    if (state.mic === 'busy') return;  // still sending her last question
     state.voiceActive = true;
     stopSpeaking();
     setMic(state.mic);
@@ -782,8 +784,9 @@ function setMic(mode) {
     els.mic.disabled = !state.session && !state.join;
     els.mic.setAttribute('aria-pressed', String(state.voiceActive));
     els.mic.classList.toggle('active', state.voiceActive);
-    els.mic.setAttribute('aria-label', state.voiceActive ? state.t.stop : state.t.speak);
-    els['mic-label'].textContent = state.voiceActive ? state.t.stop : state.t.speak;
+    const label = !state.voiceActive ? state.t.speak : mode === 'listening' ? state.t.send : state.t.stop;  // recording: the tap sends
+    els.mic.setAttribute('aria-label', label);
+    els['mic-label'].textContent = label;
 }
 
 function setBusy(busy) {
@@ -798,6 +801,14 @@ function pauseListening() {
     state.recorder?.cancel();
     state.recorder = null;
     if (state.mic === 'listening' || state.mic === 'busy') setMic('idle');
+}
+
+// Tap while listening = Send: what she said goes to Bhashini ASR (HTTP). The VAD never ends a recording.
+function finishUtterance() {
+    state.voiceActive = false;
+    clearTimeout(state.resumeTimer);
+    setMic('busy');
+    state.recorder.stop();
 }
 
 function endVoice() {
@@ -826,7 +837,7 @@ async function startMic() {
     const language = ['bho', 'hne'].includes(spoken) ? 'hi' : spoken;
     let recorder, partials;
     try {
-        recorder = await bhashini.startRecording({ autoStop: true, onSpeech: () => {
+        recorder = await bhashini.startRecording({ autoStop: false, onSpeech: () => {  // only her Send tap (or the 45 s cap) ends it
             if (epoch === state.voiceEpoch) setStatus(state.t.listening);
         } });
         if (epoch !== state.voiceEpoch) { recorder.cancel(); return; }
@@ -850,6 +861,8 @@ async function startMic() {
         clearInterval(partials);
         if (epoch !== state.voiceEpoch) return;
         state.recorder = null;
+        state.voiceActive = false;  // one question per tap: the mic stays off until she taps again
+        bhashini.releaseMic?.();
         if (!wav) { setMic('idle'); resumeListening(); return; }
         setMic('busy');
         setStatus(state.t.transcribing, true);

@@ -169,11 +169,12 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
         let spoke = false;
         let closed = false;
 
-        const close = (discard = false) => {
+        // force: keep the audio even if the VAD never heard speech (she pressed stop, so she says she spoke).
+        const close = (discard = false, force = false) => {
             if (closed) return;
             closed = true;
             if (node.port.onmessage === onMessage) node.port.onmessage = null;  // stop collecting; the mic itself stays open
-            if (discard || !spoke) { finish(null); return; }
+            if (discard || (!spoke && !force)) { finish(null); return; }
             try { finish(audioBase64(encodeWav(chunks, context.sampleRate))); } catch (error) { finish(Promise.reject(error)); }
         };
 
@@ -186,12 +187,12 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
         };
         node.port.onmessage = onMessage;
 
-        // snapshot(): the speech so far as base64 WAV (for live partial text), or null before speech starts.
+        // snapshot(): the audio so far as base64 WAV (for live partial text); null until speech or 1 s of audio.
         const snapshot = () => {
-            if (!spoke || closed) return null;
+            if (closed || (!spoke && chunks.reduce((n, c) => n + c.length, 0) < context.sampleRate)) return null;
             try { return audioBase64(encodeWav(chunks, context.sampleRate)); } catch { return null; }
         };
-        return { stop: () => { close(); return done; }, cancel: () => close(true), snapshot, done };
+        return { stop: () => { close(false, true); return done; }, cancel: () => close(true), snapshot, done };
     }
 
     /** One call: click -> listen until the user stops talking -> text. */
