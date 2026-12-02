@@ -89,3 +89,9 @@ test('bho and hne speakers are transcribed with the Hindi model; ta stays ta', a
         assert.deepEqual(langs,[want]);
     }
 });
+test('the mic stays open between utterances and is released only when the conversation ends', async()=>{
+    const h=harness(); let released=0; h.bhashini.releaseMic=()=>released++;
+    h.click(); await tick(); h.recordings[0].finish('wav'); await tick(); await h.flush();
+    assert.equal(released,0);
+    h.click(); assert.equal(released,1); assert.equal(h.state.voiceActive,false);
+});

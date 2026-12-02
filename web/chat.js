@@ -803,6 +803,7 @@ function pauseListening() {
 function endVoice() {
     state.voiceActive = false;
     pauseListening();
+    bhashini.releaseMic?.();
     stopSpeaking();
     setMic('idle');
     setStatus(state.busy && !state.pending ? state.t.thinking : '');

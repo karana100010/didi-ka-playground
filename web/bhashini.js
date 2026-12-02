@@ -122,7 +122,15 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
      *   const rec = await bhashini.startRecording({ autoStop: true, onSpeech, onStop });
      *   const wavBase64 = await rec.stop();   // or wait for autoStop (end of speech)
      */
-    async function startRecording({ autoStop = true, silenceMs = 1300, maxSeconds = 45, onSpeech } = {}) {
+    // One mic stream + audio graph for the whole voice session. Re-opening it per utterance from a timer
+    // (not a tap) fails on mobile after TTS playback, so the mic went deaf after the first spoken prompt.
+    let mic = null;
+    async function openMic() {
+        if (mic?.stream.getAudioTracks().some(track => track.readyState === 'live')) {
+            if (mic.context.state !== 'running') await mic.context.resume();
+            return mic;
+        }
+        releaseMic();
         const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
         let context;
         try {
@@ -136,6 +144,24 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
         }
         const source = context.createMediaStreamSource(stream);
         const node = new AudioWorkletNode(context, 'bhashini-pcm-capture');
+        source.connect(node);
+        return (mic = { stream, context, source, node });
+    }
+
+    /** Closes the shared mic. Call when the voice session ends. */
+    function releaseMic() {
+        if (!mic) return;
+        const { stream, context, source, node } = mic;
+        mic = null;
+        node.port.onmessage = null;
+        source.disconnect();
+        node.disconnect();
+        stream.getTracks().forEach(track => track.stop());
+        context.close();
+    }
+
+    async function startRecording({ autoStop = true, silenceMs = 1300, maxSeconds = 45, onSpeech } = {}) {
+        const { context, node } = await openMic();
         const chunks = [];
         const vad = createVoiceActivityDetector(context.sampleRate, { silenceMs });
         let finish;
@@ -146,23 +172,19 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
         const close = (discard = false) => {
             if (closed) return;
             closed = true;
-            node.port.onmessage = null;
-            source.disconnect();
-            node.disconnect();
-            stream.getTracks().forEach(track => track.stop());
-            context.close();
+            if (node.port.onmessage === onMessage) node.port.onmessage = null;  // stop collecting; the mic itself stays open
             if (discard || !spoke) { finish(null); return; }
             try { finish(audioBase64(encodeWav(chunks, context.sampleRate))); } catch (error) { finish(Promise.reject(error)); }
         };
 
-        node.port.onmessage = ({ data }) => {
+        const onMessage = ({ data }) => {
             chunks.push(data);
             const state = vad.push(data);
             if (state.speech && !spoke) { spoke = true; onSpeech?.(); }
             const seconds = chunks.reduce((n, c) => n + c.length, 0) / context.sampleRate;
             if ((autoStop && (state.finished || state.empty)) || seconds >= maxSeconds) close();
         };
-        source.connect(node);
+        node.port.onmessage = onMessage;
 
         return { stop: () => { close(); return done; }, cancel: () => close(true), done };
     }
@@ -175,7 +197,7 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
     }
 
     return {
-        translate, transcribe, transcribeDetailed, speak, stop, startRecording, recordAndTranscribe,
+        translate, transcribe, transcribeDetailed, speak, stop, startRecording, releaseMic, recordAndTranscribe,
         detectAudioLanguage, speechTranslate, denoise, transliterate, detectLanguage, entities, ocr,
         saveTranscript, listTranscripts, deleteTranscript, listModels, post,
     };
