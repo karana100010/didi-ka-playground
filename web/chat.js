@@ -821,7 +821,10 @@ async function startMic() {
     clearTimeout(state.resumeTimer);
     const epoch = ++state.voiceEpoch;
     setMic('busy'); // lock before requesting permission to prevent overlapping recorders
-    let recorder;
+    // Bhojpuri/Chhattisgarhi didis are transcribed with the Hindi model; Dhruva fails bho/hne ASR (HTTP 500).
+    const spoken = state.didi.asr_language || state.didi.language || 'hi';
+    const language = ['bho', 'hne'].includes(spoken) ? 'hi' : spoken;
+    let recorder, partials;
     try {
         recorder = await bhashini.startRecording({ autoStop: true, onSpeech: () => {
             if (epoch === state.voiceEpoch) setStatus(state.t.listening);
@@ -830,15 +833,26 @@ async function startMic() {
         state.recorder = recorder;
         setMic('listening');
         setStatus(state.pending ? state.t.speakNow : state.t.listening);
+        // shortcut: live text re-transcribes the whole utterance every 1.5 s over HTTP (Vercel can't hold
+        // Bhashini's streaming socket); move to the socket.io stream if the app gets a WebSocket host.
+        let partialBusy = false;
+        partials = setInterval(async () => {
+            const snap = !partialBusy && epoch === state.voiceEpoch && recorder.snapshot?.();
+            if (!snap) return;
+            partialBusy = true;
+            try {
+                const partial = (await bhashini.transcribe(snap, language)).trim();
+                if (partial && epoch === state.voiceEpoch && state.mic === 'listening') setStatus(`… ${partial}`);
+            } catch { /* partial text is best-effort; the final transcription still runs */ }
+            partialBusy = false;
+        }, 1500);
         const wav = await recorder.done;
+        clearInterval(partials);
         if (epoch !== state.voiceEpoch) return;
         state.recorder = null;
         if (!wav) { setMic('idle'); resumeListening(); return; }
         setMic('busy');
         setStatus(state.t.transcribing, true);
-        // Bhojpuri/Chhattisgarhi didis are transcribed with the Hindi model; Dhruva fails bho/hne ASR (HTTP 500).
-        const spoken = state.didi.asr_language || state.didi.language || 'hi';
-        const language = ['bho', 'hne'].includes(spoken) ? 'hi' : spoken;
         const text = (await bhashini.transcribe(wav, language)).trim();
         if (epoch !== state.voiceEpoch) return;
         setMic('idle');
@@ -854,6 +868,7 @@ async function startMic() {
         setStatus(recordingFailed ? state.t.micDenied : state.t.asrFailed);
         traceAdd(recordingFailed ? 'mic' : 'asr', error.message, 'e');
     } finally {
+        clearInterval(partials);
         if (epoch === state.voiceEpoch) resumeListening();
     }
 }

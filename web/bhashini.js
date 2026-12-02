@@ -186,7 +186,12 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
         };
         node.port.onmessage = onMessage;
 
-        return { stop: () => { close(); return done; }, cancel: () => close(true), done };
+        // snapshot(): the speech so far as base64 WAV (for live partial text), or null before speech starts.
+        const snapshot = () => {
+            if (!spoke || closed) return null;
+            try { return audioBase64(encodeWav(chunks, context.sampleRate)); } catch { return null; }
+        };
+        return { stop: () => { close(); return done; }, cancel: () => close(true), snapshot, done };
     }
 
     /** One call: click -> listen until the user stops talking -> text. */
