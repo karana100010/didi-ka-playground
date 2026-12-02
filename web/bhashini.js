@@ -220,7 +220,8 @@ export function createVoiceActivityDetector(sampleRate, { threshold = 0.01, rati
             const duration = samples.length / sampleRate * 1000;
             elapsed += duration;
             const energy = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
-            bucketMin = Math.min(bucketMin, energy);
+            // A mic warming up sends digital silence that says nothing about the room; later, zeros are a gated quiet room.
+            if (energy > 1e-4 || elapsed > 500) bucketMin = Math.min(bucketMin, energy);
             bucketMs += duration;
             if (bucketMs >= 100) {
                 floors.push(bucketMin);
@@ -228,8 +229,8 @@ export function createVoiceActivityDetector(sampleRate, { threshold = 0.01, rati
                 bucketMin = Infinity;
                 bucketMs = 0;
             }
-            const floor = Math.min(bucketMin, ...floors);
-            if (energy >= Math.max(threshold, floor * ratio)) {
+            const floor = Math.min(bucketMin, ...floors);  // Infinity until a real mic signal arrives
+            if (energy >= (Number.isFinite(floor) ? Math.max(threshold, floor * ratio) : threshold)) {
                 voiced += duration;
                 silence = 0;
                 if (voiced >= minimumSpeechMs) detected = true;
