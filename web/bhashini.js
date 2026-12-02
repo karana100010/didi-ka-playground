@@ -126,10 +126,10 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
     // (not a tap) fails on mobile after TTS playback, so the mic went deaf after the first spoken prompt.
     let mic = null;
     async function openMic() {
-        if (mic?.stream.getAudioTracks().some(track => track.readyState === 'live')) {
-            if (mic.context.state !== 'running') await mic.context.resume();
-            return mic;
-        }
+        // Reuse only a healthy mic: TTS playback on phones can mute the track or interrupt the context
+        // while the track still says 'live', which would capture silence forever. Otherwise open afresh.
+        const track = mic?.stream.getAudioTracks()[0];
+        if (track?.readyState === 'live' && !track.muted && track.enabled && mic.context.state === 'running') return mic;
         releaseMic();
         const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
         let context;
