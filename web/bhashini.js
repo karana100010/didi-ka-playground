@@ -208,15 +208,28 @@ export function createBhashini({ baseUrl = '', workletUrl = new URL('./pcm-workl
     };
 }
 
-// Energy-based end-of-speech detection. Tune threshold for noisy rooms.
-export function createVoiceActivityDetector(sampleRate, { threshold = 0.015, minimumSpeechMs = 240, silenceMs = 1300, initialSilenceMs = 12000 } = {}) {
+// Energy-based end-of-speech detection. Speech must be `ratio` times louder than the room: the noise floor
+// is the quietest 100 ms over the last ~2 s, so a fan or phone auto-gain no longer reads as endless speech.
+// `threshold` is the minimum level that counts as speech in a silent room.
+export function createVoiceActivityDetector(sampleRate, { threshold = 0.01, ratio = 3, minimumSpeechMs = 240, silenceMs = 1300, initialSilenceMs = 12000 } = {}) {
     let elapsed = 0, voiced = 0, silence = 0, detected = false;
+    const floors = [];                    // quietest frame of each finished 100 ms bucket, newest last
+    let bucketMin = Infinity, bucketMs = 0;
     return {
         push(samples) {
             const duration = samples.length / sampleRate * 1000;
             elapsed += duration;
             const energy = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
-            if (energy >= threshold) {
+            bucketMin = Math.min(bucketMin, energy);
+            bucketMs += duration;
+            if (bucketMs >= 100) {
+                floors.push(bucketMin);
+                if (floors.length > 20) floors.shift();
+                bucketMin = Infinity;
+                bucketMs = 0;
+            }
+            const floor = Math.min(bucketMin, ...floors);
+            if (energy >= Math.max(threshold, floor * ratio)) {
                 voiced += duration;
                 silence = 0;
                 if (voiced >= minimumSpeechMs) detected = true;
