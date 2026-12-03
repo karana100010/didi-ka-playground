@@ -22,6 +22,8 @@ const TEXT = {
         stepChart: 'बचत का अनुमान लगाया', after: m => `${m} महीने बाद`, more: v => `${v} ज़्यादा जमा`, less: v => `${v} कम जमा`, target: 'लक्ष्य',
         rateQ: 'यह जवाब सही था?', rateRight: 'सही', rateWrong: 'गलत', suggest: 'सही जवाब क्या होना चाहिए? किसी भी भाषा में लिखिए।',
         sendRating: 'भेजें', rated: 'धन्यवाद, आपकी राय सहेज ली गई।', ratedHi: 'हिंदी में:',
+        newQ: 'नया सवाल पूछें', write: 'लिखकर पूछें',
+        quick: ['हमारे ग्रुप की बचत कैसी चल रही है?', 'क्या हमारा ग्रुप बैंक लोन के लिए तैयार है?', 'हमारी मीटिंग कैसी चल रही हैं?'],
     },
     ta: {
         audioFailed: 'ஒலி இயங்கவில்லை. பதிலைப் படியுங்கள் அல்லது கேளுங்கள் என்பதை அழுத்துங்கள்.', speak: 'பேசத் தொடங்குங்கள்', stop: 'நிறுத்து', send: 'அனுப்பு', listening: 'கேட்கிறோம்… பேசி, பிறகு அனுப்பு அழுத்துங்கள்', transcribing: 'புரிந்துகொள்கிறோம்…', thinking: 'பதில் தயாராகிறது…', speaking: 'பதிலைக் கேளுங்கள்… மைக் இடைநிறுத்தப்பட்டுள்ளது',
@@ -39,6 +41,8 @@ const TEXT = {
         stepChart: 'சேமிப்பு கணிக்கப்பட்டது', after: m => `${m} மாதங்களுக்குப் பிறகு`, more: v => `${v} கூடுதல் சேமிப்பு`, less: v => `${v} குறைவான சேமிப்பு`, target: 'இலக்கு',
         rateQ: 'இந்தப் பதில் சரியா?', rateRight: 'சரி', rateWrong: 'தவறு', suggest: 'சரியான பதில் என்ன? எந்த மொழியிலும் எழுதுங்கள்.',
         sendRating: 'அனுப்பு', rated: 'நன்றி, உங்கள் கருத்து சேமிக்கப்பட்டது.', ratedHi: 'இந்தியில்:',
+        newQ: 'புதிய கேள்வி கேளுங்கள்', write: 'எழுதிக் கேளுங்கள்',
+        quick: ['எங்கள் குழுவின் சேமிப்பு எப்படி இருக்கிறது?', 'எங்கள் குழு வங்கிக் கடனுக்குத் தயாரா?', 'எங்கள் கூட்டங்கள் எப்படி நடக்கின்றன?'],
     },
     en: {
         audioFailed: 'Audio could not play. Read the reply or tap Listen.', speak: 'Start conversation', stop: 'Stop', send: 'Send', listening: 'Listening… speak, then press Send', transcribing: 'Understanding…', thinking: 'Preparing the answer…', speaking: 'Listen to the reply… microphone paused',
@@ -56,6 +60,8 @@ const TEXT = {
         stepChart: 'Projected your savings', after: m => `After ${m} months`, more: v => `${v} more saved`, less: v => `${v} less saved`, target: 'Target',
         rateQ: 'Was this answer right?', rateRight: 'Correct', rateWrong: 'Incorrect', suggest: 'What should the answer have been? Write it in any language.',
         sendRating: 'Send', rated: 'Thanks, your rating is saved.', ratedHi: 'In Hindi:',
+        newQ: 'Ask a new question', write: 'Type your question',
+        quick: ['How are our group savings going?', 'Is our group ready for a bank loan?', 'How are our meetings going?'],
     },
 };
 
@@ -73,6 +79,11 @@ let state = { session: null, didi: null, prefs: null, t: TEXT.hi, models: null, 
 
 // topBar has its own service status; keep conversation feedback in the composer.
 els.status = els['voice-status'];
+// On a phone the text box hides behind "लिखकर पूछें" (app.css); tapping it shows the box.
+document.getElementById('write-toggle').addEventListener('click', event => {
+    event.currentTarget.closest('.composer').classList.add('writing');
+    els.text.focus();
+});
 const sessionId = session.get();
 const adminDidi = new URLSearchParams(location.search).get('admin');
 const joinLanguage = ['hi', 'en'].includes(new URLSearchParams(location.search).get('join')) ? new URLSearchParams(location.search).get('join') : null;
@@ -88,6 +99,7 @@ if (adminDidi) {
         state = { ...state, session: data, didi: data.didi, prefs: data.prefs, t: TEXT[data.didi.language] || TEXT.en };
         renderHeader();
         greet();
+        renderQuick();
         const graphButton = document.getElementById('graph-toggle');
         graphButton.hidden = false;
         graphButton.addEventListener('click', async () => {
@@ -118,6 +130,14 @@ function renderHeader() {
     els['mic-label'].textContent = state.t.speak;
     els.text.placeholder = state.t.placeholder;
     document.documentElement.lang = d.language || 'hi';
+}
+
+// Ready-made questions and the "type it" button under the mic (shown until her first question).
+function renderQuick() {
+    const t = state.t;
+    const ask = text => { if (state.busy || state.pending) return; els.text.value = text; els['text-form'].requestSubmit(); };
+    document.getElementById('quick').replaceChildren(...t.quick.map(q => h('button', { class: 'qq hi', type: 'button', onclick: () => ask(q) }, q)));
+    document.getElementById('write-toggle').textContent = t.write;
 }
 
 function greet() {
@@ -408,7 +428,8 @@ function ratingRow(runId) {
     const box = h('div', { class: 'rate-box', hidden: true }, area,
         h('button', { class: 'btn small primary', type: 'button', onclick: () => send('incorrect', wrong) }, t.sendRating));
     buttons.push(right, wrong);
-    return h('div', { class: 'rate' }, h('span', { class: 'hi' }, t.rateQ), right, wrong, box, status);
+    const again = h('button', { class: 'btn new-q hi', type: 'button', onclick: () => { if (!state.voiceActive) els.mic.click(); } }, t.newQ);
+    return h('div', { class: 'rate' }, h('span', { class: 'hi' }, t.rateQ), right, wrong, box, status, again);
 }
 
 // The didi's version of a step: plain words, no model names, prompts or values.
@@ -616,7 +637,7 @@ function consentCard(d, position) {
     const message = h('div');
     const buttons = h('div', { class: 'btns hi' });
     const hint = h('span', { class: 'small muted hi' }, state.voiceActive ? t.speakNow : state.prefs.consent_voice ? t.tapToAnswer : t.orSpeak);
-    const node = h('section', { class: 'consent', 'aria-label': t.consentTitle },
+    const node = h('section', { class: 'consent pending', 'aria-label': t.consentTitle },
         h('div', { class: 'consent-h' }, h('span', { class: 'hi' }, t.consentTitle),
             h('button', { class: 'linklike', type: 'button', onclick: () => speak(words.speech) }, t.listen)),
         position > 0 ? h('p', { class: 'small muted' }, `Asked by the comparison run (${d.agent})`) : null,
@@ -727,6 +748,7 @@ function markCard(id, status, summary) {
     const card = state.cards[id];
     if (!card || card.status !== 'pending') return;
     card.status = status;
+    card.node.classList.remove('pending');
     card.body.replaceChildren();
     card.message.replaceChildren();
     showButtons(card, 'done');

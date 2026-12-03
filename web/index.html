@@ -6,25 +6,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,500..800&family=Anek+Latin:wdth,wght@75..125,500..800&family=JetBrains+Mono:wght@400;600&family=Mukta:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/app.css?v=20261124">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="/app.css?v=20261203">
 </head>
 <body>
-<main>
-  <section class="hero">
-    <div class="eyebrow">GramStack shared-layer simulation</div>
-    <h1>Didi ka Playground</h1>
-    <p class="tagline"><span class="hi">अपनी भाषा में पूछिए</span> <span class="muted small">Ask in your own language</span></p>
-    <ul class="points">
-      <li>Connect a register: an Excel file, a Google Sheet link or a SQL database.</li>
-      <li>Log in as a didi from the register's users table.</li>
-      <li>Ask by voice in her language. Every read of her records asks her first.</li>
-    </ul>
-    <div class="row">
-      <a class="btn primary" href="/connect">Set up and log in</a>
-      <button class="btn" id="sample" type="button">Use sample registers</button>
+<main class="home">
+  <!-- Phone: the didi's home, big Hindi text and one button. -->
+  <section class="m-home hi" lang="hi">
+    <div><p class="m-h1">नमस्ते दीदी</p><p class="m-am">अपनी भाषा में पूछिए</p></div>
+    <div class="card m-steps">
+      <p class="m-cap">कैसे करना है</p>
+      <ol>
+        <li><b>1</b>लॉगिन करें</li>
+        <li><b>2</b>बोलकर पूछें</li>
+        <li><b>3</b>जवाब सुनें</li>
+      </ol>
     </div>
-    <div id="message"></div>
+    <a class="btn primary m-go" href="/connect#login-step">लॉगिन करें →</a>
+  </section>
+  <section class="hero desk">
+    <div class="hero-l">
+      <div class="eyebrow">GramStack shared-layer simulation</div>
+      <h1>Didi ka Playground</h1>
+      <p class="tagline"><span class="hi">अपनी भाषा में पूछिए</span> <span class="muted small">Ask in your own language</span></p>
+      <ul class="points">
+        <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#E3F3EF"/><path d="M6 11.5l3.2 3.2L16 7.8" fill="none" stroke="#0E7A6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Connect a register: an Excel file, a Google Sheet link or a SQL database.</li>
+        <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#E3F3EF"/><path d="M6 11.5l3.2 3.2L16 7.8" fill="none" stroke="#0E7A6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Log in as a didi from the register's users table.</li>
+        <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#E3F3EF"/><path d="M6 11.5l3.2 3.2L16 7.8" fill="none" stroke="#0E7A6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ask by voice in her language. Every read of her records asks her first.</li>
+      </ul>
+      <div class="row">
+        <a class="btn primary" href="/connect">Set up and log in</a>
+        <button class="btn outline" id="sample" type="button">Use sample registers</button>
+      </div>
+      <div id="message"></div>
+    </div>
+    <figure class="hero-r">
+      <div class="mock" aria-hidden="true">
+        <div class="who"><span class="avatar hi">स</span><span><b class="hi">सुनीता देवी</b><small>Maa Durga Jeevika SHG · Gaya</small></span></div>
+        <div class="mock-q hi">हमारे ग्रुप की बचत कैसी चल रही है?</div>
+        <div class="mock-c"><span class="eyebrow">Consent</span><span class="hi">मैं आपका बचत रजिस्टर पढ़ना चाहती हूँ, ताकि जवाब दे सकूँ। क्या आप सहमत हैं?</span><span class="mock-yn hi"><span>हाँ</span><span>नहीं</span></span></div>
+        <div class="mock-a hi">आपका जवाब बोलकर सुनाया जाएगा, स्रोत के साथ।<small>Source · lokos_mock.xlsx</small></div>
+      </div>
+      <figcaption>Illustration with sample text. No real member data.</figcaption>
+    </figure>
   </section>
   <section class="card" id="resume" hidden>
     <div class="row between">
@@ -32,19 +56,24 @@
       <a class="btn primary" href="/connect#login-step">Continue to didi login</a>
     </div>
   </section>
-  <section class="stack">
+  <section class="stack desk">
     <h2>How a question is answered</h2>
     <ol class="journey">
       <li><b>Connect data</b><span class="muted">Excel, Google Sheet or SQL</span></li>
-      <li><b>Log in as a didi</b><span class="muted">stands in for Aadhaar</span></li>
-      <li><b>Ask</b><span class="muted">tap the mic and speak</span></li>
-      <li class="key"><b>Consent</b><span class="muted">she hears what will be read, and why</span></li>
-      <li><b>Answer</b><span class="muted">spoken, with its sources</span></li>
-      <li><b>Discard</b><span class="muted">the fetched data is deleted</span></li>
+      <li><b>Log in as a didi</b><span class="muted">Stands in for Aadhaar</span></li>
+      <li><b>Ask</b><span class="muted">Tap the mic and speak</span></li>
+      <li class="key"><b>Consent</b><span class="muted">She hears what will be read, and why</span></li>
+      <li><b>Answer</b><span class="muted">Spoken, with its sources</span></li>
+      <li><b>Discard</b><span class="muted">The fetched data is deleted</span></li>
     </ol>
     <p class="muted small">Steps 1 and 2 happen together on the setup page. Then continue to the voice chat.</p>
   </section>
+  <section class="tiles desk">
+    <div class="tile"><b>Consent first</b><p>Before any record is read, the didi hears what will be read and why, and answers in her own words.</p></div>
+    <div class="tile"><b>Her language</b><p>Questions and answers are spoken in Hindi and its dialects, with Bhashini speech tools.</p></div>
+    <div class="tile"><b>Nothing kept</b><p>Fetched figures are deleted once the answer is spoken. Only the question and answer text stay in the chat.</p></div>
+  </section>
 </main>
-<script type="module" src="/landing.js?v=20261124"></script>
+<script type="module" src="/landing.js?v=20261203"></script>
 </body>
 </html>

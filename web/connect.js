@@ -112,6 +112,7 @@ async function refreshDidis(primary) {
     loginMessage.replaceChildren();
     loginButton.disabled = true;
     loginControls.hidden = true;
+    document.getElementById('didi-list').replaceChildren();
     if (!primary) {
         loginHelp.textContent = 'Set up the source that lists the didis to load the login list.';
         return;
@@ -122,6 +123,11 @@ async function refreshDidis(primary) {
         didis = data.didis;
         didiSelect.replaceChildren(...didis.map(d => h('option', { value: d.didi_id },
             [d.name, d.name_local].filter(Boolean).join(' · ') + (d.language ? ` (${languageName(d.language).split(' · ')[0]})` : ''))));
+        // On a phone she taps her name instead of using the select (app.css shows one or the other).
+        document.getElementById('didi-list').replaceChildren(...didis.map(d => h('button', { class: 'dd', type: 'button',
+            onclick: () => { didiSelect.value = d.didi_id; renderDidi(d); loginButton.click(); } },
+            h('span', { class: 'avatar hi', 'aria-hidden': 'true' }, String(d.name_local || d.name || '?').charAt(0)),
+            h('span', { class: 'dn' }, h('b', { class: 'hi' }, d.name_local || d.name), h('small', {}, [d.name, d.shg_name, d.district].filter(Boolean).join(' · '))))));
         loginControls.hidden = false;
         loginButton.disabled = !didis.length;
         if (didis.length) renderDidi(didis[0]);

@@ -102,21 +102,41 @@ function askAccessCode(message) {
 
 // --- top bar -------------------------------------------------------------------------------
 
-const STEPS = [['/connect', 'Set up & log in'], ['/chat', 'Ask']];
+const LOGO = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1B2559"/><circle cx="20" cy="12.5" r="4.5" fill="#E8A317"/><rect x="9" y="20" width="22" height="4.5" rx="2.25" fill="#fff"/><rect x="13" y="28" width="14" height="4.5" rx="2.25" fill="#fff" fill-opacity=".7"/></svg>';
+// Fixed order on every screen (brand kit): funder, grant recipient, anchor, technology, pilot partner.
+const PARTNERS = [['Funder', 'Gates Foundation'], ['Grant recipient & programme manager', 'Nexora Foundation'], ['Anchor partner', 'PCI Advisory'],
+    ['Technology partner', 'APLYD / Athena Infonomics'], ['Pilot partner', 'JEEViKA (BRLPS), Bihar']];
 
 export async function topBar(active) {
-    const index = STEPS.findIndex(([href]) => href === active);
+    const here = active || location.pathname.replace(/\.html$/, '');
+    const about = () => import('/about.js').then(m => m.openAbout());
+    const link = (href, label, attrs = {}) => h('a', { href, class: here === href.split(/[.#]/)[0] ? 'on' : null, 'aria-current': here === href.split(/[.#]/)[0] ? 'page' : null, ...attrs }, label);
+    const adminLabel = saved.get('admin') ? 'Admin' : 'Admin login';
+    const logo = h('span', { class: 'logo' });
+    logo.innerHTML = LOGO;
+    // On a phone the nav folds into a menu: her pages first, then the staff pages.
+    const menu = h('div', { class: 'menu', id: 'menu', hidden: true },
+        h('div', { class: 'menu-didi' }, link('/chat', h('span', { class: 'hi' }, 'सवाल पूछें')), link('/connect#login-step', h('span', { class: 'hi' }, 'दीदी चुनें · लॉगिन'))),
+        h('div', { class: 'menu-sec' }, h('span', { class: 'hi' }, 'अधिकारियों और टीम के लिए'), ' · FOR STAFF'),
+        h('div', { class: 'menu-staff' },
+            link('/department', 'Department view'), link('/decisions', 'Decision tables'), link('/connect', 'Set up · Operator'),
+            link('/login.html#admin', adminLabel),
+            h('button', { type: 'button', onclick: () => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); about(); } }, 'About · partners')));
+    const toggle = h('button', { class: 'menu-toggle', type: 'button', 'aria-controls': 'menu', 'aria-expanded': 'false', 'aria-label': 'मेनू · Menu',
+        onclick: () => { menu.hidden = !menu.hidden; toggle.setAttribute('aria-expanded', String(!menu.hidden)); } });
+    toggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     const bar = h('header', { class: 'top' },
-        h('a', { class: 'brand', href: '/' }, h('i'), 'Didi ka Playground'),
-        index < 0 ? null : h('ol', { class: 'steps', 'aria-label': 'Steps' }, ...STEPS.map(([href, label], i) =>
-            h('li', {}, h('a', { href, class: i === index ? 'on' : i < index ? 'done' : '', 'aria-current': i === index ? 'step' : null },
-                h('b', {}, i < index ? '✓' : String(i + 1)), label)))),
-        h('a', { class: 'btn small quiet', href: '/department', 'aria-current': location.pathname === '/department' ? 'page' : null }, 'Department view'),
-        h('a', { class: 'btn small quiet', href: '/login.html#admin', 'aria-current': location.pathname === '/login.html' ? 'page' : null },
-            saved.get('admin') ? 'Admin' : 'Admin login'),
-        h('a', { class: 'btn small quiet', href: '/decisions', 'aria-current': location.pathname === '/decisions' ? 'page' : null }, 'Decision tables'),
-        h('button', { class: 'btn small quiet', type: 'button', onclick: () => import('/about.js').then(m => m.openAbout()) }, 'About'),
-        h('div', { class: 'status', id: 'status' }));
+        h('div', { class: 'strip' }, h('span', {}, 'A GramStack prototype · Bihar pilot with JEEViKA · Mock data only'), h('span', { class: 'status', id: 'status' })),
+        h('div', { class: 'nav' },
+            h('a', { class: 'brand', href: '/' }, logo,
+                h('span', {}, h('b', {}, h('span', { class: 'brand-en' }, 'Didi ka Playground'), h('span', { class: 'brand-hi hi' }, 'दीदी का प्लेग्राउंड')),
+                    h('small', {}, 'GramStack shared-layer simulation'))),
+            h('nav', { 'aria-label': 'Pages' },
+                link('/connect', 'Set up & log in'), link('/chat', 'Ask'), link('/department', 'Department view'), link('/decisions', 'Decision tables'),
+                link('/login.html#admin', adminLabel), h('button', { type: 'button', onclick: about }, 'About & brand')),
+            toggle),
+        menu);
+    if (!document.body.classList.contains('chat-page')) document.body.append(footer());
     document.body.prepend(bar);
     try {
         const s = await api('/v1/status');
@@ -130,6 +150,17 @@ export async function topBar(active) {
         bar.querySelector('#status').append(...chips.map(([, kind, text]) => h('span', { class: `chip ${kind}`, title: text }, h('span', { class: 'dot' }), text)));
         return s;
     } catch { return null; }
+}
+
+function footer() {
+    return h('footer', { class: 'site-foot' }, h('div', { class: 'foot-in' },
+        h('div', { class: 'fh' },
+            h('div', {}, h('span', { class: 'eyebrow' }, 'Built together'), h('div', { class: 'ft' }, 'One stack, five partners, one pilot in Bihar')),
+            h('span', { class: 'fn' }, 'Logo boxes are placeholders. Each partner supplies its own approved logo file; do not redraw or recolour them.')),
+        h('div', { class: 'partners' }, ...PARTNERS.map(([role, name]) =>
+            h('div', { class: 'pc' }, h('span', { class: 'pr' }, role), h('div', { class: 'lb', 'aria-hidden': 'true' }, 'Logo · 240 × 56'), h('b', {}, name)))),
+        h('div', { class: 'fb' }, h('span', {}, 'Didi ka Playground is a prototype with mock registers. It is not an official government service.'),
+            h('span', {}, 'Consent first · Her language · Nothing kept'))));
 }
 
 // --- DOM helpers ---------------------------------------------------------------------------
